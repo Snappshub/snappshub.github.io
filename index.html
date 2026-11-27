@@ -1,11 +1,18 @@
 <!DOCTYPE html>
 
-<html lang="en"><head>
+<html class="dark" data-theme="dark" lang="bn">
+<head>
 <meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
-<title>SnappsHub - Software Downloads &amp; Firmware Hub</title>
-<!-- Tailwind CSS CDN with forms and container queries plugins -->
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" name="viewport"/>
+<title>SnappsHub — Trusted • Secure • Growing | Direct Mirror &amp; Software Hub</title>
+<meta content="SnappsHub - Verified direct downloads for Android Apps, Android TV, Windows PC Software, and Router BIN Firmwares. 100% VirusTotal and SHA-256 tested." name="description"/>
+<meta content="SnappsHub, Android Apps, Android TV APK, Router Firmware, Windows Software, Direct Download" name="keywords"/>
+<meta content="Alamin Saheb" name="author"/>
+<!-- Tailwind CSS CDN -->
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Phosphor Icons -->
+<link href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css" rel="stylesheet"/>
+<link href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css" rel="stylesheet"/>
 <script>
     tailwind.config = {
       darkMode: 'class',
@@ -18,16 +25,18 @@
               500: '#2563eb',
               600: '#1d4ed8',
               700: '#1e40af',
-              gold: '#f59e0b'
+              accent: '#38bdf8',
+              gold: '#f59e0b',
+              navy: '#0b1329',
+              headerBg: '#0f172a'
             },
-            darkBg: '#0f172a',
-            darkCard: '#1e293b',
-            darkBorder: '#334155'
+            darkBg: '#0a0e17',
+            darkCard: '#131b2e',
+            darkBorder: '#23304c'
           },
           animation: {
-            marquee: 'marquee 22s linear infinite',
-            pulseSlow: 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-            spinSlow: 'spin 8s linear infinite'
+            marquee: 'marquee 25s linear infinite',
+            pulseSlow: 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite'
           },
           keyframes: {
             marquee: {
@@ -39,471 +48,329 @@
       }
     }
   </script>
-<!-- Material Symbols -->
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
 <style>
     /* Continuous Marquee */
     .marquee-container {
       display: flex;
       width: max-content;
-      animation: marquee 20s linear infinite;
+      animation: marquee 24s linear infinite;
     }
     .marquee-container:hover {
       animation-play-state: paused;
     }
-    /* Hide scrollbars cleanly */
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
+    /* Smooth Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0a0e17; }
+    ::-webkit-scrollbar-thumb { background: #23304c; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #2563eb; }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Modal Backdrop Blur */
+    .modal-backdrop {
+      background-color: rgba(6, 10, 20, 0.85);
+      backdrop-filter: blur(12px);
     }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
-    /* Smooth transition for drawer */
-    .drawer-transition {
-      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* Header Colorful Vibrant Glow */
+    .header-colored-bg {
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 40%, #172554 75%, #0f172a 100%);
+      box-shadow: 0 4px 25px -4px rgba(37, 99, 235, 0.25);
     }
   </style>
 </head>
-<body class="bg-slate-900 text-slate-800 dark:text-slate-100 font-sans antialiased overflow-x-hidden selection:bg-blue-500 selection:text-white">
-<!-- BEGIN: Mobile Device Frame -->
-<div class="relative max-w-md mx-auto min-h-screen bg-slate-50 dark:bg-slate-900 shadow-2xl flex flex-col justify-start pb-8 border-x border-slate-200 dark:border-slate-800 transition-colors duration-200">
-<!-- BEGIN: MobileHeader -->
-<header class="w-full bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-3.5 py-2 flex items-center justify-between sticky top-0 z-40 shadow-xs" data-purpose="mobile-header">
-<!-- Left: Menu Drawer Toggle -->
-<button aria-label="Open Navigation Menu" class="flex items-center gap-1 p-1.5 rounded-lg text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition active:scale-95" id="open-drawer-btn" type="button">
-<svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg>
-<span class="text-[11px] font-bold tracking-tight hidden xs:inline">Menu</span>
+<body class="bg-[#0a0e17] text-slate-100 min-h-screen flex flex-col font-sans selection:bg-blue-600 selection:text-white transition-colors duration-200">
+<!-- ======================================================== -->
+<!-- 1. LIVE BREAKING MARQUEE TICKER                          -->
+<!-- ======================================================== -->
+<div class="bg-gradient-to-r from-blue-700 via-indigo-700 to-blue-800 text-white text-[11px] sm:text-xs font-semibold py-1.5 px-3 overflow-hidden shadow-inner relative z-30 flex items-center">
+<div class="flex items-center gap-1.5 shrink-0 bg-blue-950/90 text-amber-300 px-2 py-0.5 rounded-full mr-2.5 border border-white/20 shadow-xs">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+<span class="tracking-wider uppercase text-[9.5px] font-black">LIVE</span>
+</div>
+<div class="overflow-hidden flex-1 relative flex">
+<div class="marquee-container flex items-center whitespace-nowrap gap-8 text-blue-100 text-[11px]">
+<span>🔥 Verified direct downloads • Zero malware • Daily Router Firmwares: Tenda, TP-Link, MikroTik • SmartTube 21.85 • IDM 6.42 b19 • Join Telegram @snappshub</span>
+<span>🔥 Verified direct downloads • Zero malware • Daily Router Firmwares: Tenda, TP-Link, MikroTik • SmartTube 21.85 • IDM 6.42 b19 • Join Telegram @snappshub</span>
+</div>
+</div>
+</div>
+<!-- ======================================================== -->
+<!-- 2. MAIN HEADER (WITH REQUESTED RICH COLORED BACKGROUND)  -->
+<!-- ======================================================== -->
+<header class="sticky top-0 z-40 header-colored-bg border-b border-blue-900/60 backdrop-blur-md px-3 sm:px-6 py-2.5 shadow-lg">
+<div class="max-w-7xl mx-auto flex items-center justify-between gap-3 sm:gap-6">
+<!-- Left: Menu Drawer Toggle + Brand Logo + Title -->
+<div class="flex items-center gap-2 sm:gap-3.5 min-w-0">
+<!-- Menu Button -->
+<button aria-label="Open Navigation Menu" class="flex items-center gap-1.5 p-2 sm:px-3 sm:py-2 rounded-xl bg-blue-900/40 hover:bg-blue-800/60 border border-blue-500/30 text-white transition active:scale-95 shadow-xs" id="menu-btn">
+<i class="ph-bold ph-list text-xl"></i>
+<span class="text-xs font-bold hidden xs:inline tracking-tight">Menu</span>
 </button>
-<!-- Center: Official Brand Logo -->
-<a class="flex items-center justify-center py-0.5" href="#"><img alt="SnappsHub Logo" class="h-8 sm:h-9 w-auto object-contain max-w-[130px] drop-shadow-sm rounded" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBaFB0xus-rLvFvkr-d-3JPNOUfRsy4O20J6f2IeTuYsaclF3kYhpRz6Qy4eXQwfpqs0skRJsCAXc-ZN34FBy_r-WFLJXQWhYkzI2hJsA09o2vGWT-Ptqb_un-zvGUn8AHSvrhQgDE_6Ub4x50EO-Gun-hmycRy6l2jIw0Z6dDduwYcIpuY3A8bwCKM7OLLEKjIjpEdAmS4Ywl93uNTZEysKSU_sPrXK0S6arucIj9vctQn7fpo-lHpSw"/></a>
-<!-- Right: Theme Switcher & Search Toggle -->
-<div class="flex items-center space-x-1">
-<!-- 3-Way Quick Theme Controller -->
-<div class="flex items-center bg-slate-100 dark:bg-slate-800 p-0.5 rounded-full border border-slate-200/80 dark:border-slate-700" id="header-theme-toggle">
-<button aria-label="Light Mode" class="p-1 rounded-full text-slate-600 dark:text-slate-400 hover:text-amber-500 transition theme-btn" data-theme-val="light">
-<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<!-- Brand Logo & Name Container -->
+<a class="flex items-center gap-2.5 group min-w-0" href="index.html">
+<!-- Official SnappsHub Golden Shield Logo -->
+<div class="relative w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-slate-950/80 p-1 border border-amber-400/40 shadow-md group-hover:scale-105 transition-transform flex items-center justify-center shrink-0">
+<img alt="SnappsHub Official Logo" class="w-full h-full object-contain drop-shadow-md" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBY11AN5xJEd_0YgyDCMZhZ58WNtBboZfPrQ-XzG-joyKjphUXbg286tS7Ndt4hFdp7Rnm-jIHmPMFgiziwFEmZRtxnqIFoblfiyjk5dgleynZQ0MuU3bot7MZ_tE9TBtjLWJdOEWdy23WYwIi9lW5RfYyEWSb55JOTbOCB1SC-qfykeEH-SHdl3fsG512mDXJNumV9DYdgbN1phldnhMGp_5T1vZqSq5K3k4fODryFsHdjJszNDtdMuA"/>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="text-base sm:text-xl font-black text-white tracking-tight leading-none truncate">Snapps<span class="text-amber-400">Hub</span></span>
+<span class="hidden sm:inline-block px-1.5 py-0.2 text-[9px] font-black rounded bg-blue-500/20 text-blue-300 border border-blue-400/30 uppercase">DIRECT</span>
+</div>
+<p class="text-[9.5px] sm:text-[10px] text-blue-200/80 font-medium truncate mt-0.5">Trusted • Secure • Growing</p>
+</div>
+</a>
+</div>
+<!-- Center: Universal Search (Desktop) -->
+<div class="hidden md:flex flex-1 max-w-md mx-2">
+<div class="relative w-full">
+<i class="ph-bold ph-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-blue-300"></i>
+<input class="w-full bg-slate-900/80 border border-blue-500/30 rounded-xl pl-10 pr-12 py-2 text-xs sm:text-sm text-white placeholder-blue-200/60 focus:outline-none focus:border-blue-400 focus:ring-1 focus:ring-blue-400 transition shadow-inner" id="desktop-search" placeholder="Search APKs, PC software, router firmwares..." type="text"/>
+<span class="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] text-blue-300 bg-blue-900/60 px-1.5 py-0.5 rounded border border-blue-700/50">⌘K</span>
+</div>
+</div>
+<!-- Right: Search Mobile Toggle, 3-Way Theme Switcher & Telegram -->
+<div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
+<!-- Search Trigger for Mobile -->
+<button aria-label="Toggle Mobile Search" class="md:hidden p-2 rounded-xl bg-blue-900/40 hover:bg-blue-800/60 text-blue-200 hover:text-white border border-blue-500/30 transition" id="search-toggle-btn">
+<i class="ph-bold ph-magnifying-glass text-lg"></i>
 </button>
-<button aria-label="Auto System Mode" class="p-1 rounded-full text-slate-600 dark:text-slate-400 hover:text-blue-500 transition theme-btn" data-theme-val="auto">
-<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<!-- 3-Way Theme Controller -->
+<div class="flex items-center bg-blue-950/70 p-0.5 rounded-xl border border-blue-500/30 text-blue-200 text-xs">
+<button class="p-1.5 rounded-lg hover:text-white transition" id="theme-light" title="Light Theme">
+<i class="ph-bold ph-sun text-sm"></i>
 </button>
-<button aria-label="Dark Mode" class="p-1 rounded-full text-slate-600 dark:text-slate-400 hover:text-indigo-400 transition theme-btn" data-theme-val="dark">
-<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<button class="p-1.5 rounded-lg bg-blue-500/30 text-blue-300 transition" id="theme-auto" title="System Auto">
+<i class="ph-bold ph-desktop text-sm"></i>
+</button>
+<button class="p-1.5 rounded-lg hover:text-white transition" id="theme-dark" title="Dark Theme">
+<i class="ph-bold ph-moon text-sm"></i>
 </button>
 </div>
-<!-- Search Trigger -->
-<button aria-label="Search" class="p-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-95 transition" id="search-toggle-btn">
-<svg class="w-4.5 h-4.5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1116.65 6.65a7.5 7.5 0 010 10.6z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
-</button>
-<!-- Telegram Channel -->
-<a aria-label="Telegram Channel" class="p-1.5 rounded-lg text-sky-500 hover:bg-sky-50 dark:hover:bg-sky-950/40 active:scale-95 transition" href="https://t.me/snappshub" rel="noopener noreferrer" target="_blank">
-<svg class="w-4.5 h-4.5 fill-current" viewbox="0 0 24 24">
-<path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.75-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06-.01.19-.02.25z"></path>
-</svg>
+<!-- Telegram Channel Link -->
+<a class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-bold text-xs shadow-md shadow-sky-500/20 active:scale-95 transition" href="https://t.me/snappshub" rel="noopener" target="_blank">
+<i class="ph-bold ph-telegram-logo text-base"></i>
+<span class="hidden sm:inline">@snappshub</span>
 </a>
+</div>
 </div>
 </header>
-<!-- END: MobileHeader -->
-<!-- Quick Collapsible Search Bar -->
-<div class="hidden px-3 py-2 bg-slate-100 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-700 transition" id="search-bar">
-<div class="relative">
-<input class="w-full text-xs pl-8 pr-3 py-2 bg-white dark:bg-slate-900 rounded-lg border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-1 focus:ring-blue-500 text-slate-800 dark:text-slate-100 placeholder-slate-400" id="live-search-input" placeholder="Search APKs, Software, Firmwares..." type="text"/>
-<svg class="w-4 h-4 text-slate-400 absolute left-2.5 top-2.5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1116.65 6.65a7.5 7.5 0 010 10.6z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<!-- Mobile Collapsible Search Box -->
+<div class="hidden md:hidden px-3 py-2 bg-slate-900 border-b border-blue-900/40" id="mobile-search-bar">
+<div class="relative w-full">
+<i class="ph-bold ph-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
+<input class="w-full bg-slate-950 border border-slate-700 rounded-lg pl-9 pr-3 py-2 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-blue-500" id="mobile-search-input" placeholder="Search APKs, tools, firmwares..." type="text"/>
 </div>
 </div>
-<!-- 24/7 Animated Scrolling Ticker / Marquee -->
-<div class="bg-gradient-to-r from-blue-700 via-indigo-700 to-blue-800 text-white text-[11px] font-medium py-1.5 overflow-hidden flex items-center shadow-inner relative z-10">
-<div class="px-2.5 bg-blue-900/90 text-amber-300 text-[10px] font-black uppercase tracking-wider shrink-0 flex items-center gap-1 z-20 shadow-md">
-<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span> LIVE
-    </div>
-<div class="overflow-hidden flex-1 relative flex">
-<div class="marquee-container flex items-center whitespace-nowrap gap-8 text-blue-100">
-<span>🔥 Verified direct downloads • Zero malware • Daily Router Firmwares: Tenda, TP-Link, MikroTik • Join Telegram @snappshub</span>
-<span>🔥 Verified direct downloads • Zero malware • Daily Router Firmwares: Tenda, TP-Link, MikroTik • Join Telegram @snappshub</span>
+<!-- ======================================================== -->
+<!-- 3. SLIDE-OUT MENU SIDEBAR DRAWER                         -->
+<!-- ======================================================== -->
+<div class="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs hidden transition-opacity duration-300 opacity-0" id="drawer-backdrop"></div>
+<aside class="fixed top-0 left-0 bottom-0 z-50 w-80 max-w-[82vw] bg-[#0f172a] border-r border-blue-900/50 flex flex-col justify-between transform -translate-x-full transition-transform duration-300 ease-in-out shadow-2xl" id="sidebar-drawer">
+<div>
+<!-- Drawer Header with Logo & Close -->
+<div class="p-4 border-b border-slate-800 flex items-center justify-between bg-slate-900/60">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-lg bg-slate-950 p-1 border border-amber-400/40 flex items-center justify-center">
+<img alt="SnappsHub Official Logo" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBY11AN5xJEd_0YgyDCMZhZ58WNtBboZfPrQ-XzG-joyKjphUXbg286tS7Ndt4hFdp7Rnm-jIHmPMFgiziwFEmZRtxnqIFoblfiyjk5dgleynZQ0MuU3bot7MZ_tE9TBtjLWJdOEWdy23WYwIi9lW5RfYyEWSb55JOTbOCB1SC-qfykeEH-SHdl3fsG512mDXJNumV9DYdgbN1phldnhMGp_5T1vZqSq5K3k4fODryFsHdjJszNDtdMuA"/>
+</div>
+<div>
+<h2 class="font-extrabold text-white text-sm">SnappsHub</h2>
+<p class="text-[10px] text-blue-300">Direct Download Architecture</p>
 </div>
 </div>
+<button class="p-1.5 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition" id="close-drawer">
+<i class="ph-bold ph-x text-lg"></i>
+</button>
 </div>
-<!-- NEWLY ADDED / RECENT DROPS STRIP (Chip Scroll) -->
-<div class="px-3 pt-2.5 pb-1">
-<div class="flex items-center justify-between mb-1.5">
-<span class="text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 flex items-center gap-1">
+<!-- Categories & Links List with Click Filter Support -->
+<nav class="p-3.5 space-y-1.5 text-xs font-semibold text-slate-200">
+<div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 px-2.5 pt-1 pb-1">Main Categories</div>
+<button class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-blue-900/30 transition text-left" onclick="filterCategoryInDrawer('android')">
+<span class="text-sm">📱</span>
+<span>Android Apps</span>
+<span class="ml-auto text-[9.5px] bg-slate-800 text-slate-300 font-bold px-1.5 py-0.5 rounded">v14 Ready</span>
+</button>
+<button class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-blue-900/30 transition text-left" onclick="filterCategoryInDrawer('android-tv')">
+<span class="text-sm">📺</span>
+<span>Android TV Apps</span>
+<span class="ml-auto text-[9.5px] bg-indigo-950 text-indigo-300 font-bold px-1.5 py-0.5 rounded">Sideload</span>
+</button>
+<button class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-blue-900/30 transition text-left" onclick="filterCategoryInDrawer('desktop')">
+<span class="text-sm">💻</span>
+<span>Desktop &amp; Laptop</span>
+<span class="ml-auto text-[9.5px] bg-blue-950 text-blue-300 font-bold px-1.5 py-0.5 rounded">Win/Mac</span>
+</button>
+<button class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-blue-900/30 transition text-left" onclick="filterCategoryInDrawer('router')">
+<span class="text-sm">📁</span>
+<span>Router Firmware Vault</span>
+<span class="ml-auto text-[9.5px] bg-amber-950 text-amber-300 font-bold px-1.5 py-0.5 rounded">ROM</span>
+</button>
+<div class="pt-3 border-t border-slate-800 my-2"></div>
+<div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 px-2.5 pb-1">System &amp; Webmaster</div>
+<a class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800/80 transition" href="sitemap.xml" target="_blank">
+<span class="text-sm">🗺️</span>
+<span>Google Sitemap (.xml)</span>
+</a>
+<a class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800/80 transition" href="robots.txt" target="_blank">
+<span class="text-sm">🤖</span>
+<span>Robots.txt Declaration</span>
+</a>
+<a class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-amber-400 hover:text-amber-300 hover:bg-amber-950/30 transition" href="admin/index.html">
+<span class="text-sm">🔐</span>
+<span>Admin Studio Portal</span>
+</a>
+<a class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-sky-400 hover:text-white hover:bg-sky-950/30 transition" href="https://t.me/snappshub" target="_blank">
+<span class="text-sm">✈️</span>
+<span>Official Telegram @snappshub</span>
+</a>
+</nav>
+</div>
+<!-- Drawer Footer -->
+<div class="p-3.5 border-t border-slate-800 bg-slate-950/60 text-center space-y-1">
+<p class="text-[10.5px] text-slate-400 font-mono">snappshub.github.io</p>
+<p class="text-[9.5px] text-emerald-400 font-semibold">🔒 256-bit Verified SSL • Anti-Bot Shield</p>
+</div>
+</aside>
+<!-- ======================================================== -->
+<!-- 4. TODAY'S FRESH DROPS (HORIZONTALLY SCROLLABLE CHIPS)    -->
+<!-- ======================================================== -->
+<div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-3 pb-1 w-full">
+<div class="flex items-center justify-between mb-1.5 px-0.5">
+<span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1">
         ⚡ Today's Fresh Drops
       </span>
-<span class="text-[10px] text-blue-600 dark:text-blue-400 font-semibold cursor-pointer">Live Updates</span>
+<span class="text-[10px] text-blue-400 font-semibold cursor-pointer hover:underline">Live Updates</span>
 </div>
 <div class="flex gap-2 overflow-x-auto no-scrollbar py-1 text-[11px]">
-<div class="shrink-0 flex items-center gap-1.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-2.5 py-1.5 rounded-full shadow-xs cursor-pointer hover:border-blue-400 transition" onclick="openDownloadModal('SmartTube Beta', 'v21.85 Latest', 'https://smarttubeapp.github.io', '21.5 MB')">
+<div class="shrink-0 flex items-center gap-1.5 bg-[#131b2e] border border-[#23304c] px-3 py-1.5 rounded-full shadow-xs cursor-pointer hover:border-blue-500 transition" onclick="triggerDownloadModal('SmartTube Beta', 'v21.85 Latest', '21.5 MB', 'https://github.com/yuliskov/SmartTube')">
 <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-<span class="font-medium text-slate-800 dark:text-slate-200">SmartTube 21.85</span>
-<span class="text-[9px] bg-red-100 dark:bg-red-950/60 text-red-600 dark:text-red-400 px-1 py-0.2 rounded font-bold">APK</span>
+<span class="font-medium text-slate-200">SmartTube 21.85</span>
+<span class="text-[9px] bg-red-950/80 text-red-400 px-1 py-0.2 rounded font-bold">APK</span>
 </div>
-<div class="shrink-0 flex items-center gap-1.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-2.5 py-1.5 rounded-full shadow-xs cursor-pointer hover:border-blue-400 transition" onclick="openDownloadModal('IDM Crack 6.42', 'Build 19 Repack', 'https://internetdownloadmanager.com', '13.1 MB')">
+<div class="shrink-0 flex items-center gap-1.5 bg-[#131b2e] border border-[#23304c] px-3 py-1.5 rounded-full shadow-xs cursor-pointer hover:border-blue-500 transition" onclick="triggerDownloadModal('IDM Crack 6.42', 'Build 19 Repack', '13.1 MB', 'https://internetdownloadmanager.com')">
 <span class="w-2 h-2 rounded-full bg-blue-500"></span>
-<span class="font-medium text-slate-800 dark:text-slate-200">IDM 6.42 b19</span>
-<span class="text-[9px] bg-blue-100 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 px-1 py-0.2 rounded font-bold">PC</span>
+<span class="font-medium text-slate-200">IDM 6.42 b19</span>
+<span class="text-[9px] bg-blue-950/80 text-blue-400 px-1 py-0.2 rounded font-bold">PC</span>
 </div>
-<div class="shrink-0 flex items-center gap-1.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-2.5 py-1.5 rounded-full shadow-xs cursor-pointer hover:border-blue-400 transition" onclick="openDownloadModal('Tenda F3 Flash ROM', 'v12.01.01.50 Bin', 'https://tendacn.com', '4.3 MB')">
+<div class="shrink-0 flex items-center gap-1.5 bg-[#131b2e] border border-[#23304c] px-3 py-1.5 rounded-full shadow-xs cursor-pointer hover:border-blue-500 transition" onclick="triggerDownloadModal('Tenda F3 Flash ROM', 'v12.01.01.50 Bin', '4.3 MB', 'https://tendacn.com')">
 <span class="w-2 h-2 rounded-full bg-amber-500"></span>
-<span class="font-medium text-slate-800 dark:text-slate-200">Tenda F3 v12.01</span>
-<span class="text-[9px] bg-amber-100 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 px-1 py-0.2 rounded font-bold">BIN</span>
+<span class="font-medium text-slate-200">Tenda F3 v12.01</span>
+<span class="text-[9px] bg-amber-950/80 text-amber-400 px-1 py-0.2 rounded font-bold">BIN</span>
 </div>
-<div class="shrink-0 flex items-center gap-1.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-2.5 py-1.5 rounded-full shadow-xs cursor-pointer hover:border-blue-400 transition" onclick="openDownloadModal('CapCut Pro Video', 'v12.0 Unlocked', 'https://capcut.com', '129 MB')">
+<div class="shrink-0 flex items-center gap-1.5 bg-[#131b2e] border border-[#23304c] px-3 py-1.5 rounded-full shadow-xs cursor-pointer hover:border-blue-500 transition" onclick="triggerDownloadModal('CapCut Pro Video', 'v12.0 Unlocked', '129 MB', 'https://capcut.com')">
 <span class="w-2 h-2 rounded-full bg-purple-500"></span>
-<span class="font-medium text-slate-800 dark:text-slate-200">CapCut Pro v12</span>
-<span class="text-[9px] bg-purple-100 dark:bg-purple-950/60 text-purple-600 dark:text-purple-400 px-1 py-0.2 rounded font-bold">MOD</span>
+<span class="font-medium text-slate-200">CapCut Pro v12</span>
+<span class="text-[9px] bg-purple-950/80 text-purple-400 px-1 py-0.2 rounded font-bold">MOD</span>
+</div>
+<div class="shrink-0 flex items-center gap-1.5 bg-[#131b2e] border border-[#23304c] px-3 py-1.5 rounded-full shadow-xs cursor-pointer hover:border-blue-500 transition" onclick="triggerDownloadModal('RAR for Android', 'v7.23 Premium', '5.0 MB', 'https://rarlab.com')">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+<span class="font-medium text-slate-200">RAR Premium Unlocked</span>
+<span class="text-[9px] bg-emerald-950/80 text-emerald-400 px-1 py-0.2 rounded font-bold">VIP</span>
 </div>
 </div>
 </div>
-<!-- MULTI-NETWORK ADS: Tabbed / Multi-Network Responsive Slot -->
-<div class="px-3 pt-1.5" data-purpose="multi-network-top-ad">
-<div class="bg-slate-100 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 rounded-xl p-2.5 shadow-xs">
-<div class="flex items-center justify-between pb-1.5 border-b border-slate-200 dark:border-slate-700/80 mb-2">
-<div class="flex items-center space-x-1.5">
-<span class="text-[9px] font-bold uppercase tracking-wider text-slate-400">Ad Network:</span>
-<span class="text-[9px] bg-blue-100 dark:bg-blue-900/60 text-blue-700 dark:text-blue-300 px-1.5 py-0.2 rounded font-semibold">Monetag</span>
-<span class="text-[9px] bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300 px-1.5 py-0.2 rounded font-semibold">Adsterra</span>
-</div>
-<span class="text-[8px] text-slate-400">Responsive Ad 320x50</span>
-</div>
-<div class="flex items-center justify-between gap-2">
-<div class="flex items-center gap-2">
-<div class="w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-xs">VPN</div>
+<!-- ======================================================== -->
+<!-- 5. TOP SPONSORED BANNER                                  -->
+<!-- ======================================================== -->
+<section class="max-w-7xl mx-auto w-full px-3 sm:px-6 lg:px-8 pt-1">
+<div class="bg-[#131b2e] border border-[#23304c] rounded-2xl p-3.5 sm:p-4 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-md relative overflow-hidden">
+<span class="absolute top-2 right-2 text-[8px] font-bold tracking-wider text-slate-400 uppercase bg-slate-900 px-1.5 py-0.5 rounded border border-slate-700">AD NETWORK: MONETAG / ADSTERRA</span>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-blue-600/20 border border-blue-500/30 flex items-center justify-center text-blue-400 text-xl shrink-0 font-bold">
+          VPN
+        </div>
 <div>
-<h4 class="text-xs font-bold text-slate-800 dark:text-slate-100 leading-tight">NordVPN Safe Tunnel</h4>
-<p class="text-[10px] text-slate-500 dark:text-slate-400">Zero-logs, 10Gbps direct encryption</p>
+<h2 class="text-xs sm:text-sm font-bold text-white">NordVPN Safe Tunnel — Zero-logs, 10Gbps direct encryption</h2>
+<p class="text-[11px] text-slate-400">Responsive high-speed proxy tunnel verified for P2P downloads.</p>
 </div>
 </div>
-<a class="px-2.5 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded text-[11px] font-bold shrink-0 shadow-xs transition" href="#">Get 70% Off</a>
-</div>
-</div>
-</div>
-<!-- BEGIN: Main Content Feed -->
-<main class="flex-1 px-3 py-3 space-y-5">
-<!-- CATEGORY 1: Android Apps -->
-<section class="space-y-2.5" id="cat-android">
-<div class="flex items-center justify-between px-1">
-<div class="flex items-center space-x-1.5">
-<span class="text-base">📱</span>
-<h2 class="text-sm font-black text-slate-900 dark:text-white tracking-tight">Android Apps</h2>
-<span class="text-[10px] bg-emerald-100 dark:bg-emerald-950/80 text-emerald-800 dark:text-emerald-300 font-bold px-1.5 py-0.5 rounded-full">v14 Ready</span>
-</div>
-<button class="text-xs text-blue-600 dark:text-blue-400 font-semibold hover:underline flex items-center" onclick="injectMoreCards('cat-android', 'android')">
-          View More <svg class="w-3 h-3 ml-0.5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
-</button>
-</div>
-<div class="grid grid-cols-2 gap-2">
-<!-- Card 1 -->
-<div class="bg-white dark:bg-slate-800/90 p-2.5 rounded-xl border border-slate-200/90 dark:border-slate-700/90 shadow-xs flex flex-col justify-between hover:border-blue-400 transition">
-<div class="flex items-center gap-2">
-<div class="w-8 h-8 rounded-lg bg-red-500/10 text-red-600 flex items-center justify-center font-black text-xs shrink-0">P</div>
-<div class="min-w-0 flex-1">
-<h3 class="text-xs font-bold text-slate-800 dark:text-slate-100 truncate">Psiphon Pro</h3>
-<p class="text-[10px] text-slate-500 dark:text-slate-400">v382 • MOD</p>
-</div>
-</div>
-<div class="mt-2 pt-2 border-t border-slate-100 dark:border-slate-700 flex items-center justify-between">
-<span class="text-[9px] font-semibold text-emerald-600 bg-emerald-50 dark:bg-emerald-950/60 px-1 py-0.5 rounded">Unlimited</span>
-<button class="px-2 py-1 bg-blue-600 active:bg-blue-700 text-white text-[10.5px] font-semibold rounded-md shadow-xs flex items-center gap-1" onclick="openDownloadModal('Psiphon Pro VPN', 'v382 MOD Unlimited', 'https://psiphon.ca', '18.4 MB')">
-<svg class="w-3 h-3" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg> DL
-            </button>
-</div>
-</div>
-<!-- Card 2 -->
-<div class="bg-white dark:bg-slate-800/90 p-2.5 rounded-xl border border-slate-200/90 dark:border-slate-700/90 shadow-xs flex flex-col justify-between hover:border-blue-400 transition">
-<div class="flex items-center gap-2">
-<div class="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-600 flex items-center justify-center font-black text-xs shrink-0">AD</div>
-<div class="min-w-0 flex-1">
-<h3 class="text-xs font-bold text-slate-800 dark:text-slate-100 truncate">AdGuard</h3>
-<p class="text-[10px] text-slate-500 dark:text-slate-400">v4.3 • Premium</p>
-</div>
-</div>
-<div class="mt-2 pt-2 border-t border-slate-100 dark:border-slate-700 flex items-center justify-between">
-<span class="text-[9px] font-semibold text-blue-600 bg-blue-50 dark:bg-blue-950/60 px-1 py-0.5 rounded">No-Root</span>
-<button class="px-2 py-1 bg-blue-600 active:bg-blue-700 text-white text-[10.5px] font-semibold rounded-md shadow-xs flex items-center gap-1" onclick="openDownloadModal('AdGuard Premium', 'v4.3 Clean Build', 'https://adguard.com', '29.1 MB')">
-<svg class="w-3 h-3" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg> DL
-            </button>
-</div>
-</div>
-<!-- Card 3 -->
-<div class="bg-white dark:bg-slate-800/90 p-2.5 rounded-xl border border-slate-200/90 dark:border-slate-700/90 shadow-xs flex flex-col justify-between hover:border-blue-400 transition">
-<div class="flex items-center gap-2">
-<div class="w-8 h-8 rounded-lg bg-slate-900 dark:bg-slate-700 text-white flex items-center justify-center font-black text-xs shrink-0">CC</div>
-<div class="min-w-0 flex-1">
-<h3 class="text-xs font-bold text-slate-800 dark:text-slate-100 truncate">CapCut Video</h3>
-<p class="text-[10px] text-slate-500 dark:text-slate-400">v11.9 • Pro</p>
-</div>
-</div>
-<div class="mt-2 pt-2 border-t border-slate-100 dark:border-slate-700 flex items-center justify-between">
-<span class="text-[9px] font-semibold text-purple-600 bg-purple-50 dark:bg-purple-950/60 px-1 py-0.5 rounded">Unlocked</span>
-<button class="px-2 py-1 bg-blue-600 active:bg-blue-700 text-white text-[10.5px] font-semibold rounded-md shadow-xs flex items-center gap-1" onclick="openDownloadModal('CapCut Video Pro', 'v11.9 Premium Unlocked', 'https://capcut.com', '124 MB')">
-<svg class="w-3 h-3" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg> DL
-            </button>
-</div>
-</div>
-<!-- Card 4 -->
-<div class="bg-white dark:bg-slate-800/90 p-2.5 rounded-xl border border-slate-200/90 dark:border-slate-700/90 shadow-xs flex flex-col justify-between hover:border-blue-400 transition">
-<div class="flex items-center gap-2">
-<div class="w-8 h-8 rounded-lg bg-sky-500/10 text-sky-600 flex items-center justify-center font-black text-xs shrink-0">TG</div>
-<div class="min-w-0 flex-1">
-<h3 class="text-xs font-bold text-slate-800 dark:text-slate-100 truncate">Telegram Plus</h3>
-<p class="text-[10px] text-slate-500 dark:text-slate-400">v10.8 • Mod</p>
-</div>
-</div>
-<div class="mt-2 pt-2 border-t border-slate-100 dark:border-slate-700 flex items-center justify-between">
-<span class="text-[9px] font-semibold text-amber-600 bg-amber-50 dark:bg-amber-950/60 px-1 py-0.5 rounded">Ghost</span>
-<button class="px-2 py-1 bg-blue-600 active:bg-blue-700 text-white text-[10.5px] font-semibold rounded-md shadow-xs flex items-center gap-1" onclick="openDownloadModal('Telegram Plus Messenger', 'v10.8.2 Mod Edition', 'https://telegram.org', '71.5 MB')">
-<svg class="w-3 h-3" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg> DL
-            </button>
-</div>
-</div>
+<a class="w-full sm:w-auto px-4 py-2 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 rounded-xl text-xs font-black text-center transition shadow-md shrink-0" href="https://t.me/snappshub" target="_blank">
+        Get 70% Off
+      </a>
 </div>
 </section>
-<!-- CATEGORY 2: Android TV Apps -->
-<section class="space-y-2.5" id="cat-tv">
-<div class="flex items-center justify-between px-1">
-<div class="flex items-center space-x-1.5">
-<span class="text-base">📺</span>
-<h2 class="text-sm font-black text-slate-900 dark:text-white tracking-tight">Android TV Apps</h2>
-<span class="text-[10px] bg-indigo-100 dark:bg-indigo-950/80 text-indigo-800 dark:text-indigo-300 font-bold px-1.5 py-0.5 rounded-full">Sideload</span>
+<!-- ======================================================== -->
+<!-- 6. MAIN CONTENT FEED (4 CATEGORIES + VARIANT 1 BOLD BLUE) -->
+<!-- ======================================================== -->
+<main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-6 space-y-9">
+<div class="space-y-9" id="categories-container">
+<!-- Dynamic rendering via JS with Variant 1 100% Full-Width Bold Blue Download Buttons -->
 </div>
-<button class="text-xs text-blue-600 dark:text-blue-400 font-semibold hover:underline flex items-center" onclick="injectMoreCards('cat-tv', 'tv')">
-          View More <svg class="w-3 h-3 ml-0.5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
-</button>
-</div>
-<div class="grid grid-cols-2 gap-2">
-<!-- TV Card 1 -->
-<div class="bg-white dark:bg-slate-800/90 p-2.5 rounded-xl border border-slate-200/90 dark:border-slate-700/90 shadow-xs flex flex-col justify-between hover:border-blue-400 transition">
-<div class="flex items-center gap-2">
-<div class="w-8 h-8 rounded-lg bg-red-600 text-white flex items-center justify-center font-black text-xs shrink-0">STN</div>
-<div class="min-w-0 flex-1">
-<h3 class="text-xs font-bold text-slate-800 dark:text-slate-100 truncate">SmartTube</h3>
-<p class="text-[10px] text-slate-500 dark:text-slate-400">v21.84 • Stable</p>
-</div>
-</div>
-<div class="mt-2 pt-2 border-t border-slate-100 dark:border-slate-700 flex items-center justify-between">
-<span class="text-[9px] font-semibold text-emerald-600 bg-emerald-50 dark:bg-emerald-950/60 px-1 py-0.5 rounded">Ad-Free</span>
-<button class="px-2 py-1 bg-blue-600 active:bg-blue-700 text-white text-[10.5px] font-semibold rounded-md shadow-xs flex items-center gap-1" onclick="openDownloadModal('SmartTube Beta/Stable', 'v21.84 TV Clean', 'https://smarttubeapp.github.io', '21.0 MB')">
-<svg class="w-3 h-3" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg> DL
-            </button>
-</div>
-</div>
-<!-- TV Card 2 -->
-<div class="bg-white dark:bg-slate-800/90 p-2.5 rounded-xl border border-slate-200/90 dark:border-slate-700/90 shadow-xs flex flex-col justify-between hover:border-blue-400 transition">
-<div class="flex items-center gap-2">
-<div class="w-8 h-8 rounded-lg bg-cyan-600 text-white flex items-center justify-center font-black text-xs shrink-0">KOD</div>
-<div class="min-w-0 flex-1">
-<h3 class="text-xs font-bold text-slate-800 dark:text-slate-100 truncate">Kodi Omega</h3>
-<p class="text-[10px] text-slate-500 dark:text-slate-400">v21.0 • ARM64</p>
-</div>
-</div>
-<div class="mt-2 pt-2 border-t border-slate-100 dark:border-slate-700 flex items-center justify-between">
-<span class="text-[9px] font-semibold text-cyan-600 bg-cyan-50 dark:bg-cyan-950/60 px-1 py-0.5 rounded">Media Hub</span>
-<button class="px-2 py-1 bg-blue-600 active:bg-blue-700 text-white text-[10.5px] font-semibold rounded-md shadow-xs flex items-center gap-1" onclick="openDownloadModal('Kodi TV Omega Media Center', 'v21.0 Stable', 'https://kodi.tv', '64.8 MB')">
-<svg class="w-3 h-3" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg> DL
-            </button>
-</div>
-</div>
-</div>
-</section>
-<!-- MID-FEED AD: Monetag / Google AdSense High CTR Banner -->
-<div class="py-1" data-purpose="mid-feed-ad-slot">
-<div class="relative overflow-hidden rounded-xl bg-gradient-to-r from-amber-500/10 via-orange-500/10 to-amber-500/20 border border-amber-300 dark:border-amber-700/60 p-3 shadow-xs">
-<span class="absolute top-1.5 right-2 text-[8px] font-black text-amber-700 dark:text-amber-400 uppercase tracking-widest">Sponsored • Monetag / Adsterra</span>
-<div class="flex items-center gap-2.5 mt-1">
-<div class="w-10 h-10 rounded-lg bg-amber-500 text-white flex items-center justify-center text-lg shrink-0 font-bold shadow-xs">⚡</div>
+<!-- MID-FEED SPONSORED BANNER -->
+<div class="py-1">
+<div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-amber-500/10 via-orange-500/10 to-amber-500/20 border border-amber-500/30 p-3.5 shadow-sm">
+<span class="absolute top-2 right-2 text-[8px] font-black text-amber-400 uppercase tracking-widest bg-amber-950/60 px-1.5 py-0.5 rounded border border-amber-500/30">SPONSORED • MONETAG / ADSTERRA</span>
+<div class="flex items-center gap-3 mt-1">
+<div class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center text-lg shrink-0 font-bold shadow-xs">⚡</div>
 <div class="flex-1 min-w-0">
-<h4 class="text-xs font-black text-slate-800 dark:text-slate-100 leading-snug">Speed Booster Direct</h4>
-<p class="text-[10px] text-slate-600 dark:text-slate-300 truncate">Max out download threads to 1Gbps</p>
+<h4 class="text-xs sm:text-sm font-black text-white leading-snug">Speed Booster Direct</h4>
+<p class="text-[10.5px] text-slate-300 truncate">Max out download threads to 1Gbps with dedicated mirrors</p>
 </div>
-<a class="px-2.5 py-1.5 bg-amber-600 hover:bg-amber-700 text-white rounded text-[11px] font-bold shrink-0 shadow-xs" href="#">Install</a>
-</div>
-</div>
-</div>
-<!-- CATEGORY 3: Desktop & Laptop -->
-<section class="space-y-2.5" id="cat-desktop">
-<div class="flex items-center justify-between px-1">
-<div class="flex items-center space-x-1.5">
-<span class="text-base">💻</span>
-<h2 class="text-sm font-black text-slate-900 dark:text-white tracking-tight">Desktop &amp; Laptop</h2>
-<span class="text-[10px] bg-blue-100 dark:bg-blue-950/80 text-blue-800 dark:text-blue-300 font-bold px-1.5 py-0.5 rounded-full">Win/Mac</span>
-</div>
-<button class="text-xs text-blue-600 dark:text-blue-400 font-semibold hover:underline flex items-center" onclick="injectMoreCards('cat-desktop', 'desktop')">
-          View More <svg class="w-3 h-3 ml-0.5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
-</button>
-</div>
-<div class="grid grid-cols-2 gap-2">
-<!-- Desktop Card 1 -->
-<div class="bg-white dark:bg-slate-800/90 p-2.5 rounded-xl border border-slate-200/90 dark:border-slate-700/90 shadow-xs flex flex-col justify-between hover:border-blue-400 transition">
-<div class="flex items-center gap-2">
-<div class="w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center font-black text-xs shrink-0">IDM</div>
-<div class="min-w-0 flex-1">
-<h3 class="text-xs font-bold text-slate-800 dark:text-slate-100 truncate">IDM Repack</h3>
-<p class="text-[10px] text-slate-500 dark:text-slate-400">v6.42 b18 • Clean</p>
-</div>
-</div>
-<div class="mt-2 pt-2 border-t border-slate-100 dark:border-slate-700 flex items-center justify-between">
-<span class="text-[9px] font-semibold text-blue-600 bg-blue-50 dark:bg-blue-950/60 px-1 py-0.5 rounded">Auto-Patch</span>
-<button class="px-2 py-1 bg-blue-600 active:bg-blue-700 text-white text-[10.5px] font-semibold rounded-md shadow-xs flex items-center gap-1" onclick="openDownloadModal('Internet Download Manager (IDM)', 'v6.42 Build 18 Repack', 'https://internetdownloadmanager.com', '12.8 MB')">
-<svg class="w-3 h-3" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg> DL
-            </button>
-</div>
-</div>
-<!-- Desktop Card 2 -->
-<div class="bg-white dark:bg-slate-800/90 p-2.5 rounded-xl border border-slate-200/90 dark:border-slate-700/90 shadow-xs flex flex-col justify-between hover:border-blue-400 transition">
-<div class="flex items-center gap-2">
-<div class="w-8 h-8 rounded-lg bg-sky-700 text-white flex items-center justify-center font-black text-xs shrink-0">7Z</div>
-<div class="min-w-0 flex-1">
-<h3 class="text-xs font-bold text-slate-800 dark:text-slate-100 truncate">7-Zip x64</h3>
-<p class="text-[10px] text-slate-500 dark:text-slate-400">v24.05 • Free</p>
-</div>
-</div>
-<div class="mt-2 pt-2 border-t border-slate-100 dark:border-slate-700 flex items-center justify-between">
-<span class="text-[9px] font-semibold text-emerald-600 bg-emerald-50 dark:bg-emerald-950/60 px-1 py-0.5 rounded">OpenSrc</span>
-<button class="px-2 py-1 bg-blue-600 active:bg-blue-700 text-white text-[10.5px] font-semibold rounded-md shadow-xs flex items-center gap-1" onclick="openDownloadModal('7-Zip Archiver Utility', 'v24.05 Official x64', 'https://7-zip.org', '1.5 MB')">
-<svg class="w-3 h-3" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg> DL
-            </button>
+<a class="px-3 py-1.5 bg-amber-600 hover:bg-amber-500 text-slate-950 rounded-xl text-xs font-black shrink-0 transition" href="https://t.me/snappshub" target="_blank">Install</a>
 </div>
 </div>
 </div>
-</section>
-<!-- CATEGORY 4: Router Firmware -->
-<section class="space-y-2.5" id="cat-router">
-<div class="flex items-center justify-between px-1">
-<div class="flex items-center space-x-1.5">
-<span class="text-base">📁</span>
-<h2 class="text-sm font-black text-slate-900 dark:text-white tracking-tight">Router Firmware</h2>
-<span class="text-[10px] bg-amber-100 dark:bg-amber-950/80 text-amber-800 dark:text-amber-300 font-bold px-1.5 py-0.5 rounded-full">ROM Files</span>
-</div>
-<button class="text-xs text-blue-600 dark:text-blue-400 font-semibold hover:underline flex items-center" onclick="injectMoreCards('cat-router', 'router')">
-          View More <svg class="w-3 h-3 ml-0.5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
-</button>
-</div>
-<div class="grid grid-cols-2 gap-2">
-<!-- Router Card 1 -->
-<div class="bg-white dark:bg-slate-800/90 p-2.5 rounded-xl border border-slate-200/90 dark:border-slate-700/90 shadow-xs flex flex-col justify-between hover:border-blue-400 transition">
-<div class="flex items-center gap-2">
-<div class="w-8 h-8 rounded-lg bg-orange-500/15 text-orange-600 flex items-center justify-center font-black text-xs shrink-0">📁</div>
-<div class="min-w-0 flex-1">
-<h3 class="text-xs font-bold text-slate-800 dark:text-slate-100 truncate">Tenda F3 / N301</h3>
-<p class="text-[10px] text-slate-500 dark:text-slate-400">v12.01 • Global</p>
-</div>
-</div>
-<div class="mt-2 pt-2 border-t border-slate-100 dark:border-slate-700 flex items-center justify-between">
-<span class="text-[9px] font-semibold text-orange-700 bg-orange-50 dark:bg-orange-950/60 px-1 py-0.5 rounded">Tenda</span>
-<button class="px-2 py-1 bg-blue-600 active:bg-blue-700 text-white text-[10.5px] font-semibold rounded-md shadow-xs flex items-center gap-1" onclick="openDownloadModal('Tenda F3/N301 Official Firmware', 'v12.01.01.48 Global', 'https://tendacn.com', '4.2 MB')">
-<svg class="w-3 h-3" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg> DL
-            </button>
-</div>
-</div>
-<!-- Router Card 2 -->
-<div class="bg-white dark:bg-slate-800/90 p-2.5 rounded-xl border border-slate-200/90 dark:border-slate-700/90 shadow-xs flex flex-col justify-between hover:border-blue-400 transition">
-<div class="flex items-center gap-2">
-<div class="w-8 h-8 rounded-lg bg-cyan-500/15 text-cyan-600 flex items-center justify-center font-black text-xs shrink-0">📁</div>
-<div class="min-w-0 flex-1">
-<h3 class="text-xs font-bold text-slate-800 dark:text-slate-100 truncate">TP-Link WR840N</h3>
-<p class="text-[10px] text-slate-500 dark:text-slate-400">v6.20 • Fixed</p>
-</div>
-</div>
-<div class="mt-2 pt-2 border-t border-slate-100 dark:border-slate-700 flex items-center justify-between">
-<span class="text-[9px] font-semibold text-cyan-700 bg-cyan-50 dark:bg-cyan-950/60 px-1 py-0.5 rounded">TP-Link</span>
-<button class="px-2 py-1 bg-blue-600 active:bg-blue-700 text-white text-[10.5px] font-semibold rounded-md shadow-xs flex items-center gap-1" onclick="openDownloadModal('TP-Link TL-WR840N V6.2 Firmware', 'V6_200424 Official ROM', 'https://tp-link.com', '3.8 MB')">
-<svg class="w-3 h-3" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg> DL
-            </button>
-</div>
-</div>
-</div>
-</section>
 </main>
-<!-- END: Main Content Feed -->
-<!-- BEGIN: Footer -->
-<footer class="mt-2 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 pt-5 pb-6 space-y-4 text-center" data-purpose="footer-legal">
-<!-- Claimed & Verified Domain Badge -->
-<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 shadow-xs">
-<span class="w-2 h-2 rounded-full bg-blue-600 animate-pulse"></span>
-<span class="text-[11px] font-bold text-blue-900 dark:text-blue-300">snappshub.github.io is claimed &amp; verified</span>
-<svg class="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" fill="currentColor" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" fill-rule="evenodd"></path></svg>
+<!-- ======================================================== -->
+<!-- 7. FOOTER & TRUST BADGES                                 -->
+<!-- ======================================================== -->
+<footer class="mt-4 border-t border-slate-800 bg-[#0c1220] px-4 pt-6 pb-8 space-y-4 text-center">
+<!-- Domain Claimed Badge -->
+<div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-950/80 border border-blue-500/30 shadow-xs">
+<span class="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span>
+<span class="text-[11px] font-bold text-blue-200">snappshub.github.io is claimed &amp; verified</span>
+<i class="ph-fill ph-check-circle text-blue-400 text-xs"></i>
 </div>
 <!-- Security Shields -->
-<div class="flex flex-wrap items-center justify-center gap-1.5 text-[10px] text-slate-500 dark:text-slate-400 font-medium">
-<span class="inline-flex items-center gap-1 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700">
-        🛡️ Anti-Copy
+<div class="flex flex-wrap items-center justify-center gap-2 text-[10px] text-slate-400 font-medium">
+<span class="inline-flex items-center gap-1 bg-slate-900 px-2.5 py-1 rounded-lg border border-slate-800">
+        🛡️ Anti-Copy Protection
       </span>
-<span class="inline-flex items-center gap-1 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700">
+<span class="inline-flex items-center gap-1 bg-slate-900 px-2.5 py-1 rounded-lg border border-slate-800">
         ⚡ Cloudflare Shield
       </span>
-<span class="inline-flex items-center gap-1 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 px-2 py-0.5 rounded border border-emerald-200 dark:border-emerald-800">
-        ✓ VirusTotal Clean
+<span class="inline-flex items-center gap-1 bg-emerald-950/60 text-emerald-300 px-2.5 py-1 rounded-lg border border-emerald-800/40">
+        ✓ 100% VirusTotal Clean
       </span>
 </div>
-<!-- DESIGNER CREDITS BADGE (Clickable to open sleek Alamin Saheb Bottom Sheet) -->
+<!-- DESIGNER CREDITS BADGE (Alamin Saheb) -->
 <div class="pt-1">
-<button class="group inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 text-white font-semibold text-xs shadow-md hover:shadow-lg transition-all active:scale-95 animate-pulseSlow cursor-pointer" onclick="openDesignerModal()" type="button">
-<span class="text-sm">✨</span>
+<a class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 text-white font-bold text-xs shadow-md hover:shadow-lg transition active:scale-95 animate-pulseSlow" href="mailto:alaminsaheb2019@gmail.com">
+<span>✨</span>
 <span class="tracking-wide">Website Designed By Alamin Saheb</span>
-<svg class="w-3.5 h-3.5 text-blue-200 group-hover:translate-x-0.5 transition" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path></svg>
-</button>
+<i class="ph-bold ph-arrow-right text-xs"></i>
+</a>
 </div>
 <!-- Official Contacts -->
-<div class="flex items-center justify-center gap-2 pt-0.5">
-<a class="flex items-center gap-1.5 text-xs text-slate-600 dark:text-slate-300 hover:text-blue-600 transition bg-slate-100 dark:bg-slate-800 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700" href="mailto:alaminsaheb2019@gmail.com">
-<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping"></span>
-<span class="font-mono text-[10px]">alaminsaheb2019@gmail.com</span>
+<div class="flex items-center justify-center gap-3 pt-0.5 text-xs">
+<a class="flex items-center gap-1.5 text-slate-300 hover:text-blue-400 transition bg-slate-900 px-3 py-1.5 rounded-xl border border-slate-800" href="mailto:alaminsaheb2019@gmail.com">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+<span class="font-mono text-[10.5px]">alaminsaheb2019@gmail.com</span>
 </a>
-<a class="flex items-center gap-1 text-xs text-sky-600 dark:text-sky-400 font-semibold bg-sky-50 dark:bg-sky-950/50 px-2.5 py-1 rounded-lg border border-sky-200 dark:border-sky-800" href="https://t.me/snappshub" rel="noopener noreferrer" target="_blank">
-<svg class="w-3.5 h-3.5 fill-current" viewbox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.75-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06-.01.19-.02.25z"></path></svg>
+<a class="flex items-center gap-1.5 text-sky-400 font-semibold bg-sky-950/50 hover:bg-sky-900/50 px-3 py-1.5 rounded-xl border border-sky-800/50 transition" href="https://t.me/snappshub" rel="noopener" target="_blank">
+<i class="ph-bold ph-telegram-logo text-sm"></i>
 <span>@snappshub</span>
 </a>
 </div>
 <!-- Copyright & DMCA Disclaimer -->
-<div class="text-[10px] text-slate-400 dark:text-slate-500 space-y-1 pt-1 leading-relaxed">
-<p>© 2025 SnappsHub. All rights reserved.</p>
-<p class="max-w-xs mx-auto text-[9.5px]">
+<div class="text-[10px] text-slate-500 space-y-1 pt-1 leading-relaxed max-w-lg mx-auto">
+<p>© 2025–2026 SnappsHub Inc. All rights reserved.</p>
+<p class="text-[9.5px]">
         DMCA Disclaimer: SnappsHub does not host copyrighted files on its servers. All files point to official sources or mirrors for educational backup purposes.
       </p>
 </div>
 </footer>
-<!-- END: Footer -->
-<!-- BEGIN: SIDEBAR DRAWER OVERHAUL (SWIPE / TOUCH / EXPANDED LINKS) -->
-<div class="fixed inset-0 z-50 pointer-events-none hidden transition-opacity duration-300" id="drawer-container">
-<!-- Semi-transparent Backdrop Overlay -->
-<div class="fixed inset-0 bg-slate-950/65 backdrop-blur-xs pointer-events-auto opacity-0 transition-opacity duration-300" id="drawer-backdrop"></div>
-<!-- Slide-out Drawer Panel (Adjusted to 78% width, max 320px) -->
-<aside class="relative w-[78%] max-w-[320px] bg-white dark:bg-slate-900 h-full shadow-2xl flex flex-col z-10 pointer-events-auto -translate-x-full drawer-transition border-r border-slate-200 dark:border-slate-800" id="drawer-panel">
-<!-- Drawer Header with Logo & Close -->
-<div class="p-3.5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between bg-slate-50 dark:bg-slate-800/50">
-<div class="flex items-center space-x-2">
-<img alt="SnappsHub" class="h-7 w-auto object-contain rounded" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBaFB0xus-rLvFvkr-d-3JPNOUfRsy4O20J6f2IeTuYsaclF3kYhpRz6Qy4eXQwfpqs0skRJsCAXc-ZN34FBy_r-WFLJXQWhYkzI2hJsA09o2vGWT-Ptqb_un-zvGUn8AHSvrhQgDE_6Ub4x50EO-Gun-hmycRy6l2jIw0Z6dDduwYcIpuY3A8bwCKM7OLLEKjIjpEdAmS4Ywl93uNTZEysKSU_sPrXK0S6arucIj9vctQn7fpo-lHpSw"/>
-<span class="text-xs font-black tracking-tight text-slate-800 dark:text-white">SnappsHub</span>
-</div>
-<button aria-label="Close Navigation" class="p-1 rounded-full text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-slate-700 transition" id="close-drawer-btn">
-<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
-</button>
-</div>
-<!-- Theme Switcher Row Inside Drawer -->
-<div class="px-3.5 py-2.5 bg-slate-100/70 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-700/80 flex items-center justify-between">
-<span class="text-[11px] font-bold text-slate-600 dark:text-slate-300">Theme Mode:</span>
-<div class="flex items-center bg-white dark:bg-slate-900 p-0.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs">
-<button class="px-2 py-0.5 rounded-md font-semibold text-[10px] theme-btn" data-theme-val="light">☀️ Light</button>
-<button class="px-2 py-0.5 rounded-md font-semibold text-[10px] theme-btn" data-theme-val="dark">🌙 Dark</button>
-<button class="px-2 py-0.5 rounded-md font-semibold text-[10px] theme-btn" data-theme-val="auto">💻 Auto</button>
-</div>
-</div>
-<!-- Scrollable Navigation Items -->
-<div class="flex-1 overflow-y-auto px-3 py-2 space-y-1 text-slate-700 dark:text-slate-200 text-xs font-semibold no-scrollbar" data-purpose="drawer-menu-list"><div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 px-2 pt-1 pb-0.5">Main Category Filters</div><button class="w-full flex items-center space-x-2.5 px-2.5 py-2 rounded-lg bg-blue-50 dark:bg-slate-800 text-blue-600 dark:text-blue-400 font-bold transition category-filter-btn text-left" data-filter="all" type="button"><span class="text-sm">🔥</span><span>All Categories</span><span class="ml-auto text-[9px] bg-blue-600 text-white font-bold px-1.5 py-0.5 rounded-full filter-count">All</span></button><button class="w-full flex items-center space-x-2.5 px-2.5 py-2 rounded-lg hover:bg-blue-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition category-filter-btn text-left" data-filter="android" type="button"><span class="text-sm">📱</span><span>Android Apps</span><span class="ml-auto text-[9px] bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 font-bold px-1.5 py-0.5 rounded">APK</span></button><button class="w-full flex items-center space-x-2.5 px-2.5 py-2 rounded-lg hover:bg-blue-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition category-filter-btn text-left" data-filter="tv" type="button"><span class="text-sm">📺</span><span>Android TV Apps</span><span class="ml-auto text-[9px] bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 font-bold px-1.5 py-0.5 rounded">TV OS</span></button><button class="w-full flex items-center space-x-2.5 px-2.5 py-2 rounded-lg hover:bg-blue-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition category-filter-btn text-left" data-filter="desktop" type="button"><span class="text-sm">💻</span><span>Desktop &amp; Laptop</span><span class="ml-auto text-[9px] bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-400 font-bold px-1.5 py-0.5 rounded">Win/Mac</span></button><button class="w-full flex items-center space-x-2.5 px-2.5 py-2 rounded-lg hover:bg-blue-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition category-filter-btn text-left" data-filter="router" type="button"><span class="text-sm">📁</span><span>Router Firmware Vault</span><span class="ml-auto text-[9px] bg-amber-50 dark:bg-amber-950 text-amber-600 dark:text-amber-400 font-bold px-1.5 py-0.5 rounded">ROM</span></button><div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 px-2 py-1">Expanded Portals &amp; SEO</div><a class="flex items-center space-x-2.5 px-2.5 py-2 rounded-lg hover:bg-blue-50 dark:hover:bg-slate-800 transition" href="/sitemap.xml" target="_blank"><span class="text-sm">🗺️</span><span>Google XML Sitemap</span><span class="ml-auto text-[9px] font-mono text-slate-400">.xml</span></a><a class="flex items-center space-x-2.5 px-2.5 py-2 rounded-lg hover:bg-blue-50 dark:hover:bg-slate-800 transition" href="#"><span class="text-sm">🌐</span><span>HTML Site Index</span><span class="ml-auto text-[9px] bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-300 px-1 py-0.5 rounded">Fast</span></a><a class="flex items-center space-x-2.5 px-2.5 py-2 rounded-lg hover:bg-blue-50 dark:hover:bg-slate-800 transition" href="#"><span class="text-sm">🔍</span><span>Google Webmaster Verified</span><span class="ml-auto text-[9px] text-emerald-600 font-bold">100%</span></a><a class="flex items-center space-x-2.5 px-2.5 py-2 rounded-lg hover:bg-blue-50 dark:hover:bg-slate-800 transition" href="#"><span class="text-sm">⚡</span><span>Newly Added Daily Drops</span><span class="ml-auto text-[9px] bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 font-bold px-1 py-0.5 rounded">NEW</span></a><a class="flex items-center space-x-2.5 px-2.5 py-2 rounded-lg hover:bg-blue-50 dark:hover:bg-slate-800 transition" href="#"><span class="text-sm">🛡️</span><span>DMCA Notice &amp; Claim</span></a><a class="flex items-center space-x-2.5 px-2.5 py-2 rounded-lg text-sky-600 dark:text-sky-400 hover:bg-sky-50 dark:hover:bg-sky-950/40 transition" href="https://t.me/snappshub" rel="noopener noreferrer" target="_blank"><span class="text-sm">✈️</span><span>Official Telegram Channel</span><span class="ml-auto text-[9px] font-bold">@snappshub</span></a></div>
-<!-- Drawer Footer -->
-<div class="p-3 border-t border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40 text-center">
-<p class="text-[10px] text-slate-500 dark:text-slate-400 font-mono">snappshub.github.io</p>
-<p class="text-[9px] text-emerald-600 dark:text-emerald-400 font-semibold">🔒 256-bit Verified SSL</p>
-</div>
-</aside>
-</div>
-<!-- END: SIDEBAR DRAWER -->
-<!-- BEGIN: CENTERED DOWNLOAD POPUP MODAL (Circular Timer + Multi-Ads) -->
-<div class="fixed inset-0 z-50 flex items-center justify-center p-3 bg-slate-950/75 backdrop-blur-sm hidden transition-all duration-300" id="download-modal">
-<div class="relative w-full max-w-sm bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden transform transition-all duration-200 scale-95" id="download-modal-card">
+<!-- ======================================================== -->
+<!-- 8. 5-SECOND AUTO-START DOWNLOAD POPUP MODAL               -->
+<!-- ======================================================== -->
+<div class="fixed inset-0 z-50 modal-backdrop hidden flex items-center justify-center p-3 transition-all duration-300" id="download-modal">
+<div class="relative w-full max-w-sm bg-[#111728] border border-[#23304c] rounded-3xl shadow-2xl overflow-hidden transform transition-all duration-200 scale-95" id="download-modal-card">
 <!-- Modal Header -->
 <div class="bg-gradient-to-r from-blue-700 via-indigo-700 to-blue-800 text-white p-3.5 flex items-center justify-between">
-<div class="flex items-center space-x-2.5">
+<div class="flex items-center gap-2.5">
 <div class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center text-sm font-bold shadow-xs">📥</div>
 <div>
 <h3 class="text-xs font-bold leading-tight truncate max-w-[190px]" id="modal-app-title">Application</h3>
@@ -511,340 +378,504 @@
 </div>
 </div>
 <button class="text-white/80 hover:text-white p-1 rounded-full hover:bg-white/10 transition" onclick="closeDownloadModal()">
-<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<i class="ph-bold ph-x text-base"></i>
 </button>
 </div>
 <!-- Modal Body -->
 <div class="p-4 space-y-3">
-<!-- Circular Animated Countdown (3 Seconds) -->
-<div class="bg-blue-50 dark:bg-slate-800/80 border border-blue-100 dark:border-slate-700 rounded-xl p-3 flex items-center justify-between" id="countdown-wrapper">
-<div class="flex items-center space-x-2.5">
-<!-- Circular countdown ring -->
+<!-- 5-Second Animated Circular Countdown -->
+<div class="bg-slate-900 border border-slate-800 rounded-2xl p-3 flex items-center justify-between">
+<div class="flex items-center gap-2.5">
 <div class="relative w-9 h-9 flex items-center justify-center shrink-0">
 <svg class="w-9 h-9 transform -rotate-90">
-<circle class="text-slate-200 dark:text-slate-700" cx="18" cy="18" fill="transparent" r="15" stroke="currentColor" stroke-width="3"></circle>
-<circle class="text-blue-600 dark:text-blue-400 transition-all duration-1000" cx="18" cy="18" fill="transparent" id="countdown-circle" r="15" stroke="currentColor" stroke-dasharray="94.2" stroke-dashoffset="0" stroke-width="3"></circle>
+<circle class="text-slate-800" cx="18" cy="18" fill="transparent" r="15" stroke="currentColor" stroke-width="3"></circle>
+<circle class="text-blue-500 transition-all duration-1000" cx="18" cy="18" fill="transparent" id="countdown-circle" r="15" stroke="currentColor" stroke-dasharray="94.2" stroke-dashoffset="0" stroke-width="3"></circle>
 </svg>
-<span class="absolute text-xs font-black text-blue-700 dark:text-blue-300" id="countdown-timer">3</span>
+<span class="absolute text-xs font-black text-blue-400" id="countdown-timer">5</span>
 </div>
 <div>
-<p class="text-xs font-bold text-slate-800 dark:text-slate-100 leading-tight">Securing High-Speed Mirror</p>
-<p class="text-[10px] text-slate-500 dark:text-slate-400">Direct encryption verified by SnappsHub</p>
+<p class="text-xs font-bold text-white leading-tight">Securing High-Speed Mirror</p>
+<p class="text-[10px] text-slate-400">Direct encryption verified by SnappsHub</p>
 </div>
 </div>
-<span class="text-[10px] font-bold px-2 py-0.5 bg-blue-100 dark:bg-blue-900/60 text-blue-700 dark:text-blue-300 rounded" id="countdown-status">3s</span>
+<span class="text-[10px] font-bold px-2 py-0.5 bg-blue-900/60 text-blue-300 rounded" id="countdown-status">5s</span>
 </div>
-<!-- Multi-Network Ad Placeholder Slot (Adsterra / Monetag / AdSense 300x160) -->
-<div class="w-full bg-slate-100 dark:bg-slate-800/70 border border-dashed border-slate-300 dark:border-slate-700 rounded-xl p-3 flex flex-col items-center justify-center min-h-[145px] text-center" data-purpose="modal-multi-ad-box">
-<div class="flex items-center gap-1.5 mb-1">
-<span class="text-[8.5px] font-bold text-slate-400 dark:text-slate-400 uppercase tracking-wider">Multi-Network Ad • Adsterra / Monetag</span>
+<!-- Multi-Network Ad Placeholder Slot -->
+<div class="w-full bg-slate-900/80 border border-dashed border-slate-700 rounded-2xl p-3 flex flex-col items-center justify-center min-h-[135px] text-center">
+<div class="text-[8.5px] font-bold text-slate-400 uppercase tracking-wider mb-1">Multi-Network Ad • Adsterra / Monetag</div>
+<div class="text-xs font-bold text-white">⚡ 10Gbps Unlimited Cloud Server</div>
+<p class="text-[10px] text-slate-400 mt-0.5 max-w-[210px]">Instant deployment with 99.9% uptime SLA guarantee.</p>
+<a class="mt-2 px-3 py-1 bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] font-bold rounded-lg shadow-xs transition" href="https://t.me/snappshub" target="_blank">Explore Offer</a>
 </div>
-<div class="text-xs font-bold text-slate-800 dark:text-slate-100">⚡ 10Gbps Unlimited Cloud Server</div>
-<p class="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5 max-w-[210px]">Instant deployment with 99.9% uptime SLA guarantee.</p>
-<a class="mt-2 px-3 py-1 bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-bold rounded shadow-xs transition" href="#">Explore Offer</a>
-</div>
-<!-- Official Source link & Mirrors -->
-<div class="space-y-2 pt-0.5">
-<div class="flex items-center justify-between text-[11px] text-slate-600 dark:text-slate-300 px-1">
+<!-- Official developer link -->
+<div class="flex items-center justify-between text-[11px] text-slate-300 px-1 pt-0.5">
 <span>Official Developer Link:</span>
-<a class="text-blue-600 dark:text-blue-400 font-semibold hover:underline flex items-center gap-0.5" href="#" id="modal-official-link" rel="noopener noreferrer" target="_blank">
+<a class="text-blue-400 font-semibold hover:underline flex items-center gap-0.5" href="#" id="modal-official-link" rel="noopener" target="_blank">
 <span>Source URL</span>
-<svg class="w-3 h-3" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<i class="ph-bold ph-arrow-square-out text-xs"></i>
 </a>
 </div>
-<!-- Telegram Channel Link -->
-<a class="w-full bg-sky-500 hover:bg-sky-600 active:bg-sky-700 text-white py-2 px-3 rounded-lg text-xs font-bold flex items-center justify-center space-x-2 transition shadow-xs" href="https://t.me/snappshub" rel="noopener noreferrer" target="_blank">
-<svg class="w-4 h-4 fill-white" viewbox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.75-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06-.01.19-.02.25z"></path></svg>
+<!-- Telegram button -->
+<a class="w-full bg-sky-500 hover:bg-sky-400 text-slate-950 py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition shadow-sm" href="https://t.me/snappshub" rel="noopener" target="_blank">
+<i class="ph-bold ph-telegram-logo text-base"></i>
 <span>Join Telegram @snappshub</span>
 </a>
-<!-- Direct Download Mirror Button (Unlocks after 3 seconds) -->
-<button class="w-full bg-slate-300 dark:bg-slate-700 text-slate-500 dark:text-slate-400 py-2.5 px-3 rounded-lg text-xs font-black flex items-center justify-center space-x-2 transition cursor-not-allowed" disabled="" id="direct-download-btn">
-<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg>
-<span id="direct-btn-text">Direct Download Mirror (Wait 3s)</span>
+<!-- Variant 1 Bold Blue Action Button inside Modal -->
+<button class="w-full bg-slate-800 text-slate-500 py-3 px-3 rounded-xl text-xs font-black flex items-center justify-center gap-2 transition cursor-not-allowed" disabled="" id="direct-download-btn">
+<i class="ph-bold ph-download-simple text-sm"></i>
+<span id="direct-btn-text">Direct Download Mirror (Wait 5s)</span>
 </button>
 </div>
 </div>
 </div>
-</div>
-<!-- END: CENTERED DOWNLOAD POPUP MODAL -->
-<!-- BEGIN: ALAMIN SAHEB DESIGNER BOTTOM SHEET / MODAL -->
-<div class="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-950/75 backdrop-blur-sm hidden transition-all duration-300" id="designer-modal">
-<div class="relative w-full max-w-sm bg-white dark:bg-slate-900 rounded-t-2xl sm:rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 p-5 space-y-4">
-<div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
-<div class="flex items-center space-x-2.5">
-<div class="w-10 h-10 rounded-full bg-gradient-to-tr from-blue-600 to-indigo-600 text-white flex items-center justify-center font-bold text-sm shadow-md">AS</div>
-<div>
-<h3 class="text-sm font-black text-slate-800 dark:text-white">Alamin Saheb</h3>
-<p class="text-[11px] text-blue-600 dark:text-blue-400 font-semibold">Lead UI/UX &amp; Web Architect</p>
-</div>
-</div>
-<button class="p-1 rounded-full text-slate-400 hover:text-slate-800 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition" onclick="closeDesignerModal()">
-<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
-</button>
-</div>
-<p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-        Crafted specifically for the <strong class="text-slate-900 dark:text-white">SnappsHub</strong> community. Optimized for lightweight mobile performance, zero latency, and verified high-speed downloads.
-      </p>
-<div class="space-y-2 text-xs">
-<a class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-slate-700/80 transition border border-slate-200 dark:border-slate-700" href="mailto:alaminsaheb2019@gmail.com">
-<div class="flex items-center gap-2">
-<span class="text-base">✉️</span>
-<div>
-<p class="text-[10px] text-slate-400">Email Address</p>
-<p class="font-bold text-slate-800 dark:text-slate-100">alaminsaheb2019@gmail.com</p>
-</div>
-</div>
-<span class="text-[10px] text-blue-600 dark:text-blue-400 font-bold">Send Mail</span>
-</a>
-<a class="flex items-center justify-between p-2.5 rounded-xl bg-sky-50 dark:bg-sky-950/40 hover:bg-sky-100 dark:hover:bg-sky-900/40 transition border border-sky-200 dark:border-sky-800" href="https://t.me/snappshub" rel="noopener noreferrer" target="_blank">
-<div class="flex items-center gap-2">
-<svg class="w-5 h-5 fill-sky-500" viewbox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.75-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06-.01.19-.02.25z"></path></svg>
-<div>
-<p class="text-[10px] text-sky-600 dark:text-sky-400">Telegram Channel &amp; PM</p>
-<p class="font-bold text-sky-800 dark:text-sky-200">@snappshub</p>
-</div>
-</div>
-<span class="text-[10px] text-sky-600 dark:text-sky-300 font-bold">Open Chat</span>
-</a>
-<div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
-<div class="flex items-center gap-2">
-<span class="text-base">🌐</span>
-<div>
-<p class="text-[10px] text-slate-400">Portfolio &amp; Repo</p>
-<p class="font-bold text-slate-800 dark:text-slate-100">github.com/snappshub</p>
-</div>
-</div>
-<span class="text-[10px] bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 px-2 py-0.5 rounded font-bold">Verified</span>
-</div>
-</div>
-<button class="w-full py-2 bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 rounded-xl text-xs font-bold transition" onclick="closeDesignerModal()">
-        Close Details
-      </button>
-</div>
-</div>
-<!-- END: ALAMIN SAHEB MODAL -->
-</div>
-<!-- END: Mobile Device Frame -->
-<!-- JAVASCRIPT: THEME, DRAWER WITH SWIPE/DISMISS, MODALS & COUNTDOWN -->
+<!-- ======================================================== -->
+<!-- 9. JAVASCRIPT LOGIC (VARIANT 1 CARDS + VIEW MORE + AUTO) -->
+<!-- ======================================================== -->
 <script>
-  /* -----------------------------------------------------------
-   * 1. 3-WAY THEME CONTROLLER WITH LOCALSTORAGE PERSISTENCE
-   * ----------------------------------------------------------- */
-  const htmlEl = document.documentElement;
-  const themeButtons = document.querySelectorAll('.theme-btn');
+    // --- 1. MASTER APPS DATABASE (WITH VARIANT 1 BOLD BLUE ATTRIBUTES) ---
+    const appsDatabase = [
+      // Android Apps
+      {
+        id: "psiphon-pro",
+        category: "android",
+        title: "Psiphon Pro",
+        version: "v382 • MOD",
+        badge: "Unlimited",
+        badgeColor: "text-emerald-400 bg-emerald-950/60 border border-emerald-800/40",
+        size: "18.4 MB",
+        shortDesc: "Access the entire web without censorship or ISP limitations.",
+        avatarText: "P",
+        avatarBg: "bg-red-500/10 text-red-500 border border-red-500/20",
+        url: "https://psiphon.ca"
+      },
+      {
+        id: "adguard-premium",
+        category: "android",
+        title: "AdGuard",
+        version: "v4.3 • Premium",
+        badge: "No-Root",
+        badgeColor: "text-blue-400 bg-blue-950/60 border border-blue-800/40",
+        size: "29.1 MB",
+        shortDesc: "Block all intrusive ads and trackers across applications.",
+        avatarText: "AD",
+        avatarBg: "bg-emerald-500/10 text-emerald-400 border border-emerald-500/20",
+        url: "https://adguard.com"
+      },
+      {
+        id: "capcut-video",
+        category: "android",
+        title: "CapCut Video",
+        version: "v11.9 • Pro",
+        badge: "Unlocked",
+        badgeColor: "text-purple-400 bg-purple-950/60 border border-purple-800/40",
+        size: "124 MB",
+        shortDesc: "Pro video editing with 4K export and cinematic VIP filters.",
+        avatarText: "CC",
+        avatarBg: "bg-slate-800 text-white border border-slate-700",
+        url: "https://capcut.com"
+      },
+      {
+        id: "telegram-plus",
+        category: "android",
+        title: "Telegram Plus",
+        version: "v10.8 • Mod",
+        badge: "Ghost",
+        badgeColor: "text-amber-400 bg-amber-950/60 border border-amber-800/40",
+        size: "71.5 MB",
+        shortDesc: "Enhanced messaging with ghost mode, hidden chat tabs & privacy.",
+        avatarText: "TG",
+        avatarBg: "bg-sky-500/10 text-sky-400 border border-sky-500/20",
+        url: "https://telegram.org"
+      },
 
-  function applyTheme(theme) {
-    if (theme === 'dark') {
-      htmlEl.classList.add('dark');
-    } else if (theme === 'light') {
-      htmlEl.classList.remove('dark');
-    } else {
-      // Auto (system preference)
-      if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-        htmlEl.classList.add('dark');
-      } else {
-        htmlEl.classList.remove('dark');
+      // Android TV Apps
+      {
+        id: "smarttube-next",
+        category: "android-tv",
+        title: "SmartTube",
+        version: "v21.84 • Stable",
+        badge: "Ad-Free",
+        badgeColor: "text-emerald-400 bg-emerald-950/60 border border-emerald-800/40",
+        size: "21.0 MB",
+        shortDesc: "Advanced YouTube player for TV boxes with 4K HDR and SponsorBlock.",
+        avatarText: "STN",
+        avatarBg: "bg-red-600 text-white shadow-xs",
+        url: "https://smarttubeapp.github.io"
+      },
+      {
+        id: "kodi-omega",
+        category: "android-tv",
+        title: "Kodi Omega",
+        version: "v21.0 • ARM64",
+        badge: "Media Hub",
+        badgeColor: "text-cyan-400 bg-cyan-950/60 border border-cyan-800/40",
+        size: "64.8 MB",
+        shortDesc: "Open source entertainment media center optimized for remote control.",
+        avatarText: "KOD",
+        avatarBg: "bg-cyan-600 text-white shadow-xs",
+        url: "https://kodi.tv"
+      },
+
+      // Desktop & Laptop
+      {
+        id: "idm-repack",
+        category: "desktop",
+        title: "IDM Repack",
+        version: "v6.42 b18 • Clean",
+        badge: "Auto-Patch",
+        badgeColor: "text-blue-400 bg-blue-950/60 border border-blue-800/40",
+        size: "12.8 MB",
+        shortDesc: "Turbocharged download accelerator with smart multi-thread pipes.",
+        avatarText: "IDM",
+        avatarBg: "bg-blue-600 text-white shadow-xs",
+        url: "https://internetdownloadmanager.com"
+      },
+      {
+        id: "7zip-x64",
+        category: "desktop",
+        title: "7-Zip x64",
+        version: "v24.05 • Free",
+        badge: "OpenSrc",
+        badgeColor: "text-emerald-400 bg-emerald-950/60 border border-emerald-800/40",
+        size: "1.5 MB",
+        shortDesc: "High compression ratio archiver with AES-256 encryption.",
+        avatarText: "7Z",
+        avatarBg: "bg-sky-700 text-white shadow-xs",
+        url: "https://7-zip.org"
+      },
+
+      // Router Firmware
+      {
+        id: "tenda-f3-n301",
+        category: "router",
+        title: "Tenda F3 / N301",
+        version: "v12.01 • Global",
+        badge: "Tenda",
+        badgeColor: "text-orange-400 bg-orange-950/60 border border-orange-800/40",
+        size: "4.2 MB",
+        shortDesc: "Official global unbrick recovery flash BIN file for Tenda 300M.",
+        avatarText: "📁",
+        avatarBg: "bg-orange-500/20 text-orange-400 border border-orange-500/30",
+        url: "https://tendacn.com"
+      },
+      {
+        id: "tplink-wr840n",
+        category: "router",
+        title: "TP-Link WR840N",
+        version: "v6.20 • Fixed",
+        badge: "TP-Link",
+        badgeColor: "text-cyan-400 bg-cyan-950/60 border border-cyan-800/40",
+        size: "3.8 MB",
+        shortDesc: "Factory firmware binary ROM file. Resolves 2.4GHz stability loop.",
+        avatarText: "📁",
+        avatarBg: "bg-cyan-500/20 text-cyan-400 border border-cyan-500/30",
+        url: "https://tp-link.com"
+      }
+    ];
+
+    // Extra 16 dynamic items loaded smoothly when clicking "View More"
+    const additionalApps = [
+      { id: "termux-app", category: "android", title: "Termux Terminal", version: "v0.118 • Full", badge: "OpenSource", badgeColor: "text-emerald-400 bg-emerald-950/60", size: "97.0 MB", shortDesc: "Complete Linux terminal environment.", avatarText: ">_", avatarBg: "bg-slate-800 text-emerald-400", url: "https://github.com/termux/termux-app" },
+      { id: "newpipe-app", category: "android", title: "NewPipe Lite", version: "v0.27 • Clean", badge: "Ad-Free", badgeColor: "text-rose-400 bg-rose-950/60", size: "11.4 MB", shortDesc: "Lightweight video player with background audio.", avatarText: "NP", avatarBg: "bg-rose-600 text-white", url: "https://newpipe.net" },
+      { id: "rar-app", category: "android", title: "RAR Premium", version: "v7.23 • VIP", badge: "Premium", badgeColor: "text-purple-400 bg-purple-950/60", size: "5.0 MB", shortDesc: "Official archive compressor and unzipper.", avatarText: "RAR", avatarBg: "bg-amber-600 text-white", url: "https://rarlab.com" },
+      { id: "vlc-tv", category: "android-tv", title: "VLC for Android TV", version: "v3.5 • All-Codecs", badge: "Player", badgeColor: "text-orange-400 bg-orange-950/60", size: "33.2 MB", shortDesc: "Plays all video formats on smart TV.", avatarText: "VLC", avatarBg: "bg-orange-600 text-white", url: "https://videolan.org" },
+      { id: "sfttv-tv", category: "android-tv", title: "Send Files to TV", version: "v1.2 • Fast", badge: "WiFi", badgeColor: "text-sky-400 bg-sky-950/60", size: "4.7 MB", shortDesc: "Instantly transfer APKs from phone to TV.", avatarText: "SFT", avatarBg: "bg-sky-600 text-white", url: "https://github.com" },
+      { id: "obs-pc", category: "desktop", title: "OBS Studio", version: "v30.2 • Win/Mac", badge: "Stream", badgeColor: "text-purple-400 bg-purple-950/60", size: "128 MB", shortDesc: "Live streaming and screen recording studio.", avatarText: "OBS", avatarBg: "bg-purple-800 text-white", url: "https://obsproject.com" },
+      { id: "rufus-pc", category: "desktop", title: "Rufus USB Tool", version: "v4.5 • Portable", badge: "Bootable", badgeColor: "text-teal-400 bg-teal-950/60", size: "1.4 MB", shortDesc: "Create bootable USB drives cleanly.", avatarText: "RUF", avatarBg: "bg-teal-700 text-white", url: "https://rufus.ie" },
+      { id: "openwrt-rom", category: "router", title: "OpenWrt Generic", version: "v23.05 • LuCI", badge: "Custom OS", badgeColor: "text-emerald-400 bg-emerald-950/60", size: "8.9 MB", shortDesc: "Open source router Linux operating system.", avatarText: "📁", avatarBg: "bg-emerald-600/20 text-emerald-400", url: "https://openwrt.org" }
+    ];
+
+    // --- 2. RENDER CATEGORIES WITH VARIANT 1 (BOLD BLUE FULL-WIDTH BUTTON) ---
+    const categoriesContainer = document.getElementById('categories-container');
+
+    const categoriesConfig = [
+      { id: "android", title: "Android Apps", badge: "v14 Ready", icon: "📱", badgeStyle: "bg-emerald-950/80 text-emerald-300 border border-emerald-800/40" },
+      { id: "android-tv", title: "Android TV Apps", badge: "Sideload", icon: "📺", badgeStyle: "bg-indigo-950/80 text-indigo-300 border border-indigo-800/40" },
+      { id: "desktop", title: "Desktop & Laptop", badge: "Win/Mac", icon: "💻", badgeStyle: "bg-blue-950/80 text-blue-300 border border-blue-800/40" },
+      { id: "router", title: "Router Firmware", badge: "ROM Files", icon: "📁", badgeStyle: "bg-amber-950/80 text-amber-300 border border-amber-800/40" }
+    ];
+
+    function createCardHTML(app) {
+      // VARIANT 1: BOLD BLUE 100% FULL-WIDTH DOWNLOAD BUTTON
+      return `
+        <div class="bg-[#131b2e] p-3 rounded-2xl border border-[#23304c] hover:border-blue-500/70 shadow-sm flex flex-col justify-between transition-all duration-200 group">
+          <!-- Top Row: Avatar & Title + Version -->
+          <div>
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl ${app.avatarBg} flex items-center justify-center font-black text-xs shrink-0 shadow-inner">
+                ${app.avatarText}
+              </div>
+              <div class="min-w-0 flex-1">
+                <h3 class="text-xs font-bold text-white truncate group-hover:text-blue-400 transition-colors">${app.title}</h3>
+                <p class="text-[10px] text-slate-400 truncate">${app.version}</p>
+              </div>
+            </div>
+
+            <!-- Middle Meta Pill -->
+            <div class="mt-2.5 flex items-center justify-between">
+              <span class="text-[9px] font-bold px-2 py-0.5 rounded-full ${app.badgeColor}">${app.badge}</span>
+              <span class="text-[10px] text-slate-400 font-mono">${app.size}</span>
+            </div>
+          </div>
+
+          <!-- Bottom: 100% FULL WIDTH BOLD BLUE DOWNLOAD BUTTON (VARIANT 1) -->
+          <div class="mt-3 pt-2.5 border-t border-[#1e293b]">
+            <button onclick="triggerDownloadModal('${app.title}', '${app.version}', '${app.size}', '${app.url}')" class="w-full py-2.5 px-3 bg-gradient-to-r from-blue-600 via-blue-500 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white text-[11.5px] font-black rounded-xl shadow-md shadow-blue-500/20 active:scale-95 transition-all flex items-center justify-center gap-1.5 cursor-pointer">
+              <i class="ph-bold ph-download-simple text-sm"></i>
+              <span>Download • ${app.size}</span>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderFeed(filterQuery = '') {
+      categoriesContainer.innerHTML = '';
+
+      categoriesConfig.forEach(cat => {
+        let catApps = appsDatabase.filter(a => a.category === cat.id);
+        if (filterQuery) {
+          catApps = catApps.filter(a => a.title.toLowerCase().includes(filterQuery) || a.shortDesc.toLowerCase().includes(filterQuery));
+        }
+        if (catApps.length === 0) return;
+
+        const section = document.createElement('section');
+        section.id = `section-${cat.id}`;
+        section.className = "space-y-3";
+
+        let cardsHtml = '';
+        catApps.forEach(app => {
+          cardsHtml += createCardHTML(app);
+        });
+
+        section.innerHTML = `
+          <!-- Category Header -->
+          <div class="flex items-center justify-between px-1">
+            <div class="flex items-center gap-2">
+              <span class="text-base">${cat.icon}</span>
+              <h2 class="text-sm sm:text-base font-black text-white tracking-tight">${cat.title}</h2>
+              <span class="text-[9.5px] font-bold px-2 py-0.5 rounded-full ${cat.badgeStyle}">${cat.badge}</span>
+            </div>
+            <button onclick="loadMoreCards('${cat.id}')" class="text-xs text-blue-400 hover:text-blue-300 font-bold hover:underline flex items-center gap-0.5 transition">
+              <span>View More</span>
+              <i class="ph-bold ph-caret-right text-xs"></i>
+            </button>
+          </div>
+
+          <!-- Cards Grid (2 cols on mobile, 4 on desktop) -->
+          <div id="grid-${cat.id}" class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5">
+            ${cardsHtml}
+          </div>
+        `;
+
+        categoriesContainer.appendChild(section);
+      });
+    }
+
+    renderFeed();
+
+    // --- 3. DYNAMIC 16+ CARDS LOAD ON 'VIEW MORE' ---
+    function loadMoreCards(catId) {
+      const grid = document.getElementById(`grid-${catId}`);
+      if (!grid) return;
+
+      const extras = additionalApps.filter(a => a.category === catId || catId === 'android');
+      extras.forEach(app => {
+        const temp = document.createElement('div');
+        temp.innerHTML = createCardHTML(app);
+        const card = temp.firstElementChild;
+        card.classList.add('animate-fadeIn');
+        grid.appendChild(card);
+      });
+
+      // Notification
+      const btn = event.currentTarget;
+      if (btn) {
+        btn.innerHTML = `<span>All Loaded</span> <i class="ph-bold ph-check text-xs"></i>`;
+        btn.disabled = true;
       }
     }
-    localStorage.setItem('snapps_theme_preference', theme);
-    updateThemeButtonsUI(theme);
-  }
 
-  function updateThemeButtonsUI(currentTheme) {
-    themeButtons.forEach(btn => {
-      const btnVal = btn.getAttribute('data-theme-val');
-      if (btnVal === currentTheme) {
-        btn.classList.add('bg-blue-600', 'text-white');
-        btn.classList.remove('text-slate-600', 'dark:text-slate-400');
-      } else {
-        btn.classList.remove('bg-blue-600', 'text-white');
-      }
-    });
-  }
+    // --- 4. 5-SECOND DOWNLOAD MODAL ENGINE ---
+    let countdownInterval;
+    const downloadModal = document.getElementById('download-modal');
+    const modalCard = document.getElementById('download-modal-card');
+    const modalAppTitle = document.getElementById('modal-app-title');
+    const modalAppVersion = document.getElementById('modal-app-version');
+    const modalOfficialLink = document.getElementById('modal-official-link');
+    const countdownTimer = document.getElementById('countdown-timer');
+    const countdownStatus = document.getElementById('countdown-status');
+    const countdownCircle = document.getElementById('countdown-circle');
+    const directDlBtn = document.getElementById('direct-download-btn');
+    const directBtnText = document.getElementById('direct-btn-text');
 
-  // Load saved theme or default to auto
-  const savedTheme = localStorage.getItem('snapps_theme_preference') || 'auto';
-  applyTheme(savedTheme);
+    function triggerDownloadModal(title, version, size, url) {
+      modalAppTitle.textContent = title;
+      modalAppVersion.textContent = `${version} • ${size}`;
+      modalOfficialLink.href = url;
+      modalOfficialLink.querySelector('span').textContent = url.replace('https://', '');
 
-  // Attach click listener to all theme buttons
-  themeButtons.forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const chosenTheme = btn.getAttribute('data-theme-val');
-      applyTheme(chosenTheme);
-    });
-  });
+      let seconds = 5;
+      countdownTimer.textContent = seconds;
+      countdownStatus.textContent = `${seconds}s`;
+      countdownCircle.style.strokeDashoffset = '0';
 
-  // Listen to OS theme changes if on 'auto'
-  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
-    if (localStorage.getItem('snapps_theme_preference') === 'auto') {
-      applyTheme('auto');
-    }
-  });
+      // Lock button
+      directDlBtn.disabled = true;
+      directDlBtn.className = "w-full bg-slate-800 text-slate-500 py-3 px-3 rounded-xl text-xs font-black flex items-center justify-center gap-2 transition cursor-not-allowed";
+      directBtnText.textContent = `Direct Download Mirror (Wait ${seconds}s)`;
 
-  /* -----------------------------------------------------------
-   * 2. DRAWER OPEN, CLOSE & TOUCH/SWIPE DISMISS
-   * ----------------------------------------------------------- */
-  const drawerContainer = document.getElementById('drawer-container');
-  const drawerPanel = document.getElementById('drawer-panel');
-  const drawerBackdrop = document.getElementById('drawer-backdrop');
-  const openDrawerBtn = document.getElementById('open-drawer-btn');
-  const closeDrawerBtn = document.getElementById('close-drawer-btn');
+      downloadModal.classList.remove('hidden');
+      setTimeout(() => {
+        modalCard.classList.remove('scale-95');
+        modalCard.classList.add('scale-100');
+      }, 10);
 
-  function openDrawer() {
-    drawerContainer.classList.remove('hidden');
-    requestAnimationFrame(() => {
-      drawerBackdrop.classList.remove('opacity-0');
-      drawerPanel.classList.remove('-translate-x-full');
-      document.body.classList.add('overflow-hidden');
-    });
-  }
-
-  function closeDrawer() {
-    drawerBackdrop.classList.add('opacity-0');
-    drawerPanel.classList.add('-translate-x-full');
-    setTimeout(() => {
-      drawerContainer.classList.add('hidden');
-      document.body.classList.remove('overflow-hidden');
-    }, 300);
-  }
-
-  openDrawerBtn.addEventListener('click', openDrawer);
-  closeDrawerBtn.addEventListener('click', closeDrawer);
-  drawerBackdrop.addEventListener('click', closeDrawer);
-
-  // Touch Swipe To Close Handler
-  let touchStartX = 0;
-  let touchEndX = 0;
-
-  drawerPanel.addEventListener('touchstart', (e) => {
-    touchStartX = e.changedTouches[0].screenX;
-  }, { passive: true });
-
-  drawerPanel.addEventListener('touchend', (e) => {
-    touchEndX = e.changedTouches[0].screenX;
-    if (touchStartX - touchEndX > 50) {
-      // Swiped left
-      closeDrawer();
-    }
-  }, { passive: true });
-
-  /* -----------------------------------------------------------
-   * 3. QUICK SEARCH TOGGLE
-   * ----------------------------------------------------------- */
-  const searchToggleBtn = document.getElementById('search-toggle-btn');
-  const searchBar = document.getElementById('search-bar');
-  searchToggleBtn.addEventListener('click', () => {
-    searchBar.classList.toggle('hidden');
-    if (!searchBar.classList.contains('hidden')) {
-      document.getElementById('live-search-input').focus();
-    }
-  });
-
-  /* -----------------------------------------------------------
-   * 4. CENTERED DOWNLOAD MODAL & 3-SECOND CIRCULAR TIMER
-   * ----------------------------------------------------------- */
-  const downloadModal = document.getElementById('download-modal');
-  const downloadModalCard = document.getElementById('download-modal-card');
-  const modalAppTitle = document.getElementById('modal-app-title');
-  const modalAppVersion = document.getElementById('modal-app-version');
-  const modalOfficialLink = document.getElementById('modal-official-link');
-  const countdownTimer = document.getElementById('countdown-timer');
-  const countdownStatus = document.getElementById('countdown-status');
-  const countdownCircle = document.getElementById('countdown-circle');
-  const directDownloadBtn = document.getElementById('direct-download-btn');
-  const directBtnText = document.getElementById('direct-btn-text');
-
-  let countdownInterval;
-
-  function openDownloadModal(title, version, officialUrl, fileSize) {
-    modalAppTitle.textContent = title;
-    modalAppVersion.textContent = `${version} • ${fileSize}`;
-    modalOfficialLink.href = officialUrl;
-    modalOfficialLink.textContent = officialUrl.replace('https://', '');
-
-    // Reset 3-second Countdown & Ring
-    clearInterval(countdownInterval);
-    let secondsLeft = 3;
-    const totalSeconds = 3;
-    const circumference = 94.2; // 2 * PI * 15
-
-    countdownTimer.textContent = `${secondsLeft}`;
-    countdownStatus.textContent = `${secondsLeft}s`;
-    countdownCircle.style.strokeDashoffset = '0';
-
-    directDownloadBtn.disabled = true;
-    directDownloadBtn.className = "w-full bg-slate-300 dark:bg-slate-700 text-slate-500 dark:text-slate-400 py-2.5 px-3 rounded-lg text-xs font-black flex items-center justify-center space-x-2 transition cursor-not-allowed";
-    directBtnText.textContent = `Direct Download Mirror (Wait ${secondsLeft}s)`;
-
-    downloadModal.classList.remove('hidden');
-    document.body.classList.add('overflow-hidden');
-    requestAnimationFrame(() => {
-      downloadModalCard.classList.remove('scale-95');
-      downloadModalCard.classList.add('scale-100');
-    });
-
-    countdownInterval = setInterval(() => {
-      secondsLeft--;
-      if (secondsLeft > 0) {
-        countdownTimer.textContent = `${secondsLeft}`;
-        countdownStatus.textContent = `${secondsLeft}s`;
-        const offset = circumference - (secondsLeft / totalSeconds) * circumference;
+      clearInterval(countdownInterval);
+      countdownInterval = setInterval(() => {
+        seconds--;
+        countdownTimer.textContent = seconds;
+        countdownStatus.textContent = `${seconds}s`;
+        
+        // Circular offset
+        const offset = ((5 - seconds) / 5) * 94.2;
         countdownCircle.style.strokeDashoffset = offset;
-        directBtnText.textContent = `Direct Download Mirror (Wait ${secondsLeft}s)`;
-      } else {
-        clearInterval(countdownInterval);
-        countdownCircle.style.strokeDashoffset = circumference;
-        countdownTimer.textContent = "✓";
-        countdownStatus.textContent = "Ready!";
-        countdownStatus.className = "text-[10px] font-bold px-2 py-0.5 bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 rounded";
 
-        // Unlock download button
-        directDownloadBtn.disabled = false;
-        directDownloadBtn.className = "w-full bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white py-2.5 px-3 rounded-lg text-xs font-black flex items-center justify-center space-x-2 transition shadow-md cursor-pointer animate-pulse";
-        directBtnText.textContent = `Direct Download Mirror (${fileSize})`;
+        if (seconds <= 0) {
+          clearInterval(countdownInterval);
+          countdownStatus.textContent = "Ready!";
+          countdownStatus.className = "text-[10px] font-bold px-2 py-0.5 bg-emerald-950 text-emerald-400 rounded border border-emerald-800/40";
+          
+          // Variant 1 Bold Blue Active Button inside modal
+          directDlBtn.disabled = false;
+          directDlBtn.className = "w-full bg-gradient-to-r from-blue-600 via-blue-500 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white py-3 px-3 rounded-xl text-xs font-black flex items-center justify-center gap-2 shadow-lg shadow-blue-500/25 active:scale-95 transition cursor-pointer animate-pulse";
+          directBtnText.textContent = `Direct Download Mirror (${size})`;
 
-        directDownloadBtn.onclick = function() {
-          alert(`Starting verified secure download for ${title} (${fileSize})...`);
-        };
+          directDlBtn.onclick = function() {
+            window.open(url, '_blank');
+            closeDownloadModal();
+          };
+        } else {
+          directBtnText.textContent = `Direct Download Mirror (Wait ${seconds}s)`;
+        }
+      }, 1000);
+    }
+
+    function closeDownloadModal() {
+      clearInterval(countdownInterval);
+      modalCard.classList.remove('scale-100');
+      modalCard.classList.add('scale-95');
+      setTimeout(() => {
+        downloadModal.classList.add('hidden');
+      }, 200);
+    }
+
+    downloadModal.addEventListener('click', (e) => {
+      if (e.target === downloadModal) closeDownloadModal();
+    });
+
+    // --- 5. SIDEBAR DRAWER CONTROLS ---
+    const menuBtn = document.getElementById('menu-btn');
+    const closeDrawerBtn = document.getElementById('close-drawer');
+    const drawerBackdrop = document.getElementById('drawer-backdrop');
+    const sidebarDrawer = document.getElementById('sidebar-drawer');
+
+    function openDrawer() {
+      drawerBackdrop.classList.remove('hidden');
+      setTimeout(() => {
+        drawerBackdrop.classList.add('opacity-100');
+        sidebarDrawer.classList.remove('-translate-x-full');
+      }, 10);
+    }
+
+    function closeDrawer() {
+      sidebarDrawer.classList.add('-translate-x-full');
+      drawerBackdrop.classList.remove('opacity-100');
+      setTimeout(() => {
+        drawerBackdrop.classList.add('hidden');
+      }, 300);
+    }
+
+    menuBtn?.addEventListener('click', openDrawer);
+    closeDrawerBtn?.addEventListener('click', closeDrawer);
+    drawerBackdrop?.addEventListener('click', closeDrawer);
+
+    function filterCategoryInDrawer(catId) {
+      closeDrawer();
+      const targetSection = document.getElementById(`section-${catId}`);
+      if (targetSection) {
+        targetSection.scrollIntoView({ behavior: 'smooth' });
+        targetSection.classList.add('ring-2', 'ring-blue-500/50', 'rounded-2xl', 'p-2');
+        setTimeout(() => {
+          targetSection.classList.remove('ring-2', 'ring-blue-500/50', 'p-2');
+        }, 2000);
       }
-    }, 1000);
-  }
-
-  function closeDownloadModal() {
-    clearInterval(countdownInterval);
-    downloadModalCard.classList.add('scale-95');
-    setTimeout(() => {
-      downloadModal.classList.add('hidden');
-      document.body.classList.remove('overflow-hidden');
-    }, 150);
-  }
-
-  downloadModal.addEventListener('click', (e) => {
-    if (e.target === downloadModal) {
-      closeDownloadModal();
     }
-  });
 
-  /* -----------------------------------------------------------
-   * 5. ALAMIN SAHEB DESIGNER BOTTOM SHEET / MODAL
-   * ----------------------------------------------------------- */
-  const designerModal = document.getElementById('designer-modal');
+    // --- 6. SEARCH CONTROLS ---
+    const desktopSearch = document.getElementById('desktop-search');
+    const mobileSearchInput = document.getElementById('mobile-search-input');
+    const searchToggleBtn = document.getElementById('search-toggle-btn');
+    const mobileSearchBar = document.getElementById('mobile-search-bar');
 
-  function openDesignerModal() {
-    designerModal.classList.remove('hidden');
-    document.body.classList.add('overflow-hidden');
-  }
+    searchToggleBtn?.addEventListener('click', () => {
+      mobileSearchBar.classList.toggle('hidden');
+      if (!mobileSearchBar.classList.contains('hidden')) {
+        mobileSearchInput.focus();
+      }
+    });
 
-  function closeDesignerModal() {
-    designerModal.classList.add('hidden');
-    document.body.classList.remove('overflow-hidden');
-  }
-
-  designerModal.addEventListener('click', (e) => {
-    if (e.target === designerModal) {
-      closeDesignerModal();
+    function doSearch(e) {
+      const q = e.target.value.toLowerCase().trim();
+      renderFeed(q);
     }
-  });
-</script>
-</body></html>
+
+    desktopSearch?.addEventListener('input', doSearch);
+    mobileSearchInput?.addEventListener('input', doSearch);
+
+    // --- 7. 3-WAY THEME CONTROLLER ---
+    const lightBtn = document.getElementById('theme-light');
+    const autoBtn = document.getElementById('theme-auto');
+    const darkBtn = document.getElementById('theme-dark');
+
+    function applyTheme(mode) {
+      localStorage.setItem('snappshub_theme', mode);
+      [lightBtn, autoBtn, darkBtn].forEach(b => {
+        if(b) b.className = 'p-1.5 rounded-lg hover:text-white transition';
+      });
+
+      if (mode === 'light') {
+        document.documentElement.classList.remove('dark');
+        document.documentElement.classList.add('light');
+        document.body.classList.replace('bg-[#0a0e17]', 'bg-slate-50');
+        document.body.classList.replace('text-slate-100', 'text-slate-900');
+        if(lightBtn) lightBtn.className = 'p-1.5 rounded-lg bg-blue-500/30 text-blue-300 transition';
+      } else if (mode === 'dark') {
+        document.documentElement.classList.remove('light');
+        document.documentElement.classList.add('dark');
+        document.body.classList.replace('bg-slate-50', 'bg-[#0a0e17]');
+        document.body.classList.replace('text-slate-900', 'text-slate-100');
+        if(darkBtn) darkBtn.className = 'p-1.5 rounded-lg bg-blue-500/30 text-blue-300 transition';
+      } else {
+        if(autoBtn) autoBtn.className = 'p-1.5 rounded-lg bg-blue-500/30 text-blue-300 transition';
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+          document.documentElement.classList.remove('dark');
+          document.body.classList.replace('bg-[#0a0e17]', 'bg-slate-50');
+          document.body.classList.replace('text-slate-100', 'text-slate-900');
+        } else {
+          document.documentElement.classList.remove('light');
+          document.body.classList.replace('bg-slate-50', 'bg-[#0a0e17]');
+          document.body.classList.replace('text-slate-900', 'text-slate-100');
+        }
+      }
+    }
+
+    lightBtn?.addEventListener('click', () => applyTheme('light'));
+    darkBtn?.addEventListener('click', () => applyTheme('dark'));
+    autoBtn?.addEventListener('click', () => applyTheme('auto'));
+
+    const savedTheme = localStorage.getItem('snappshub_theme') || 'dark';
+    applyTheme(savedTheme);
+  </script>
+</body>
+</html>
