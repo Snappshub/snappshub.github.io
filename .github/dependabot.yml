@@ -1,0 +1,10 @@
+version: 2
+updates:
+  # Keep GitHub Actions pinned to current supported versions.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    commit-message:
+      prefix: "ci"
+    open-pull-requests-limit: 5
