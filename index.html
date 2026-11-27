@@ -1,81 +1,457 @@
 <!DOCTYPE html>
+
 <html class="dark" lang="bn">
 <head>
-  <meta charset="utf-8"/>
-  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-  <title>SnappsHub - Verified Apps & Firmware Repository</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet"/>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SnappsHub - Verified High-Speed App &amp; Firmware Repository</title>
+<meta content="SnappsHub - Curated high-performance repository for Android, TV, Desktop and Router Firmware with 100% VirusTotal verification." name="description"/>
+<link href="logo.png" rel="icon" type="image/png"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: { gold: '#d4af37', hover: '#c19d28', dark: '#0a0e18', card: '#131826', border: '#1f273d' }
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    @keyframes marquee { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
+    .animate-marquee { display: inline-block; white-space: nowrap; animation: marquee 25s linear infinite; }
+    .animate-marquee:hover { animation-play-state: paused; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0a0e18; }
+    ::-webkit-scrollbar-thumb { background: #1f273d; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #d4af37; }
+  </style>
 </head>
-<body class="bg-[#0a0e18] text-slate-100 min-h-screen font-sans antialiased selection:bg-amber-400 selection:text-black">
-  <header class="bg-gradient-to-r from-amber-600 via-amber-500 to-yellow-500 text-slate-950 text-xs font-bold py-1.5 px-4 overflow-hidden flex items-center gap-3">
-    <div class="flex items-center gap-1.5 bg-black/20 px-2.5 py-0.5 rounded-full uppercase tracking-wider text-[10px]">
-      <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span> LIVE STREAM
+<body class="bg-[#0a0e18] text-slate-100 min-h-screen flex flex-col font-sans antialiased selection:bg-[#d4af37] selection:text-black">
+<!-- 1. LIVE BREAKING MARQUEE TICKER -->
+<header class="bg-gradient-to-r from-amber-600 via-amber-500 to-yellow-500 text-slate-950 text-xs font-bold py-1.5 px-4 overflow-hidden shadow-md flex items-center gap-3 select-none">
+<div class="flex items-center gap-1.5 bg-black/20 backdrop-blur px-2.5 py-0.5 rounded-full uppercase tracking-wider text-[10px]">
+<span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+      LIVE STREAM
     </div>
-    <div class="overflow-hidden flex-1 font-mono text-[11px] truncate">
-      🔥 Latest Drops: RAR Premium v7.23 • Termux Terminal v0.118 • SmartTube Next 4K (Ad-Free) • 7-Zip x64 • Tenda F3/F9 BIN
-    </div>
-  </header>
-  <nav class="sticky top-0 z-40 bg-[#0f1422]/95 backdrop-blur-md border-b border-[#1f273d] px-4 py-3.5 flex items-center justify-between">
-    <a href="index.html" class="flex items-center gap-2">
-      <span class="text-xl font-black text-white">Snapps<span class="text-amber-400">Hub</span></span>
-      <span class="text-[10px] bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 px-1.5 py-0.5 rounded font-bold font-mono">VERIFIED</span>
-    </a>
-    <div class="flex items-center gap-2">
-      <a href="https://t.me/snappshub" target="_blank" class="bg-gradient-to-r from-sky-500 to-blue-600 text-white text-xs font-bold px-3 py-1.5 rounded-xl flex items-center gap-1.5">
-        <i class="fa-brands fa-telegram"></i> <span>Telegram</span>
+<div class="overflow-hidden flex-1 relative">
+<div class="animate-marquee font-mono text-[11px] tracking-wide">
+        🔥 Latest Releases: InShot Pro MOD v2.048 (4K 60FPS Unlocked) • Termux Terminal v0.118 • SmartTube Next 4K (Ad-Free) • Kodi 21 'Omega' • OBS Studio v30.2 • TP-Link TL-WR840N Stable BIN • Verified 100% SHA-256 Hashes
+      </div>
+</div>
+</header>
+<!-- 2. NAVBAR -->
+<nav class="sticky top-0 z-40 bg-[#0f1422]/95 backdrop-blur-md border-b border-[#1f273d] px-4 lg:px-8 py-3.5 transition-all">
+<div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+<!-- Brand Logo -->
+<a class="flex items-center gap-3 group" href="index.html">
+<div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400/20 to-amber-600/10 border border-amber-500/40 p-1 flex items-center justify-center shadow-lg shadow-amber-500/10 group-hover:border-amber-400 transition-all">
+<img alt="SnappsHub Logo" class="w-full h-full object-contain" onerror="this.src='https://placehold.co/80x80/d4af37/000?text=S'" src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg"/>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<span class="text-xl font-black tracking-tight text-white group-hover:text-amber-400 transition-colors">Snapps<span class="text-amber-400">Hub</span></span>
+<span class="text-[10px] bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 px-1.5 py-0.5 rounded font-mono font-bold">VERIFIED</span>
+</div>
+<p class="text-[10px] text-slate-400 -mt-0.5 font-medium tracking-wide">Trusted • Secure • Ultra-Fast</p>
+</div>
+</a>
+<!-- Search Input -->
+<div class="hidden md:flex flex-1 max-w-lg mx-6 relative">
+<i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+<input class="w-full bg-[#171e30] border border-[#232d47] rounded-xl pl-10 pr-4 py-2 text-sm text-slate-200 placeholder-slate-400 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400 transition-all" id="searchInput" placeholder="Search apps, TV APKs, firmware, mod tools..." type="text"/>
+</div>
+<!-- Action Buttons -->
+<div class="flex items-center gap-3">
+<a class="flex items-center gap-2 bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white text-xs font-bold px-3.5 py-2 rounded-xl shadow-lg shadow-sky-500/20 active:scale-95 transition-all" href="https://t.me/snappshub" rel="noopener" target="_blank">
+<i class="fa-brands fa-telegram text-base"></i>
+<span class="hidden sm:inline">Join Telegram</span>
+</a>
+<a class="flex items-center gap-1.5 bg-[#171e30] hover:bg-[#202942] text-slate-300 hover:text-white border border-[#232d47] text-xs font-semibold px-3 py-2 rounded-xl transition-all" href="admin.html">
+<i class="fa-solid fa-user-shield text-amber-400"></i>
+<span class="hidden sm:inline">Admin</span>
+</a>
+</div>
+</div>
+</nav>
+<!-- 3. TOP SPONSORED BANNER -->
+<section class="max-w-7xl mx-auto w-full px-4 lg:px-8 mt-4">
+<div class="bg-gradient-to-r from-slate-900 via-[#131c31] to-slate-900 border border-[#233152] rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xl">
+<div class="flex items-center gap-3.5">
+<div class="w-12 h-12 rounded-xl bg-sky-500/10 border border-sky-500/30 flex items-center justify-center text-sky-400 text-2xl">
+<i class="fa-solid fa-shield-halved"></i>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<span class="text-[10px] bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded-full font-bold uppercase tracking-wider">Sponsored Accelerator</span>
+<span class="text-xs text-emerald-400 font-semibold"><i class="fa-solid fa-bolt"></i> 10Gbps CDN Node</span>
+</div>
+<h4 class="text-sm sm:text-base font-bold text-white mt-0.5">Speed Up All Downloads by 500% with Turbo VPN Tunnel</h4>
+<p class="text-xs text-slate-400">Bypass ISP throttling and unlock direct military-grade SSL encrypted pipes.</p>
+</div>
+</div>
+<a class="w-full sm:w-auto text-center bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-black text-xs px-5 py-2.5 rounded-xl shadow-lg shadow-amber-500/20 active:scale-95 transition-all" href="https://t.me/snappshub" target="_blank">
+        ACTIVATE 10 GBPS
       </a>
-      <a href="admin/index.html" class="bg-[#171e30] text-slate-300 border border-[#232d47] text-xs font-semibold px-3 py-1.5 rounded-xl">
-        <i class="fa-solid fa-user-shield text-amber-400"></i> <span>Admin</span>
-      </a>
-    </div>
-  </nav>
-  <main class="max-w-6xl mx-auto p-4 space-y-6">
-    <div class="text-center py-8 space-y-2">
-      <h1 class="text-3xl font-black text-white">High-Speed Verified Software & Firmware</h1>
-      <p class="text-xs text-slate-400">100% VirusTotal Tested & SHA-256 Hash Verified Repositories</p>
-    </div>
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="appsGrid">
-      <!-- App Card 1 -->
-      <div class="bg-[#131826] border border-[#1f273d] rounded-2xl p-4 flex flex-col justify-between">
-        <div>
-          <span class="text-[10px] bg-amber-400/10 text-amber-400 px-1.5 py-0.5 rounded font-mono font-bold">VIP MOD</span>
-          <h3 class="text-sm font-bold text-white mt-1">RAR for Android</h3>
-          <p class="text-xs text-slate-400 mt-1">Full Premium unlocked file compression archive manager.</p>
-        </div>
-        <div class="mt-4 pt-3 border-t border-[#1c2438] flex items-center justify-between">
-          <span class="text-xs text-slate-400">5 MB • Clean</span>
-          <a href="https://www.rarlab.com/download.htm" target="_blank" class="px-3 py-1.5 bg-emerald-600 text-white rounded-xl text-xs font-bold">Download</a>
-        </div>
-      </div>
-      <!-- App Card 2 -->
-      <div class="bg-[#131826] border border-[#1f273d] rounded-2xl p-4 flex flex-col justify-between">
-        <div>
-          <span class="text-[10px] bg-sky-400/10 text-sky-400 px-1.5 py-0.5 rounded font-mono font-bold">F-DROID</span>
-          <h3 class="text-sm font-bold text-white mt-1">Termux Terminal</h3>
-          <p class="text-xs text-slate-400 mt-1">Linux terminal emulator & environment for Android.</p>
-        </div>
-        <div class="mt-4 pt-3 border-t border-[#1c2438] flex items-center justify-between">
-          <span class="text-xs text-slate-400">97 MB • Free</span>
-          <a href="https://github.com/termux/termux-app/releases" target="_blank" class="px-3 py-1.5 bg-emerald-600 text-white rounded-xl text-xs font-bold">Download</a>
-        </div>
-      </div>
-      <!-- App Card 3 -->
-      <div class="bg-[#131826] border border-[#1f273d] rounded-2xl p-4 flex flex-col justify-between">
-        <div>
-          <span class="text-[10px] bg-rose-400/10 text-rose-400 px-1.5 py-0.5 rounded font-mono font-bold">NO ADS</span>
-          <h3 class="text-sm font-bold text-white mt-1">SmartTube Next 4K</h3>
-          <p class="text-xs text-slate-400 mt-1">Advanced YouTube client for Android TV boxes.</p>
-        </div>
-        <div class="mt-4 pt-3 border-t border-[#1c2438] flex items-center justify-between">
-          <span class="text-xs text-slate-400">19 MB • TV Edition</span>
-          <a href="https://github.com/yuliskov/SmartTube" target="_blank" class="px-3 py-1.5 bg-emerald-600 text-white rounded-xl text-xs font-bold">Download</a>
-        </div>
-      </div>
-    </div>
-  </main>
-  <footer class="p-6 border-t border-[#1f273d] text-center text-xs text-slate-500">
-    © 2026 SnappsHub. Designed by <strong class="text-amber-400">Alamin Saheb</strong>.
-  </footer>
+</div>
+</section>
+<!-- 4. MAIN CONTENT CONTAINER (CATEGORIES & APPS) -->
+<main class="max-w-7xl mx-auto w-full px-4 lg:px-8 py-8 flex-1 space-y-10" id="mainContainer">
+<!-- CATEGORY 1: ANDROID APPS -->
+<section>
+<div class="flex items-center justify-between mb-4 border-b border-[#1f273d] pb-2">
+<div class="flex items-center gap-2.5">
+<i class="fa-brands fa-android text-emerald-400 text-xl"></i>
+<h2 class="text-lg font-bold text-white tracking-wide">Android Apps</h2>
+<span class="text-xs bg-[#171e30] text-slate-400 border border-[#232d47] px-2 py-0.5 rounded-full font-mono">4 Items</span>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="cat-android">
+<!-- InShot Card -->
+<div class="bg-[#131826] border border-[#1f273d] hover:border-amber-400/50 rounded-2xl p-4 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/50 group">
+<div class="flex items-start gap-3.5 mb-3">
+<img alt="InShot Pro" class="w-14 h-14 rounded-2xl object-cover border border-[#26314d] group-hover:scale-105 transition-transform auto-app-icon" data-pkg="com.camerasideas.instashot" onerror="this.src='https://placehold.co/120x120/1f273d/d4af37?text=InShot'" src="https://play-lh.googleusercontent.com/w1-oF27q77f4o7m8gG_Y1A5rU3N7r_Q4rP4C3E2e-0=s180"/>
+<div class="flex-1 min-w-0">
+<span class="text-[10px] bg-amber-400/10 text-amber-400 border border-amber-400/30 px-1.5 py-0.5 rounded font-bold font-mono">VIP MOD</span>
+<h3 class="text-sm font-bold text-white truncate mt-1 group-hover:text-amber-400 transition-colors">InShot Pro MOD</h3>
+<p class="text-[11px] text-slate-400">v2.048.1444 • 78.4 MB</p>
+</div>
+</div>
+<p class="text-xs text-slate-400 line-clamp-2 mb-4 leading-relaxed">Full VIP features unlocked, 4K 60FPS Ultra-HD rendering, zero watermark, all filters free.</p>
+<div class="flex items-center gap-2 pt-2 border-t border-[#1c2438]">
+<a class="flex-1 text-center bg-[#1b2236] hover:bg-[#252f4a] text-slate-200 hover:text-white text-xs font-semibold py-2 rounded-xl transition-all" href="app-details.html?app=inshot">Details</a>
+<button class="flex-1 text-center bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white text-xs font-bold py-2 rounded-xl shadow-md shadow-emerald-500/20 active:scale-95 transition-all" onclick="triggerDownloadModal('InShot Pro MOD APK (v2.048)', '78.4 MB', 'https://github.com/snappshub')">Download</button>
+</div>
+</div>
+<!-- Termux Terminal -->
+<div class="bg-[#131826] border border-[#1f273d] hover:border-amber-400/50 rounded-2xl p-4 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/50 group">
+<div class="flex items-start gap-3.5 mb-3">
+<img alt="Termux" class="w-14 h-14 rounded-2xl object-cover border border-[#26314d] group-hover:scale-105 transition-transform auto-app-icon" data-pkg="com.termux" onerror="this.src='https://placehold.co/120x120/1f273d/38bdf8?text=&gt;_'" src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg"/>
+<div class="flex-1 min-w-0">
+<span class="text-[10px] bg-sky-400/10 text-sky-400 border border-sky-400/30 px-1.5 py-0.5 rounded font-bold font-mono">F-DROID</span>
+<h3 class="text-sm font-bold text-white truncate mt-1 group-hover:text-amber-400 transition-colors">Termux Terminal</h3>
+<p class="text-[11px] text-slate-400">v0.118.1 • 97.0 MB</p>
+</div>
+</div>
+<p class="text-xs text-slate-400 line-clamp-2 mb-4 leading-relaxed">Full Linux terminal emulator &amp; complete environment with packages, Python, OpenSSH &amp; Git.</p>
+<div class="flex items-center gap-2 pt-2 border-t border-[#1c2438]">
+<a class="flex-1 text-center bg-[#1b2236] hover:bg-[#252f4a] text-slate-200 hover:text-white text-xs font-semibold py-2 rounded-xl transition-all" href="app-details.html?app=termux">Details</a>
+<button class="flex-1 text-center bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white text-xs font-bold py-2 rounded-xl shadow-md shadow-emerald-500/20 active:scale-95 transition-all" onclick="triggerDownloadModal('Termux Terminal (v0.118.1)', '97.0 MB', 'https://github.com/snappshub')">Download</button>
+</div>
+</div>
+<!-- RAR for Android -->
+<div class="bg-[#131826] border border-[#1f273d] hover:border-amber-400/50 rounded-2xl p-4 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/50 group">
+<div class="flex items-start gap-3.5 mb-3">
+<img alt="RAR" class="w-14 h-14 rounded-2xl object-cover border border-[#26314d] group-hover:scale-105 transition-transform auto-app-icon" data-pkg="com.rarlab.rar" onerror="this.src='https://placehold.co/120x120/1f273d/d4af37?text=RAR'" src="https://play-lh.googleusercontent.com/p04K9b0-w9Z5T9N6q7L8H8k3_d4v9v_4k0q-7_x8w=s180"/>
+<div class="flex-1 min-w-0">
+<span class="text-[10px] bg-purple-400/10 text-purple-400 border border-purple-400/30 px-1.5 py-0.5 rounded font-bold font-mono">PREMIUM</span>
+<h3 class="text-sm font-bold text-white truncate mt-1 group-hover:text-amber-400 transition-colors">RAR Premium</h3>
+<p class="text-[11px] text-slate-400">v7.23.build134 • 5.0 MB</p>
+</div>
+</div>
+<p class="text-xs text-slate-400 line-clamp-2 mb-4 leading-relaxed">Official RARLAB archive manager, unpack RAR, ZIP, TAR, GZ, 7z with multi-core benchmark.</p>
+<div class="flex items-center gap-2 pt-2 border-t border-[#1c2438]">
+<a class="flex-1 text-center bg-[#1b2236] hover:bg-[#252f4a] text-slate-200 hover:text-white text-xs font-semibold py-2 rounded-xl transition-all" href="app-details.html?app=rar">Details</a>
+<button class="flex-1 text-center bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white text-xs font-bold py-2 rounded-xl shadow-md shadow-emerald-500/20 active:scale-95 transition-all" onclick="triggerDownloadModal('RAR Premium (v7.23.build134)', '5.0 MB', 'https://github.com/snappshub')">Download</button>
+</div>
+</div>
+<!-- Telegram Direct -->
+<div class="bg-[#131826] border border-[#1f273d] hover:border-amber-400/50 rounded-2xl p-4 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/50 group">
+<div class="flex items-start gap-3.5 mb-3">
+<img alt="Telegram" class="w-14 h-14 rounded-2xl object-cover border border-[#26314d] group-hover:scale-105 transition-transform auto-app-icon" data-pkg="org.telegram.messenger" onerror="this.src='https://placehold.co/120x120/1f273d/38bdf8?text=TG'" src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg"/>
+<div class="flex-1 min-w-0">
+<span class="text-[10px] bg-blue-400/10 text-blue-400 border border-blue-400/30 px-1.5 py-0.5 rounded font-bold font-mono">OFFICIAL</span>
+<h3 class="text-sm font-bold text-white truncate mt-1 group-hover:text-amber-400 transition-colors">Telegram Direct</h3>
+<p class="text-[11px] text-slate-400">v10.9.0 • 68.0 MB</p>
+</div>
+</div>
+<p class="text-xs text-slate-400 line-clamp-2 mb-4 leading-relaxed">Direct APK with fewer restrictions, faster updates &amp; auto-sync across all mobile &amp; desktop devices.</p>
+<div class="flex items-center gap-2 pt-2 border-t border-[#1c2438]">
+<a class="flex-1 text-center bg-[#1b2236] hover:bg-[#252f4a] text-slate-200 hover:text-white text-xs font-semibold py-2 rounded-xl transition-all" href="app-details.html?app=telegram">Details</a>
+<button class="flex-1 text-center bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white text-xs font-bold py-2 rounded-xl shadow-md shadow-emerald-500/20 active:scale-95 transition-all" onclick="triggerDownloadModal('Telegram Direct APK (v10.9.0)', '68.0 MB', 'https://github.com/snappshub')">Download</button>
+</div>
+</div>
+</div>
+</section>
+<!-- CATEGORY 2: ANDROID TV APPS -->
+<section>
+<div class="flex items-center justify-between mb-4 border-b border-[#1f273d] pb-2">
+<div class="flex items-center gap-2.5">
+<i class="fa-solid fa-tv text-sky-400 text-xl"></i>
+<h2 class="text-lg font-bold text-white tracking-wide">Android TV Apps</h2>
+<span class="text-xs bg-[#171e30] text-slate-400 border border-[#232d47] px-2 py-0.5 rounded-full font-mono">3 Items</span>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="cat-tv">
+<!-- SmartTube -->
+<div class="bg-[#131826] border border-[#1f273d] hover:border-amber-400/50 rounded-2xl p-4 flex flex-col justify-between transition-all group">
+<div class="flex items-start gap-3.5 mb-3">
+<div class="w-14 h-14 rounded-2xl bg-red-600/20 border border-red-500/40 flex items-center justify-center text-red-400 text-2xl font-black">S</div>
+<div class="flex-1 min-w-0">
+<span class="text-[10px] bg-red-400/10 text-red-400 border border-red-400/30 px-1.5 py-0.5 rounded font-bold font-mono">SPONSORBLOCK</span>
+<h3 class="text-sm font-bold text-white truncate mt-1 group-hover:text-amber-400 transition-colors">SmartTube Next</h3>
+<p class="text-[11px] text-slate-400">v21.85 Stable • 19.0 MB</p>
+</div>
+</div>
+<p class="text-xs text-slate-400 line-clamp-2 mb-4 leading-relaxed">Advanced YouTube client for Android TV &amp; TV boxes without Google Play services, 4K HDR &amp; no ads.</p>
+<div class="flex items-center gap-2 pt-2 border-t border-[#1c2438]">
+<a class="flex-1 text-center bg-[#1b2236] hover:bg-[#252f4a] text-slate-200 text-xs font-semibold py-2 rounded-xl transition-all" href="app-details.html?app=smarttube">Details</a>
+<button class="flex-1 text-center bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white text-xs font-bold py-2 rounded-xl transition-all" onclick="triggerDownloadModal('SmartTube Next (v21.85)', '19.0 MB', 'https://github.com/snappshub')">Download</button>
+</div>
+</div>
+<!-- Kodi TV -->
+<div class="bg-[#131826] border border-[#1f273d] hover:border-amber-400/50 rounded-2xl p-4 flex flex-col justify-between transition-all group">
+<div class="flex items-start gap-3.5 mb-3">
+<div class="w-14 h-14 rounded-2xl bg-cyan-600/20 border border-cyan-500/40 flex items-center justify-center text-cyan-400 text-2xl"><i class="fa-solid fa-play"></i></div>
+<div class="flex-1 min-w-0">
+<span class="text-[10px] bg-cyan-400/10 text-cyan-400 border border-cyan-400/30 px-1.5 py-0.5 rounded font-bold font-mono">MEDIA HUB</span>
+<h3 class="text-sm font-bold text-white truncate mt-1 group-hover:text-amber-400 transition-colors">Kodi 21 'Omega'</h3>
+<p class="text-[11px] text-slate-400">v21.0 Final • 78.0 MB</p>
+</div>
+</div>
+<p class="text-xs text-slate-400 line-clamp-2 mb-4 leading-relaxed">Ultimate open-source home theater software for TV remote control, addons, movies and music streaming.</p>
+<div class="flex items-center gap-2 pt-2 border-t border-[#1c2438]">
+<a class="flex-1 text-center bg-[#1b2236] hover:bg-[#252f4a] text-slate-200 text-xs font-semibold py-2 rounded-xl transition-all" href="app-details.html?app=kodi">Details</a>
+<button class="flex-1 text-center bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white text-xs font-bold py-2 rounded-xl transition-all" onclick="triggerDownloadModal('Kodi 21 Omega', '78.0 MB', 'https://github.com/snappshub')">Download</button>
+</div>
+</div>
+<!-- TV Bro Web Browser -->
+<div class="bg-[#131826] border border-[#1f273d] hover:border-amber-400/50 rounded-2xl p-4 flex flex-col justify-between transition-all group">
+<div class="flex items-start gap-3.5 mb-3">
+<div class="w-14 h-14 rounded-2xl bg-indigo-600/20 border border-indigo-500/40 flex items-center justify-center text-indigo-400 text-2xl"><i class="fa-solid fa-globe"></i></div>
+<div class="flex-1 min-w-0">
+<span class="text-[10px] bg-indigo-400/10 text-indigo-400 border border-indigo-400/30 px-1.5 py-0.5 rounded font-bold font-mono">TV BROWSER</span>
+<h3 class="text-sm font-bold text-white truncate mt-1 group-hover:text-amber-400 transition-colors">TV Bro Browser</h3>
+<p class="text-[11px] text-slate-400">v2.0.2 • 12.5 MB</p>
+</div>
+</div>
+<p class="text-xs text-slate-400 line-clamp-2 mb-4 leading-relaxed">Web browser optimized for Android TV remote controls with built-in voice search and download manager.</p>
+<div class="flex items-center gap-2 pt-2 border-t border-[#1c2438]">
+<a class="flex-1 text-center bg-[#1b2236] hover:bg-[#252f4a] text-slate-200 text-xs font-semibold py-2 rounded-xl transition-all" href="app-details.html?app=tvbro">Details</a>
+<button class="flex-1 text-center bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white text-xs font-bold py-2 rounded-xl transition-all" onclick="triggerDownloadModal('TV Bro Browser (v2.0.2)', '12.5 MB', 'https://github.com/snappshub')">Download</button>
+</div>
+</div>
+</div>
+</section>
+<!-- CATEGORY 3: DESKTOP & LAPTOP -->
+<section>
+<div class="flex items-center justify-between mb-4 border-b border-[#1f273d] pb-2">
+<div class="flex items-center gap-2.5">
+<i class="fa-solid fa-laptop text-amber-400 text-xl"></i>
+<h2 class="text-lg font-bold text-white tracking-wide">Desktop &amp; Laptop</h2>
+<span class="text-xs bg-[#171e30] text-slate-400 border border-[#232d47] px-2 py-0.5 rounded-full font-mono">3 Items</span>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="cat-desktop">
+<!-- 7-Zip -->
+<div class="bg-[#131826] border border-[#1f273d] hover:border-amber-400/50 rounded-2xl p-4 flex flex-col justify-between transition-all group">
+<div class="flex items-start gap-3.5 mb-3">
+<div class="w-14 h-14 rounded-2xl bg-blue-900/30 border border-blue-500/40 flex items-center justify-center text-blue-400 text-xl font-mono font-bold">7z</div>
+<div class="flex-1 min-w-0">
+<span class="text-[10px] bg-blue-400/10 text-blue-400 border border-blue-400/30 px-1.5 py-0.5 rounded font-bold font-mono">OPEN SOURCE</span>
+<h3 class="text-sm font-bold text-white truncate mt-1 group-hover:text-amber-400 transition-colors">7-Zip Archiver</h3>
+<p class="text-[11px] text-slate-400">v24.05 • 1.6 MB</p>
+</div>
+</div>
+<p class="text-xs text-slate-400 line-clamp-2 mb-4 leading-relaxed">High compression ratio file archiver for Windows and Linux with strong AES-256 encryption.</p>
+<div class="flex items-center gap-2 pt-2 border-t border-[#1c2438]">
+<a class="flex-1 text-center bg-[#1b2236] hover:bg-[#252f4a] text-slate-200 text-xs font-semibold py-2 rounded-xl transition-all" href="app-details.html?app=7zip">Details</a>
+<button class="flex-1 text-center bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white text-xs font-bold py-2 rounded-xl transition-all" onclick="triggerDownloadModal('7-Zip Archiver (v24.05)', '1.6 MB', 'https://github.com/snappshub')">Download</button>
+</div>
+</div>
+<!-- Notepad++ -->
+<div class="bg-[#131826] border border-[#1f273d] hover:border-amber-400/50 rounded-2xl p-4 flex flex-col justify-between transition-all group">
+<div class="flex items-start gap-3.5 mb-3">
+<div class="w-14 h-14 rounded-2xl bg-emerald-900/30 border border-emerald-500/40 flex items-center justify-center text-emerald-400 text-2xl"><i class="fa-solid fa-code"></i></div>
+<div class="flex-1 min-w-0">
+<span class="text-[10px] bg-emerald-400/10 text-emerald-400 border border-emerald-400/30 px-1.5 py-0.5 rounded font-bold font-mono">DEV TOOL</span>
+<h3 class="text-sm font-bold text-white truncate mt-1 group-hover:text-amber-400 transition-colors">Notepad++</h3>
+<p class="text-[11px] text-slate-400">v8.6.5 • 4.8 MB</p>
+</div>
+</div>
+<p class="text-xs text-slate-400 line-clamp-2 mb-4 leading-relaxed">Free source code editor and Notepad replacement that supports multiple programming languages.</p>
+<div class="flex items-center gap-2 pt-2 border-t border-[#1c2438]">
+<a class="flex-1 text-center bg-[#1b2236] hover:bg-[#252f4a] text-slate-200 text-xs font-semibold py-2 rounded-xl transition-all" href="app-details.html?app=notepadpp">Details</a>
+<button class="flex-1 text-center bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white text-xs font-bold py-2 rounded-xl transition-all" onclick="triggerDownloadModal('Notepad++ (v8.6.5)', '4.8 MB', 'https://github.com/snappshub')">Download</button>
+</div>
+</div>
+<!-- OBS Studio -->
+<div class="bg-[#131826] border border-[#1f273d] hover:border-amber-400/50 rounded-2xl p-4 flex flex-col justify-between transition-all group">
+<div class="flex items-start gap-3.5 mb-3">
+<div class="w-14 h-14 rounded-2xl bg-purple-900/30 border border-purple-500/40 flex items-center justify-center text-purple-400 text-2xl"><i class="fa-solid fa-video"></i></div>
+<div class="flex-1 min-w-0">
+<span class="text-[10px] bg-purple-400/10 text-purple-400 border border-purple-400/30 px-1.5 py-0.5 rounded font-bold font-mono">STREAMING</span>
+<h3 class="text-sm font-bold text-white truncate mt-1 group-hover:text-amber-400 transition-colors">OBS Studio</h3>
+<p class="text-[11px] text-slate-400">v30.2.0 • 128 MB</p>
+</div>
+</div>
+<p class="text-xs text-slate-400 line-clamp-2 mb-4 leading-relaxed">Free and open source software for video recording and live streaming on YouTube, Twitch and Facebook.</p>
+<div class="flex items-center gap-2 pt-2 border-t border-[#1c2438]">
+<a class="flex-1 text-center bg-[#1b2236] hover:bg-[#252f4a] text-slate-200 text-xs font-semibold py-2 rounded-xl transition-all" href="app-details.html?app=obs">Details</a>
+<button class="flex-1 text-center bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white text-xs font-bold py-2 rounded-xl transition-all" onclick="triggerDownloadModal('OBS Studio (v30.2.0)', '128 MB', 'https://github.com/snappshub')">Download</button>
+</div>
+</div>
+</div>
+</section>
+<!-- CATEGORY 4: ROUTER FIRMWARE VAULT -->
+<section>
+<div class="flex items-center justify-between mb-4 border-b border-[#1f273d] pb-2">
+<div class="flex items-center gap-2.5">
+<i class="fa-solid fa-wifi text-rose-400 text-xl"></i>
+<h2 class="text-lg font-bold text-white tracking-wide">Router Firmware Vault</h2>
+<span class="text-xs bg-[#171e30] text-slate-400 border border-[#232d47] px-2 py-0.5 rounded-full font-mono">2 Items</span>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4" id="cat-router">
+<!-- Tenda F3/F9 -->
+<div class="bg-[#131826] border border-[#1f273d] hover:border-amber-400/50 rounded-2xl p-4 flex flex-col justify-between transition-all group">
+<div class="flex items-start gap-3.5 mb-3">
+<div class="w-14 h-14 rounded-2xl bg-orange-600/20 border border-orange-500/40 flex items-center justify-center text-orange-400 text-2xl font-black">T</div>
+<div class="flex-1 min-w-0">
+<span class="text-[10px] bg-orange-400/10 text-orange-400 border border-orange-400/30 px-1.5 py-0.5 rounded font-bold font-mono">TENDA OFFICIAL</span>
+<h3 class="text-sm font-bold text-white truncate mt-1 group-hover:text-amber-400 transition-colors">Tenda F3 / F9 BIN</h3>
+<p class="text-[11px] text-slate-400">v12.01.01.48 Global • 3.4 MB</p>
+</div>
+</div>
+<p class="text-xs text-slate-400 line-clamp-2 mb-4 leading-relaxed">Stock stable unbrick recovery BIN firmware for Tenda 300Mbps &amp; 600Mbps routers.</p>
+<div class="flex items-center gap-2 pt-2 border-t border-[#1c2438]">
+<a class="flex-1 text-center bg-[#1b2236] hover:bg-[#252f4a] text-slate-200 text-xs font-semibold py-2 rounded-xl transition-all" href="app-details.html?app=tendaf3">Details</a>
+<button class="flex-1 text-center bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white text-xs font-bold py-2 rounded-xl transition-all" onclick="triggerDownloadModal('Tenda F3/F9 BIN Firmware', '3.4 MB', 'https://github.com/snappshub')">Download</button>
+</div>
+</div>
+<!-- TP-Link WR840N -->
+<div class="bg-[#131826] border border-[#1f273d] hover:border-amber-400/50 rounded-2xl p-4 flex flex-col justify-between transition-all group">
+<div class="flex items-start gap-3.5 mb-3">
+<div class="w-14 h-14 rounded-2xl bg-teal-600/20 border border-teal-500/40 flex items-center justify-center text-teal-400 text-2xl font-black">TP</div>
+<div class="flex-1 min-w-0">
+<span class="text-[10px] bg-teal-400/10 text-teal-400 border border-teal-400/30 px-1.5 py-0.5 rounded font-bold font-mono">TP-LINK</span>
+<h3 class="text-sm font-bold text-white truncate mt-1 group-hover:text-amber-400 transition-colors">TP-Link TL-WR840N</h3>
+<p class="text-[11px] text-slate-400">v6.20 Rev6 Fixed • 4.1 MB</p>
+</div>
+</div>
+<p class="text-xs text-slate-400 line-clamp-2 mb-4 leading-relaxed">Stock factory firmware flash file. Fixes unstable 2.4GHz drops and memory leak.</p>
+<div class="flex items-center gap-2 pt-2 border-t border-[#1c2438]">
+<a class="flex-1 text-center bg-[#1b2236] hover:bg-[#252f4a] text-slate-200 text-xs font-semibold py-2 rounded-xl transition-all" href="app-details.html?app=tplink840">Details</a>
+<button class="flex-1 text-center bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white text-xs font-bold py-2 rounded-xl transition-all" onclick="triggerDownloadModal('TP-Link TL-WR840N Firmware', '4.1 MB', 'https://github.com/snappshub')">Download</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- 5. DOWNLOAD POPUP MODAL (5s AUTO-START REDIRECT & ADS) -->
+<div class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 hidden transition-opacity duration-300" id="downloadModal">
+<div class="bg-[#111728] border border-[#232f4d] rounded-3xl max-w-lg w-full p-6 text-center shadow-2xl relative overflow-hidden">
+<button class="absolute top-4 right-4 text-slate-400 hover:text-white bg-[#1a233a] w-8 h-8 rounded-full flex items-center justify-center transition-colors" onclick="closeDownloadModal()">
+<i class="fa-solid fa-xmark text-sm"></i>
+</button>
+<div class="w-16 h-16 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-400 text-3xl mx-auto flex items-center justify-center mb-4">
+<i class="fa-solid fa-cloud-arrow-down animate-bounce"></i>
+</div>
+<h3 class="text-lg font-bold text-white mb-1" id="modalAppName">InShot Pro MOD APK</h3>
+<p class="text-xs text-slate-400 font-mono mb-4" id="modalAppSize">Size: 78.4 MB • High-Speed Node 04</p>
+<div class="bg-[#172038] border border-[#26355d] rounded-2xl p-4 mb-4">
+<p class="text-xs text-amber-300 font-semibold mb-2">Your Download Will Start Automatically in:</p>
+<div class="text-3xl font-black text-amber-400 font-mono" id="countdownTimer">5</div>
+<p class="text-[11px] text-slate-400 mt-2">Connecting to verified cloud repository...</p>
+</div>
+<!-- Backup text link if auto start fails -->
+<p class="text-xs text-slate-400 mb-4">
+        If your download doesn't start, 
+        <a class="text-amber-400 hover:underline font-bold" href="https://t.me/snappshub" id="backupDownloadLink" target="_blank">Click Here</a>
+</p>
+<!-- Sponsored Ad Slot inside Modal -->
+<div class="bg-gradient-to-r from-sky-950/50 to-blue-950/50 border border-sky-800/40 rounded-xl p-3 flex items-center justify-between text-left">
+<div class="flex items-center gap-2.5">
+<i class="fa-solid fa-shield text-sky-400 text-xl"></i>
+<div>
+<div class="text-[10px] text-sky-300 font-bold uppercase tracking-wider">NordVPN Shield 90% OFF</div>
+<div class="text-xs text-slate-200">Safe, zero-logging unlimited speed.</div>
+</div>
+</div>
+<a class="bg-sky-500 hover:bg-sky-400 text-white text-[11px] font-bold px-3 py-1.5 rounded-lg transition-colors" href="https://t.me/snappshub" target="_blank">Claim</a>
+</div>
+</div>
+</div>
+<!-- 6. FOOTER -->
+<footer class="bg-[#0b0f1a] border-t border-[#1a2236] text-slate-400 text-xs py-8 px-4 lg:px-8 mt-12">
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
+<div class="flex items-center gap-3">
+<img alt="Logo" class="w-8 h-8 object-contain" onerror="this.src='https://placehold.co/60x60/d4af37/000?text=S'" src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg"/>
+<div>
+<span class="text-white font-bold text-sm">SnappsHub</span>
+<p class="text-[11px] text-slate-500">© 2026 SnappsHub Inc. All rights reserved. Free &amp; Open Source Repository.</p>
+</div>
+</div>
+<div class="flex items-center gap-4 text-[11px]">
+<a class="hover:text-amber-400 transition-colors" href="https://t.me/snappshub" target="_blank">Telegram VIP</a>
+<a class="hover:text-amber-400 transition-colors" href="admin.html">Admin Studio</a>
+<span class="text-slate-600">•</span>
+<span class="text-slate-400">Website Designed By <strong class="text-amber-400 font-semibold">Alamin Saheb</strong></span>
+</div>
+</div>
+</footer>
+<!-- 7. SCRIPT LOGIC (AUTO-ICON FETCHER, MODAL, SEARCH) -->
+<script>
+    // Auto Original Icon Fetcher Engine
+    document.addEventListener("DOMContentLoaded", () => {
+      const appIcons = document.querySelectorAll(".auto-app-icon");
+      appIcons.forEach(img => {
+        const pkg = img.getAttribute("data-pkg");
+        if (pkg && !img.src.includes("googleusercontent")) {
+          img.src = `https://play-lh.googleusercontent.com/icon?id=${pkg}&w=180`;
+        }
+      });
+    });
+
+    // Search filter
+    document.getElementById("searchInput")?.addEventListener("input", function(e) {
+      const query = e.target.value.toLowerCase();
+      const cards = document.querySelectorAll("#mainContainer .group");
+      cards.forEach(card => {
+        const title = card.querySelector("h3")?.innerText.toLowerCase() || "";
+        const desc = card.querySelector("p")?.innerText.toLowerCase() || "";
+        if (title.includes(query) || desc.includes(query)) {
+          card.style.display = "flex";
+        } else {
+          card.style.display = "none";
+        }
+      });
+    });
+
+    // Download Modal Logic
+    let countdownInterval;
+    function triggerDownloadModal(name, size, url) {
+      const modal = document.getElementById("downloadModal");
+      document.getElementById("modalAppName").innerText = name;
+      document.getElementById("modalAppSize").innerText = `Size: ${size} • Fast CDN Pipe`;
+      document.getElementById("backupDownloadLink").href = url;
+      
+      let seconds = 5;
+      const timerEl = document.getElementById("countdownTimer");
+      timerEl.innerText = seconds;
+      
+      modal.classList.remove("hidden");
+      
+      clearInterval(countdownInterval);
+      countdownInterval = setInterval(() => {
+        seconds--;
+        timerEl.innerText = seconds;
+        if (seconds <= 0) {
+          clearInterval(countdownInterval);
+          window.open(url, "_blank");
+          closeDownloadModal();
+        }
+      }, 1000);
+    }
+
+    function closeDownloadModal() {
+      clearInterval(countdownInterval);
+      document.getElementById("downloadModal").classList.add("hidden");
+    }
+  </script>
 </body>
-</html>
+                                                                                                               </html>
