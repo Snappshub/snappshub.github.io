@@ -1,0 +1,47 @@
+[
+  {
+    "id": "rar-for-android",
+    "category": "android",
+    "title": "RAR for Android",
+    "version": "v7.23.build134",
+    "size": "5 MB",
+    "badge": "VIP MOD",
+    "downloadLink": "https://www.rarlab.com/download.htm"
+  },
+  {
+    "id": "termux-terminal",
+    "category": "android",
+    "title": "Termux Terminal",
+    "version": "v0.118.1",
+    "size": "97 MB",
+    "badge": "F-DROID",
+    "downloadLink": "https://github.com/termux/termux-app/releases"
+  },
+  {
+    "id": "smarttube-next",
+    "category": "android-tv",
+    "title": "SmartTube Next 4K",
+    "version": "v21.85 Stable",
+    "size": "19 MB",
+    "badge": "SPONSORBLOCK",
+    "downloadLink": "https://github.com/yuliskov/SmartTube"
+  },
+  {
+    "id": "7zip-archiver",
+    "category": "desktop",
+    "title": "7-Zip x64 Official",
+    "version": "v24.05",
+    "size": "1.6 MB",
+    "badge": "OPEN SOURCE",
+    "downloadLink": "https://7-zip.org"
+  },
+  {
+    "id": "tenda-f3-bin",
+    "category": "router",
+    "title": "Tenda F3 / F9 BIN",
+    "version": "v12.01.01.48 Global",
+    "size": "3.4 MB",
+    "badge": "STOCK ROM",
+    "downloadLink": "https://tendacn.com"
+  }
+]
