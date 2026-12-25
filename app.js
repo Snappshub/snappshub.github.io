@@ -1,5 +1,6 @@
 let allApps = [];
 let activeCategory = "all";
+let activeTopic = "all";
 let currentSort = "default";
 let visibleLimit = 4;
 let currentModalApp = null;
@@ -46,13 +47,24 @@ const SVG_DL = `<svg width="14" height="14" fill="none" stroke="currentColor" st
 const SVG_SHARE = `<svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>`;
 const SVG_CLOCK = `<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 7v5l3 2"/></svg>`;
 
+const TOPIC_LABELS = {
+  social: "Social",
+  media: "Media Player",
+  security: "Security",
+  utilities: "Utilities",
+  sharing: "File Sharing",
+  developer: "Developer"
+};
+
 function getPlatformIcon(cat) {
   if (cat === "android") return `<svg width="12" height="12" fill="#84cc16" viewBox="0 0 24 24"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.43 11.43 0 0 0-8.94 0L5.65 5.67c-.19-.28-.54-.37-.83-.22-.3.16-.42.54-.26.85l1.84 3.18C4.83 10.35 3.63 11.83 3.2 13.6h17.6c-.43-1.77-1.63-3.25-3.2-4.12z"/></svg>`;
-  if (cat === "android-tv") return `<svg width="12" height="12" fill="none" stroke="#22d3ee" stroke-width="2.2" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path stroke-linecap="round" d="M8 21h8m-4-4v4"/></svg>`;
+  if (cat === "android-tv") return `<svg width="12" height="12" fill="none" stroke="#38bdf8" stroke-width="2.2" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path stroke-linecap="round" d="M8 21h8m-4-4v4"/></svg>`;
   return `<svg width="11" height="11" fill="#38bdf8" viewBox="0 0 16 16"><path d="M6.555 1.375 0 2.237v5.45h6.555V1.375zM0 13.795l6.555.933V8.313H0v5.482zm7.278-5.4.026 6.378L16 16V8.395H7.278zM16 0 7.33 1.244v6.414H16V0z"/></svg>`;
 }
 
 const INSTANT_ICONS = {
+  "signal": `<svg viewBox="0 0 48 48" width="100%" height="100%"><rect width="48" height="48" fill="#3a76f0"/><path d="M24 11c-7.2 0-13 5.4-13 12 0 2.9 1.1 5.6 3 7.7l-1.5 5.3 5.4-1.5c1.9 1 4 1.5 6.1 1.5 7.2 0 13-5.4 13-12s-5.8-13-13-13z" fill="#fff"/></svg>`,
+  "mastodon": `<svg viewBox="0 0 48 48" width="100%" height="100%"><rect width="48" height="48" fill="#6364ff"/><path d="M35 24c0-7-4.5-9-9-9h-4c-4.5 0-9 2-9 9v5c0 4 3 6 7 6h7c3 0 5-1.5 5-4.5v-1.5h-9v-3h12v-2z" fill="#fff"/></svg>`,
   "termux": `<svg viewBox="0 0 48 48" width="100%" height="100%"><rect width="48" height="48" fill="#111827"/><text x="50%" y="59%" text-anchor="middle" fill="#fff" font-size="20" font-weight="800" font-family="monospace">&gt;_</text></svg>`,
   "localsend": `<svg viewBox="0 0 48 48" width="100%" height="100%"><rect width="48" height="48" fill="#0d9488"/><circle cx="24" cy="24" r="13" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M18 24l11-6-4 12-2-4z" fill="#fff"/></svg>`,
   "keepassdx": `<svg viewBox="0 0 48 48" width="100%" height="100%"><rect width="48" height="48" fill="#16a34a"/><circle cx="20" cy="22" r="7" fill="none" stroke="#fff" stroke-width="3"/><path d="M26 26l9 9m-4-4l3-3" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>`,
@@ -79,7 +91,7 @@ function buildAutoIconHTML(app) {
   if (INSTANT_ICONS[app.id]) return INSTANT_ICONS[app.id];
   const googleIcon = `https://www.google.com/s2/favicons?domain=${encodeURIComponent(app.domain)}&sz=128`;
   const initials = app.name.slice(0, 2).toUpperCase();
-  return `<img src="${googleIcon}" alt="${app.name}" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:contain;padding:6px;background:#fff;" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><span style="display:none;width:100%;height:100%;align-items:center;justify-content:center;background:linear-gradient(135deg,#06b6d4,#ec4899);color:#fff;font-weight:800;font-size:15px;">${initials}</span>`;
+  return `<img src="${googleIcon}" alt="${app.name}" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:contain;padding:6px;background:#fff;" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><span style="display:none;width:100%;height:100%;align-items:center;justify-content:center;background:linear-gradient(135deg,#ff8c00,#ff2e93);color:#fff;font-weight:800;font-size:15px;">${initials}</span>`;
 }
 
 function triggerDirectDownload(app) {
@@ -106,7 +118,7 @@ if (appsGrid) {
 
   async function loadApps() {
     try {
-      const res = await fetch("apps.json");
+      const res = await fetch("apps.json?v=6");
       if (!res.ok) throw new Error("Failed");
       allApps = await res.json();
     } catch (e) {
@@ -123,15 +135,21 @@ if (appsGrid) {
 
     let filtered = allApps.filter(app => {
       const matchesCat = activeCategory === "all" || app.category === activeCategory;
-      const matchesQuery = app.name.toLowerCase().includes(query) || app.subtitle.toLowerCase().includes(query) || app.desc.toLowerCase().includes(query);
-      return matchesCat && matchesQuery;
+      const matchesTopic = activeTopic === "all" || app.topic === activeTopic;
+      const topicName = (TOPIC_LABELS[app.topic] || "").toLowerCase();
+      const matchesQuery =
+        app.name.toLowerCase().includes(query) ||
+        app.subtitle.toLowerCase().includes(query) ||
+        app.desc.toLowerCase().includes(query) ||
+        topicName.includes(query);
+      return matchesCat && matchesTopic && matchesQuery;
     });
 
     if (currentSort === "name") filtered = [...filtered].sort((a, b) => a.name.localeCompare(b.name));
     document.getElementById("appCountBadge").textContent = filtered.length;
 
     if (filtered.length === 0) {
-      appsGrid.innerHTML = `<div class="empty-state">No open-source apps found for "<strong>${query}</strong>". Click Reset.</div>`;
+      appsGrid.innerHTML = `<div class="empty-state">No open-source apps found. Click <strong>Reset</strong> to view all categories.</div>`;
       if (viewMoreWrap) viewMoreWrap.style.display = "none";
       return;
     }
@@ -147,7 +165,7 @@ if (appsGrid) {
             <div class="app-cat">${app.subtitle}</div>
             <div class="app-meta">
               <span class="badge-pill">${getPlatformIcon(app.category)} ${app.version}</span>
-              <span>&bull; ${app.license}</span>
+              <span class="topic-tag">${TOPIC_LABELS[app.topic] || "App"}</span>
               <span>&bull; ${app.size}</span>
             </div>
           </div>
@@ -193,7 +211,7 @@ if (appsGrid) {
     const catNames = { android: "Android", "android-tv": "Android TV", windows: "Windows" };
     document.getElementById("modalMeta").innerHTML = `
       <div><span class="stat-label">${getPlatformIcon(app.category)} Platform</span><br><strong>${catNames[app.category] || app.category}</strong></div>
-      <div><span class="stat-label">Version</span><br><strong>${app.version}</strong></div>
+      <div><span class="stat-label">Category</span><br><strong>${TOPIC_LABELS[app.topic] || "App"}</strong></div>
       <div><span class="stat-label">License</span><br><strong>${app.license}</strong></div>
     `;
 
@@ -249,14 +267,25 @@ if (appsGrid) {
     });
   });
 
+  document.querySelectorAll(".topic-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".topic-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeTopic = btn.dataset.topic;
+      visibleLimit = 4;
+      renderApps();
+    });
+  });
+
   document.getElementById("sortSelect").addEventListener("change", e => { currentSort = e.target.value; renderApps(); });
   searchInput.addEventListener("input", renderApps);
   document.getElementById("searchBtn").addEventListener("click", renderApps);
   document.getElementById("clearSearchBtn").addEventListener("click", () => { searchInput.value = ""; searchInput.focus(); renderApps(); });
   document.getElementById("viewAllBtn").addEventListener("click", () => {
-    searchInput.value = ""; activeCategory = "all"; currentSort = "default"; visibleLimit = 4;
+    searchInput.value = ""; activeCategory = "all"; activeTopic = "all"; currentSort = "default"; visibleLimit = 4;
     document.getElementById("sortSelect").value = "default";
     document.querySelectorAll(".filter-btn").forEach(b => b.classList.toggle("active", b.dataset.cat === "all"));
+    document.querySelectorAll(".topic-btn").forEach(b => b.classList.toggle("active", b.dataset.topic === "all"));
     renderApps();
   });
   document.getElementById("modalShareBtn").addEventListener("click", () => { if (currentModalApp) shareApp(currentModalApp.id); });
