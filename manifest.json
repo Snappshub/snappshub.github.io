@@ -1,0 +1,9 @@
+{
+  "name": "SN Apps Hub",
+  "short_name": "SN Apps",
+  "description": "Popular, verified 100% open-source apps and utilities for Android, Android TV, and Windows.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b031c",
+  "theme_color": "#ff2e93"
+}
