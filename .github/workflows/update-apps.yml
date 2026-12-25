@@ -1,0 +1,75 @@
+name: Auto Update Open Source Apps
+
+on:
+  schedule:
+    - cron: '0 */2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-apps:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Fetch latest GitHub releases & update apps.json
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          node -e '
+          const fs = require("fs");
+          const apps = JSON.parse(fs.readFileSync("apps.json", "utf8"));
+
+          async function run() {
+            let changed = false;
+            for (const app of apps) {
+              if (!app.githubRepo) continue;
+              try {
+                const res = await fetch(`https://api.github.com/repos/${app.githubRepo}/releases/latest`, {
+                  headers: {
+                    "Authorization": `Bearer ${process.env.GITHUB_TOKEN}`,
+                    "User-Agent": "SN-Apps-Hub-Updater"
+                  }
+                });
+                if (!res.ok) continue;
+                const rel = await res.json();
+                const latestVer = rel.tag_name || app.version;
+                const regex = new RegExp(app.assetRegex, "i");
+                const asset = (rel.assets || []).find(a => regex.test(a.name));
+
+                if (asset) {
+                  const sizeMB = (asset.size / (1024 * 1024)).toFixed(1) + " MB";
+                  if (app.version !== latestVer || app.directUrl !== asset.browser_download_url) {
+                    app.version = latestVer;
+                    app.size = sizeMB;
+                    app.directUrl = asset.browser_download_url;
+                    app.fileName = asset.name;
+                    app.updatedAt = (rel.published_at || new Date().toISOString()).slice(0, 10);
+                    changed = true;
+                  }
+                }
+              } catch (e) { console.log("Skip", app.id, e.message); }
+            }
+            if (changed) {
+              fs.writeFileSync("apps.json", JSON.stringify(apps, null, 2) + "\n");
+              console.log("apps.json updated successfully!");
+            }
+          }
+          run();
+          '
+
+      - name: Commit updated apps.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add apps.json
+          git diff --cached --quiet || git commit -m "chore: auto-update open-source apps"
+          git push
