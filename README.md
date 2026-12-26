@@ -48,7 +48,7 @@ npm run dev
 
 ## App catalog categories
 
-Homepage-এর app cards `apps.json`-এর `topic` অনুযায়ী Social, Media Player, Security, Utilities, File Sharing, Developer ও Other section-এ সাজানো হয়। Search, platform filters, sorting এবং download modal আগের মতোই কাজ করে। বড় category প্রথমে চারটি card দেখায়; category-র নিজস্ব button দিয়ে বাকি apps খোলা যায়।
+Homepage-এর app cards প্রথমে `apps.json`-এর platform (`Android`, `Android TV`, `Windows`) এবং platform-এর ভেতরে topic (Social, Media Player, Security, Utilities, File Sharing, Developer) অনুযায়ী সাজানো হয়। Search, platform filters, sorting এবং download modal আগের মতোই কাজ করে। বড় topic group প্রথমে চারটি card দেখায়; group-এর নিজস্ব button দিয়ে বাকি apps খোলা যায়।
 
 ## আগের audit-এ পাওয়া, এখনো ঠিক না করা বিষয়
 

@@ -56,6 +56,12 @@ const TOPIC_LABELS = {
   developer: "Developer"
 };
 
+const PLATFORM_LABELS = {
+  android: "Android",
+  "android-tv": "Android TV",
+  windows: "Windows"
+};
+
 function escapeHTML(value) {
   return String(value).replace(/[&<>"']/g, char => ({
     "&": "&amp;",
@@ -183,35 +189,59 @@ if (appsGrid) {
 
     const groupedApps = new Map();
     filtered.forEach(app => {
+      const platform = PLATFORM_LABELS[app.category] ? app.category : "other";
       const topic = TOPIC_LABELS[app.topic] ? app.topic : "other";
-      if (!groupedApps.has(topic)) groupedApps.set(topic, []);
-      groupedApps.get(topic).push(app);
+      if (!groupedApps.has(platform)) groupedApps.set(platform, new Map());
+      const topicGroups = groupedApps.get(platform);
+      if (!topicGroups.has(topic)) topicGroups.set(topic, []);
+      topicGroups.get(topic).push(app);
     });
 
+    const platformOrder = [...Object.keys(PLATFORM_LABELS), "other"];
     const topicOrder = [...Object.keys(TOPIC_LABELS), "other"];
-    appsGrid.innerHTML = topicOrder
-      .filter(topic => groupedApps.has(topic))
-      .map(topic => {
-        const apps = groupedApps.get(topic);
-        const expanded = query || expandedTopics.has(topic);
-        const visibleApps = expanded ? apps : apps.slice(0, categoryInitialLimit);
-        const remaining = apps.length - visibleApps.length;
-        const label = TOPIC_LABELS[topic] || "Other";
+    appsGrid.innerHTML = platformOrder
+      .filter(platform => groupedApps.has(platform))
+      .map(platform => {
+        const topicGroups = groupedApps.get(platform);
+        const platformCount = [...topicGroups.values()].reduce((count, apps) => count + apps.length, 0);
+        const platformLabel = PLATFORM_LABELS[platform] || "Other";
+        const topicSections = topicOrder
+          .filter(topic => topicGroups.has(topic))
+          .map(topic => {
+            const apps = topicGroups.get(topic);
+            const groupId = `${platform}:${topic}`;
+            const expanded = query || expandedTopics.has(groupId);
+            const visibleApps = expanded ? apps : apps.slice(0, categoryInitialLimit);
+            const remaining = apps.length - visibleApps.length;
+            const topicLabel = TOPIC_LABELS[topic] || "Other";
+
+            return `
+              <section class="app-topic-section" aria-labelledby="topic-${escapeHTML(groupId)}">
+                <div class="app-topic-header">
+                  <h4 id="topic-${escapeHTML(groupId)}">${escapeHTML(topicLabel)}</h4>
+                  <span>${apps.length} ${apps.length === 1 ? "app" : "apps"}</span>
+                </div>
+                <div class="apps-grid category-apps-grid">
+                  ${visibleApps.map(renderAppCard).join("")}
+                </div>
+                ${!query && apps.length > categoryInitialLimit ? `
+                  <button class="category-more-btn" type="button" data-group="${escapeHTML(groupId)}" aria-expanded="${expanded}">
+                    ${expanded ? "Show less" : `View ${remaining} more`}
+                  </button>
+                ` : ""}
+              </section>
+            `;
+          })
+          .join("");
 
         return `
-          <section class="app-category-section" aria-labelledby="category-${escapeHTML(topic)}">
-            <div class="app-category-header">
-              <h3 id="category-${escapeHTML(topic)}">${escapeHTML(label)}</h3>
-              <span>${apps.length} ${apps.length === 1 ? "app" : "apps"}</span>
+          <section class="app-platform-section" aria-labelledby="platform-${escapeHTML(platform)}">
+            <div class="app-platform-header">
+              ${PLATFORM_LABELS[platform] ? getPlatformIcon(platform) : ""}
+              <h3 id="platform-${escapeHTML(platform)}">${escapeHTML(platformLabel)}</h3>
+              <span>${platformCount} ${platformCount === 1 ? "app" : "apps"}</span>
             </div>
-            <div class="apps-grid category-apps-grid">
-              ${visibleApps.map(renderAppCard).join("")}
-            </div>
-            ${!query && apps.length > categoryInitialLimit ? `
-              <button class="category-more-btn" type="button" data-topic="${escapeHTML(topic)}" aria-expanded="${expanded}">
-                ${expanded ? "Show less" : `View ${remaining} more`}
-              </button>
-            ` : ""}
+            ${topicSections}
           </section>
         `;
       })
@@ -223,9 +253,9 @@ if (appsGrid) {
     if (!target) return;
 
     if (target.matches(".category-more-btn")) {
-      const topic = target.dataset.topic;
-      if (expandedTopics.has(topic)) expandedTopics.delete(topic);
-      else expandedTopics.add(topic);
+      const groupId = target.dataset.group;
+      if (expandedTopics.has(groupId)) expandedTopics.delete(groupId);
+      else expandedTopics.add(groupId);
       renderApps();
     } else if (target.matches(".download-btn")) {
       openAppModal(target.dataset.appId);
