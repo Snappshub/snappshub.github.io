@@ -17,10 +17,10 @@
   <meta property="og:description" content="Fast, auto-updated &amp; 100% open-source software hub for Android, Android TV, and Windows." />
   <meta property="og:image" content="https://snappshub.top/assets/brand-logo.jpg" />
   <link rel="icon" type="image/jpeg" href="assets/brand-logo.jpg" />
-  <link rel="stylesheet" href="style.css?v=7" />
+  <link rel="stylesheet" href="style.css?v=9" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1453095347789298" crossorigin="anonymous"></script>
 </head>
-<body>
+<body data-third-party-ads="disabled">
   <!-- Running Live Ticker -->
   <div class="ticker-wrap">
     <span class="live-dot">LIVE</span>
@@ -73,10 +73,10 @@
 
   <main class="container">
     <!-- BEGIN AADS AD UNIT 2461015 -->
-    <section class="ad-slot-box" style="margin-top:16px;padding:10px;" aria-label="Advertisement">
+    <section class="ad-slot-box third-party-ad-slot" style="margin-top:16px;padding:10px;" aria-label="Advertisement">
       <div class="ad-label">SPONSORED</div>
       <div id="frame" style="width:100%;margin:auto;position:relative;z-index:1;">
-        <iframe data-aa="2461015" loading="lazy" src="https://acceptable.a-ads.com/2461015/?size=Adaptive"
+        <iframe data-aa="2461015" loading="lazy" data-third-party-src="https://acceptable.a-ads.com/2461015/?size=Adaptive"
           style="border:0;padding:0;width:100%;max-width:728px;height:auto;overflow:hidden;display:block;margin:auto;"></iframe>
       </div>
     </section>
@@ -162,9 +162,9 @@
     </section>
 
     <!-- ADSTERRA NATIVE BANNER -->
-    <section class="ad-slot-box" aria-label="Sponsored Recommendations">
+    <section class="ad-slot-box third-party-ad-slot" aria-label="Sponsored Recommendations">
       <div class="ad-label">SPONSORED &bull; RECOMMENDED</div>
-      <script async data-cfasync="false" src="https://bellnewyork.org/21/a3a310f66e6f542b6918a14c88203581"></script>
+      <script async data-cfasync="false" data-third-party-src="https://bellnewyork.org/21/a3a310f66e6f542b6918a14c88203581"></script>
       <div id="container-a3a310f66e6f542b6918a14c88203581"></div>
     </section>
 
@@ -184,21 +184,6 @@
           Join @snappshub &rarr;
         </a>
       </div>
-    </section>
-
-    <!-- ADSTERRA 300x250 BANNER -->
-    <section class="ad-slot-box" style="display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;" aria-label="Advertisement">
-      <div class="ad-label">ADVERTISEMENT</div>
-      <script>
-        atOptions = {
-          'key' : '682a00b2b706c51676dcafaf9abfcd47',
-          'format' : 'iframe',
-          'height' : 250,
-          'width' : 300,
-          'params' : {}
-        };
-      </script>
-      <script data-cfasync="false" src="https://bellnewyork.org/22/682a00b2b706c51676dcafaf9abfcd47"></script>
     </section>
 
     <section class="trust-bar" id="trust">
@@ -251,6 +236,22 @@
       <h3 id="modalTitle">App Name</h3>
       <p id="modalDesc" class="modal-sub">Description</p>
       <div class="modal-stats" id="modalMeta"></div>
+
+      <!-- Ad Slot Inside 5-Second Download Timer -->
+      <div class="modal-ad-slot third-party-ad-slot" aria-label="Advertisement">
+        <div class="ad-label" style="margin-bottom:4px;">SPONSORED</div>
+        <script>
+          atOptions = {
+            'key' : '682a00b2b706c51676dcafaf9abfcd47',
+            'format' : 'iframe',
+            'height' : 250,
+            'width' : 300,
+            'params' : {}
+          };
+        </script>
+        <script data-cfasync="false" data-third-party-src="https://bellnewyork.org/22/682a00b2b706c51676dcafaf9abfcd47"></script>
+      </div>
+
       <div class="countdown-box">
         <div class="countdown-top"><span>Preparing Direct Download...</span><span id="countdownStatus" class="cd-badge">5s</span></div>
         <div class="cd-bar-bg"><div id="countdownBar" class="cd-bar-fill"></div></div>
@@ -261,6 +262,12 @@
           <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
         </button>
       </div>
+
+      <a href="https://t.me/snappshub" target="_blank" rel="noopener noreferrer" class="modal-tg-btn">
+        <svg width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#229ED9"/><path d="M17.4 7.3L5.6 11.9c-.8.3-.8.8-.1 1l3 1 1.1 3.5c.1.4.2.5.5.5.3 0 .4-.1.6-.3l1.5-1.4 3.1 2.3c.6.3 1 .1 1.1-.5l2-9.5c.2-.8-.3-1.2-1-.9zM9.4 13.7l5.8-3.6c.3-.2.5-.1.3.1l-4.7 4.3-.2 2.1-1.2-2.9z" fill="#fff"/></svg>
+        Join @snappshub on Telegram
+      </a>
+
       <button class="btn-secondary modal-close-btn" id="modalCloseBtn">Close</button>
     </div>
   </div>
@@ -269,7 +276,7 @@
   <button id="scrollTopBtn" class="scroll-top-btn" aria-label="Back to top">
     <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19V5m-6 6 6-6 6 6"/></svg>
   </button>
-  <script src="app.js?v=6"></script>
+  <script src="app.js?v=9"></script>
   <a href="//www.dmca.com/Protection/Status.aspx?ID=37a95780-9718-4357-92ee-ea67c2cefe3f" title="DMCA.com Protection Status" class="dmca-badge">
     <img src="https://images.dmca.com/Badges/dmca-badge-w150-5x1-04.png?ID=37a95780-9718-4357-92ee-ea67c2cefe3f" alt="DMCA.com Protection Status" />
   </a>

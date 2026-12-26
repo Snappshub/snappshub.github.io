@@ -163,3 +163,41 @@ header { position: sticky; top: 0; z-index: 100; background: var(--header-bg); b
 .toast.show { display: inline-flex; align-items: center; gap: 6px; }
 .scroll-top-btn { position: fixed; bottom: 24px; right: 20px; width: 42px; height: 42px; border-radius: 50%; background: var(--grad-main); color: #fff; border: none; cursor: pointer; display: none; align-items: center; justify-content: center; z-index: 150; }
 .scroll-top-btn.show { display: flex; }
+
+body[data-third-party-ads="disabled"] .third-party-ad-slot { display: none !important; }
+
+.modal-overlay { padding: 10px; }
+.modal-box { box-sizing: border-box; padding: 18px 12px; max-height: 92vh; overflow-y: auto; }
+.modal-ad-slot {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 316px;
+  margin: 0 auto 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px dashed rgba(255, 115, 140, 0.28);
+  border-radius: 12px;
+  padding: 8px 4px;
+  overflow: hidden;
+}
+.modal-ad-slot iframe { max-width: 100%; }
+.modal-tg-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: rgba(34, 158, 217, 0.16);
+  border: 1px solid rgba(34, 158, 217, 0.48);
+  color: #ffffff;
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 13px;
+  text-decoration: none;
+  margin-bottom: 10px;
+}
+.modal-tg-btn:hover { background: rgba(34, 158, 217, 0.28); }

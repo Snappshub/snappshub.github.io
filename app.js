@@ -9,6 +9,23 @@ let countdownTimer = null;
 const savedTheme = localStorage.getItem("sn_theme") || "dark";
 document.documentElement.setAttribute("data-theme", savedTheme);
 
+if (document.body.dataset.thirdPartyAds === "enabled") {
+  document.querySelectorAll("[data-third-party-src]").forEach(el => {
+    const src = el.getAttribute("data-third-party-src");
+    if (!src) return;
+    if (el.tagName === "SCRIPT") {
+      const script = document.createElement("script");
+      [...el.attributes].forEach(attr => {
+        if (attr.name !== "data-third-party-src") script.setAttribute(attr.name, attr.value);
+      });
+      script.src = src;
+      el.replaceWith(script);
+    } else {
+      el.setAttribute("src", src);
+    }
+  });
+}
+
 const themeBtn = document.getElementById("themeBtn");
 if (themeBtn) {
   themeBtn.addEventListener("click", () => {
@@ -56,6 +73,16 @@ const TOPIC_LABELS = {
   developer: "Developer"
 };
 
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
 function getPlatformIcon(cat) {
   if (cat === "android") return `<svg width="12" height="12" fill="#84cc16" viewBox="0 0 24 24"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.43 11.43 0 0 0-8.94 0L5.65 5.67c-.19-.28-.54-.37-.83-.22-.3.16-.42.54-.26.85l1.84 3.18C4.83 10.35 3.63 11.83 3.2 13.6h17.6c-.43-1.77-1.63-3.25-3.2-4.12z"/></svg>`;
   if (cat === "android-tv") return `<svg width="12" height="12" fill="none" stroke="#38bdf8" stroke-width="2.2" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path stroke-linecap="round" d="M8 21h8m-4-4v4"/></svg>`;
@@ -90,8 +117,8 @@ const INSTANT_ICONS = {
 function buildAutoIconHTML(app) {
   if (INSTANT_ICONS[app.id]) return INSTANT_ICONS[app.id];
   const googleIcon = `https://www.google.com/s2/favicons?domain=${encodeURIComponent(app.domain)}&sz=128`;
-  const initials = app.name.slice(0, 2).toUpperCase();
-  return `<img src="${googleIcon}" alt="${app.name}" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:contain;padding:6px;background:#fff;" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><span style="display:none;width:100%;height:100%;align-items:center;justify-content:center;background:linear-gradient(135deg,#ff8c00,#ff2e93);color:#fff;font-weight:800;font-size:15px;">${initials}</span>`;
+  const initials = escapeHTML(app.name.slice(0, 2).toUpperCase());
+  return `<img src="${googleIcon}" alt="${escapeHTML(app.name)}" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:contain;padding:6px;background:#fff;" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><span style="display:none;width:100%;height:100%;align-items:center;justify-content:center;background:linear-gradient(135deg,#ff8c00,#ff2e93);color:#fff;font-weight:800;font-size:15px;">${initials}</span>`;
 }
 
 function triggerDirectDownload(app) {
@@ -161,17 +188,17 @@ if (appsGrid) {
         <div class="app-top">
           <div class="app-icon">${buildAutoIconHTML(app)}</div>
           <div class="app-info">
-            <h3>${app.name}</h3>
-            <div class="app-cat">${app.subtitle}</div>
+            <h3>${escapeHTML(app.name)}</h3>
+            <div class="app-cat">${escapeHTML(app.subtitle)}</div>
             <div class="app-meta">
-              <span class="badge-pill">${getPlatformIcon(app.category)} ${app.version}</span>
+              <span class="badge-pill">${getPlatformIcon(app.category)} ${escapeHTML(app.version)}</span>
               <span class="topic-tag">${TOPIC_LABELS[app.topic] || "App"}</span>
-              <span>&bull; ${app.size}</span>
+              <span>&bull; ${escapeHTML(app.size)}</span>
             </div>
           </div>
         </div>
         <div class="card-actions">
-          <button class="download-btn" onclick="openAppModal('${app.id}')">${SVG_DL} Download &bull; ${app.size}</button>
+          <button class="download-btn" onclick="openAppModal('${app.id}')">${SVG_DL} Download &bull; ${escapeHTML(app.size)}</button>
           <button class="share-btn" onclick="shareApp('${app.id}')" title="Copy share link" aria-label="Share">${SVG_SHARE}</button>
         </div>
       </article>
@@ -212,7 +239,7 @@ if (appsGrid) {
     document.getElementById("modalMeta").innerHTML = `
       <div><span class="stat-label">${getPlatformIcon(app.category)} Platform</span><br><strong>${catNames[app.category] || app.category}</strong></div>
       <div><span class="stat-label">Category</span><br><strong>${TOPIC_LABELS[app.topic] || "App"}</strong></div>
-      <div><span class="stat-label">License</span><br><strong>${app.license}</strong></div>
+      <div><span class="stat-label">License</span><br><strong>${escapeHTML(app.license)}</strong></div>
     `;
 
     clearInterval(countdownTimer);
@@ -240,7 +267,7 @@ if (appsGrid) {
         statusEl.textContent = "Ready!";
         statusEl.className = "cd-badge ready";
         dlBtn.disabled = false;
-        dlBtn.innerHTML = `${SVG_DL} Download ${app.version} (${app.size})`;
+        dlBtn.innerHTML = `${SVG_DL} Download ${escapeHTML(app.version)} (${escapeHTML(app.size)})`;
         dlBtn.onclick = () => { triggerDirectDownload(app); closeAppModal(); };
       }
     }, 1000);
