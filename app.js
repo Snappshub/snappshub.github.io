@@ -9,23 +9,6 @@ let countdownTimer = null;
 const savedTheme = localStorage.getItem("sn_theme") || "dark";
 document.documentElement.setAttribute("data-theme", savedTheme);
 
-if (document.body.dataset.thirdPartyAds === "enabled") {
-  document.querySelectorAll("[data-third-party-src]").forEach(el => {
-    const src = el.getAttribute("data-third-party-src");
-    if (!src) return;
-    if (el.tagName === "SCRIPT") {
-      const script = document.createElement("script");
-      [...el.attributes].forEach(attr => {
-        if (attr.name !== "data-third-party-src") script.setAttribute(attr.name, attr.value);
-      });
-      script.src = src;
-      el.replaceWith(script);
-    } else {
-      el.setAttribute("src", src);
-    }
-  });
-}
-
 const themeBtn = document.getElementById("themeBtn");
 if (themeBtn) {
   themeBtn.addEventListener("click", () => {

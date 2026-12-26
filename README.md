@@ -4,11 +4,9 @@
 
 ## AdSense review-এর বর্তমান অবস্থা
 
-- Google AdSense-এর loader পেজগুলোতে রাখা আছে এবং `ads.txt`-এ Google publisher entry আছে। কোড ঠিক থাকলেও Google-এর approval নিশ্চিত নয়; চূড়ান্ত সিদ্ধান্ত Google-এর site review-এর ওপর নির্ভর করে।
-- A-ADS ও Adsterra-এর তিনটি placement আপাতত বন্ধ রাখা হয়েছে, review চলাকালে non-Google ad request না পাঠানোর জন্য। তাদের URL ও slot markup মুছে ফেলা হয়নি; `index.html`-এ `data-third-party-src` হিসেবে রাখা আছে।
-- আবার third-party ads চালু করতে `index.html`-এর `<body data-third-party-ads="disabled">`-এ `disabled` বদলে `enabled` করুন। বন্ধ রাখতে `disabled` রাখুন। `app.js` enabled অবস্থায় সংরক্ষিত source URL-গুলো load করে এবং `style.css` disabled slot-গুলো লুকিয়ে রাখে।
-- ৫-সেকেন্ডের download modal, countdown, direct-download button, Telegram button এবং DMCA badge অক্ষত আছে। পুরোনো আলাদা 300×250 placement সরিয়ে modal-এ রাখা হয়েছিল; modal-এর ad-ও বর্তমানে সাময়িকভাবে লুকানো।
-- `style.css` ও `app.js`-এর cache version `v=9` করা হয়েছে, যাতে browser নতুন ফাইল নেয়।
+- Google AdSense-এর loader পেজগুলোতে রাখা আছে এবং `ads.txt`-এ Google publisher entry আছে।
+- A-ADS ও Adsterra-এর আগের placements আবার চালু করা হয়েছে। ৫-সেকেন্ডের download modal-এ Adsterra 300×250 slot ও Telegram button রয়েছে।
+- `style.css` ও `app.js`-এর cache version `v=8` ব্যবহার করা হয়েছে।
 
 ## AdSense-সম্পর্কিত content ও privacy পরিবর্তন
 
