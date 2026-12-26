@@ -38,6 +38,14 @@ npm run dev
 
 এরপর `http://localhost:3000` খুলুন। `npm run build` এবং `npm run lint` বর্তমানে শুধু `server.js`-এর JavaScript syntax check করে; catalog বা browser behavior পরীক্ষা করে না। Repository-তে `package-lock.json` নেই, তাই install-এ dependency versions সম্পূর্ণ lock করা নয়।
 
+## ZIP দিয়ে site files update
+
+1. ZIP-এর ভেতরে site files সরাসরি root-এ রাখুন—যেমন `index.html`, `style.css`, `app.js`, `assets/...`; বাইরের wrapper folder-সহ zip করবেন না।
+2. GitHub repository-তে `uploads/site.zip` নামে ZIP যোগ করে `main` branch-এ push করুন।
+3. `Apply uploaded site ZIP` workflow নিরাপদ path যাচাই করে ZIP extract করবে। একই path-এর existing file overwrite হবে; ZIP-এ নেই এমন file মুছবে না।
+4. `.git`, `.github`, এবং `uploads`-এর ভেতরের ZIP entries উপেক্ষা করা হয়। Path traversal, symlink, 10,000-এর বেশি file, বা 500 MiB-এর বেশি extracted content থাকলে workflow fail করবে। Invalid ZIP হলে file extraction-এর আগে workflow থেমে যায়।
+5. Extracted files ও uploaded ZIP removal একটি commit হিসেবে push হবে; GitHub Pages এরপর deploy করবে। ZIP মুছতে workflow-এর দ্বিতীয় run হলে সেটি “No uploaded ZIP found” বলে কোনো পরিবর্তন ছাড়াই শেষ হবে।
+
 ## আগের audit-এ পাওয়া, এখনো ঠিক না করা বিষয়
 
 - Release tag থেকে আসা `app.version` `app.js`-এ HTML হিসেবে render হয়; এটি escape করা বা text হিসেবে বসানো উচিত।
