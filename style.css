@@ -23,7 +23,7 @@ body { background-color: var(--bg-body); color: var(--text-primary); min-height:
 header { position: sticky; top: 0; z-index: 100; background: var(--header-bg); border-bottom: 1px solid rgba(255,255,255,0.08); }
 .nav-bar { display: flex; align-items: center; justify-content: space-between; padding: 11px 0; }
 .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; color: inherit; }
-.logo-badge { width: 40px; height: 40px; border-radius: 50%; background: #260c4c; border: 2px solid #ff5e7e; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; font-style: italic; color: #ffa62b; flex-shrink: 0; }
+.logo-badge { display: block; width: 40px; height: 40px; border-radius: 50%; background: #260c4c; border: 2px solid #ff5e7e; object-fit: cover; flex-shrink: 0; }
 .brand-divider { width: 1px; height: 26px; background: rgba(255,255,255,0.2); }
 [data-theme="light"] .brand-divider { background: rgba(0,0,0,0.15); }
 .brand-text h1 { font-size: 18px; font-weight: 800; line-height: 1.1; }
