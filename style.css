@@ -68,11 +68,6 @@ header { position: sticky; top: 0; z-index: 100; background: var(--header-bg); b
 .filter-btn.active { background: var(--grad-main); color: #fff; border-color: transparent; }
 .sort-select { background: var(--bg-surface); color: var(--text-primary); border: 1px solid var(--border-glow); border-radius: 999px; padding: 8px 14px; font-size: 13px; font-weight: 600; outline: none; cursor: pointer; }
 
-/* Topic Category Pills */
-.topic-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(255,115,140,0.14); }
-.topic-btn { background: var(--pill-bg); border: 1px solid rgba(255,115,140,0.2); color: var(--text-secondary); padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
-.topic-btn.active { background: var(--grad-accent); color: #fff; border-color: transparent; }
-
 .section-header { display: flex; align-items: center; justify-content: space-between; margin: 20px 0 14px; }
 .section-title { display: flex; align-items: center; gap: 8px; font-size: clamp(18px, 3vw, 23px); font-weight: 800; }
 .section-title span span { background: var(--grad-main); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }

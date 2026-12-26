@@ -1,6 +1,5 @@
 let allApps = [];
 let activeCategory = "all";
-let activeTopic = "all";
 let currentSort = "default";
 const categoryInitialLimit = 4;
 const expandedTopics = new Set();
@@ -144,14 +143,13 @@ if (appsGrid) {
 
     let filtered = allApps.filter(app => {
       const matchesCat = activeCategory === "all" || app.category === activeCategory;
-      const matchesTopic = activeTopic === "all" || app.topic === activeTopic;
       const topicName = (TOPIC_LABELS[app.topic] || "").toLowerCase();
       const matchesQuery =
         app.name.toLowerCase().includes(query) ||
         app.subtitle.toLowerCase().includes(query) ||
         app.desc.toLowerCase().includes(query) ||
         topicName.includes(query);
-      return matchesCat && matchesTopic && matchesQuery;
+      return matchesCat && matchesQuery;
     });
 
     if (currentSort === "name") filtered = [...filtered].sort((a, b) => a.name.localeCompare(b.name));
@@ -305,25 +303,14 @@ if (appsGrid) {
     });
   });
 
-  document.querySelectorAll(".topic-btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll(".topic-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      activeTopic = btn.dataset.topic;
-      expandedTopics.clear();
-      renderApps();
-    });
-  });
-
   document.getElementById("sortSelect").addEventListener("change", e => { currentSort = e.target.value; renderApps(); });
   searchInput.addEventListener("input", renderApps);
   document.getElementById("searchBtn").addEventListener("click", renderApps);
   document.getElementById("clearSearchBtn").addEventListener("click", () => { searchInput.value = ""; searchInput.focus(); renderApps(); });
   document.getElementById("viewAllBtn").addEventListener("click", () => {
-    searchInput.value = ""; activeCategory = "all"; activeTopic = "all"; currentSort = "default"; expandedTopics.clear();
+    searchInput.value = ""; activeCategory = "all"; currentSort = "default"; expandedTopics.clear();
     document.getElementById("sortSelect").value = "default";
     document.querySelectorAll(".filter-btn").forEach(b => b.classList.toggle("active", b.dataset.cat === "all"));
-    document.querySelectorAll(".topic-btn").forEach(b => b.classList.toggle("active", b.dataset.topic === "all"));
     renderApps();
   });
   document.getElementById("modalShareBtn").addEventListener("click", () => { if (currentModalApp) shareApp(currentModalApp.id); });
