@@ -46,9 +46,12 @@ npm run dev
 4. `.git`, `.github`, এবং `uploads`-এর ভেতরের ZIP entries উপেক্ষা করা হয়। Path traversal, symlink, 10,000-এর বেশি file, বা 500 MiB-এর বেশি extracted content থাকলে workflow fail করবে। Invalid ZIP হলে file extraction-এর আগে workflow থেমে যায়।
 5. Extracted files ও uploaded ZIP removal একটি commit হিসেবে push হবে; GitHub Pages এরপর deploy করবে। ZIP মুছতে workflow-এর দ্বিতীয় run হলে সেটি “No uploaded ZIP found” বলে কোনো পরিবর্তন ছাড়াই শেষ হবে।
 
+## App catalog categories
+
+Homepage-এর app cards `apps.json`-এর `topic` অনুযায়ী Social, Media Player, Security, Utilities, File Sharing, Developer ও Other section-এ সাজানো হয়। Search, platform/topic filters, sorting এবং download modal আগের মতোই কাজ করে। বড় category প্রথমে চারটি card দেখায়; category-র নিজস্ব button দিয়ে বাকি apps খোলা যায়।
+
 ## আগের audit-এ পাওয়া, এখনো ঠিক না করা বিষয়
 
-- Release tag থেকে আসা `app.version` `app.js`-এ HTML হিসেবে render হয়; এটি escape করা বা text হিসেবে বসানো উচিত।
 - 320px মোবাইল viewport-এ app grid horizontal overflow তৈরি করে।
 - `apps.json` load/parse ব্যর্থ হলে app catalog নীরবে খালি দেখায়।
 - Custom Pages deploy workflow-এর কিছু run `action_required` হয়েছে; built-in Pages deployment run সফল ছিল। GitHub Actions approval/policy সেটিংস দেখে নিন।

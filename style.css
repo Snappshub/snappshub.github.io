@@ -83,9 +83,15 @@ header { position: sticky; top: 0; z-index: 100; background: var(--header-bg); b
 @media (max-width: 1023px) { .apps-grid { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 639px) { .apps-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; } }
 
-.view-more-wrap { display: flex; justify-content: center; align-items: center; margin: 20px 0 4px; }
-.view-more-btn { background: var(--bg-surface); color: var(--text-primary); border: 1px solid var(--border-glow); padding: 10px 26px; border-radius: 999px; font-weight: 700; font-size: 13.5px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
-.view-more-btn:hover { background: var(--grad-main); color: #fff; border-color: transparent; }
+.app-category-section { grid-column: 1 / -1; min-width: 0; margin-bottom: 14px; }
+.app-category-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 4px 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border-glow); }
+.app-category-header h3 { font-size: 17px; font-weight: 800; color: var(--text-primary); }
+.app-category-header > span { color: var(--text-secondary); font-size: 12px; font-weight: 600; }
+.category-apps-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1023px) { .category-apps-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 639px) { .category-apps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.category-more-btn { display: block; margin: 12px auto 0; padding: 7px 16px; border: 1px solid var(--border-glow); border-radius: 999px; background: var(--pill-bg); color: var(--text-primary); font-size: 12px; font-weight: 700; cursor: pointer; }
+.category-more-btn:hover { background: var(--grad-main); color: #fff; border-color: transparent; }
 
 .app-card { background: var(--bg-surface); border: 1px solid var(--border-glow); border-radius: 16px; padding: 13px; display: flex; flex-direction: column; justify-content: space-between; gap: 11px; }
 @media (hover: hover) { .app-card:hover { background: var(--bg-surface-hover); border-color: rgba(255,130,80,0.65); } }

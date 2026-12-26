@@ -2,7 +2,8 @@ let allApps = [];
 let activeCategory = "all";
 let activeTopic = "all";
 let currentSort = "default";
-let visibleLimit = 4;
+const categoryInitialLimit = 4;
+const expandedTopics = new Set();
 let currentModalApp = null;
 let countdownTimer = null;
 
@@ -123,8 +124,6 @@ function triggerDirectDownload(app) {
 const appsGrid = document.getElementById("appsGrid");
 if (appsGrid) {
   const searchInput = document.getElementById("searchInput");
-  const viewMoreWrap = document.getElementById("viewMoreWrap");
-  const viewMoreBtn = document.getElementById("viewMoreBtn");
 
   async function loadApps() {
     try {
@@ -160,13 +159,10 @@ if (appsGrid) {
 
     if (filtered.length === 0) {
       appsGrid.innerHTML = `<div class="empty-state">No open-source apps found. Click <strong>Reset</strong> to view all categories.</div>`;
-      if (viewMoreWrap) viewMoreWrap.style.display = "none";
       return;
     }
 
-    const itemsToShow = query ? filtered : filtered.slice(0, visibleLimit);
-
-    appsGrid.innerHTML = itemsToShow.map(app => `
+    const renderAppCard = app => `
       <article class="app-card">
         <div class="app-top">
           <div class="app-icon">${buildAutoIconHTML(app)}</div>
@@ -181,32 +177,64 @@ if (appsGrid) {
           </div>
         </div>
         <div class="card-actions">
-          <button class="download-btn" onclick="openAppModal('${app.id}')">${SVG_DL} Download &bull; ${escapeHTML(app.size)}</button>
-          <button class="share-btn" onclick="shareApp('${app.id}')" title="Copy share link" aria-label="Share">${SVG_SHARE}</button>
+          <button class="download-btn" data-app-id="${escapeHTML(app.id)}">${SVG_DL} Download &bull; ${escapeHTML(app.size)}</button>
+          <button class="share-btn" data-share-app="${escapeHTML(app.id)}" title="Copy share link" aria-label="Share">${SVG_SHARE}</button>
         </div>
       </article>
-    `).join("");
+    `;
 
-    if (viewMoreWrap && viewMoreBtn) {
-      if (query || filtered.length <= 4) {
-        viewMoreWrap.style.display = "none";
-      } else {
-        viewMoreWrap.style.display = "flex";
-        const remaining = filtered.length - visibleLimit;
-        if (remaining > 0) {
-          viewMoreBtn.innerHTML = `View More (${remaining} more) &darr;`;
-          viewMoreBtn.onclick = () => { visibleLimit += 4; renderApps(); };
-        } else {
-          viewMoreBtn.innerHTML = `Show Less &uarr;`;
-          viewMoreBtn.onclick = () => {
-            visibleLimit = 4;
-            renderApps();
-            document.getElementById("apps").scrollIntoView({ behavior: "smooth" });
-          };
-        }
-      }
-    }
+    const groupedApps = new Map();
+    filtered.forEach(app => {
+      const topic = TOPIC_LABELS[app.topic] ? app.topic : "other";
+      if (!groupedApps.has(topic)) groupedApps.set(topic, []);
+      groupedApps.get(topic).push(app);
+    });
+
+    const topicOrder = [...Object.keys(TOPIC_LABELS), "other"];
+    appsGrid.innerHTML = topicOrder
+      .filter(topic => groupedApps.has(topic))
+      .map(topic => {
+        const apps = groupedApps.get(topic);
+        const expanded = query || expandedTopics.has(topic);
+        const visibleApps = expanded ? apps : apps.slice(0, categoryInitialLimit);
+        const remaining = apps.length - visibleApps.length;
+        const label = TOPIC_LABELS[topic] || "Other";
+
+        return `
+          <section class="app-category-section" aria-labelledby="category-${escapeHTML(topic)}">
+            <div class="app-category-header">
+              <h3 id="category-${escapeHTML(topic)}">${escapeHTML(label)}</h3>
+              <span>${apps.length} ${apps.length === 1 ? "app" : "apps"}</span>
+            </div>
+            <div class="apps-grid category-apps-grid">
+              ${visibleApps.map(renderAppCard).join("")}
+            </div>
+            ${!query && apps.length > categoryInitialLimit ? `
+              <button class="category-more-btn" type="button" data-topic="${escapeHTML(topic)}" aria-expanded="${expanded}">
+                ${expanded ? "Show less" : `View ${remaining} more`}
+              </button>
+            ` : ""}
+          </section>
+        `;
+      })
+      .join("");
   };
+
+  appsGrid.addEventListener("click", event => {
+    const target = event.target.closest("button");
+    if (!target) return;
+
+    if (target.matches(".category-more-btn")) {
+      const topic = target.dataset.topic;
+      if (expandedTopics.has(topic)) expandedTopics.delete(topic);
+      else expandedTopics.add(topic);
+      renderApps();
+    } else if (target.matches(".download-btn")) {
+      openAppModal(target.dataset.appId);
+    } else if (target.matches(".share-btn")) {
+      shareApp(target.dataset.shareApp);
+    }
+  });
 
   window.openAppModal = function (appId) {
     const app = allApps.find(a => a.id === appId);
@@ -272,7 +300,7 @@ if (appsGrid) {
       document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
       activeCategory = btn.dataset.cat;
-      visibleLimit = 4;
+      expandedTopics.clear();
       renderApps();
     });
   });
@@ -282,7 +310,7 @@ if (appsGrid) {
       document.querySelectorAll(".topic-btn").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
       activeTopic = btn.dataset.topic;
-      visibleLimit = 4;
+      expandedTopics.clear();
       renderApps();
     });
   });
@@ -292,7 +320,7 @@ if (appsGrid) {
   document.getElementById("searchBtn").addEventListener("click", renderApps);
   document.getElementById("clearSearchBtn").addEventListener("click", () => { searchInput.value = ""; searchInput.focus(); renderApps(); });
   document.getElementById("viewAllBtn").addEventListener("click", () => {
-    searchInput.value = ""; activeCategory = "all"; activeTopic = "all"; currentSort = "default"; visibleLimit = 4;
+    searchInput.value = ""; activeCategory = "all"; activeTopic = "all"; currentSort = "default"; expandedTopics.clear();
     document.getElementById("sortSelect").value = "default";
     document.querySelectorAll(".filter-btn").forEach(b => b.classList.toggle("active", b.dataset.cat === "all"));
     document.querySelectorAll(".topic-btn").forEach(b => b.classList.toggle("active", b.dataset.topic === "all"));
