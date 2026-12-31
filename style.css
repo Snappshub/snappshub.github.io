@@ -143,11 +143,7 @@ header { position:sticky; top:0; z-index:100; background:var(--header-bg); borde
 .scroll-top-btn { position:fixed; bottom:24px; right:20px; width:42px; height:42px; border-radius:50%; background:var(--grad-main); color:#fff; border:none; cursor:pointer; display:none; align-items:center; justify-content:center; z-index:150; }
 .scroll-top-btn.show { display:flex; }
 
-@media (max-width:900px) {
-  .apps-grid {
-    grid-template-columns:repeat(4,minmax(0,1fr));
-    gap:8px;
-  }
+@media (min-width:640px) and (max-width:900px) {
   .app-card { padding:8px; }
   .app-icon { width:34px; height:34px; }
   .app-info h3 { font-size:11px; line-height:1.25; }
