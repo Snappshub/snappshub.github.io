@@ -1,0 +1,73 @@
+// Builds catalog-fdroid.json from the official F-Droid index.
+// Usage: node scripts/build-fdroid-catalog.mjs
+
+import { writeFile } from "node:fs/promises";
+
+const INDEX_URL = "https://f-droid.org/repo/index-v1.json";
+const OUT_FILE = "catalog-fdroid.json";
+const MAX_APPS = 2000;
+const MAX_DESC = 160;
+
+const slug = (s) =>
+  String(s || "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
+const mb = (bytes) => {
+  if (!bytes) return "";
+  const m = bytes / (1024 * 1024);
+  return (m >= 10 ? m.toFixed(0) : m.toFixed(1)) + " MB";
+};
+
+const trim = (s, n) => {
+  const t = String(s || "").replace(/\s+/g, " ").trim();
+  return t.length > n ? t.slice(0, n - 1).trimEnd() + "…" : t;
+};
+
+const res = await fetch(INDEX_URL, {
+  headers: { "user-agent": "snappshub-catalog-builder" },
+});
+if (!res.ok) throw new Error(`F-Droid index fetch failed: HTTP ${res.status}`);
+const index = await res.json();
+
+const apps = Array.isArray(index.apps) ? index.apps : [];
+const packages = index.packages || {};
+
+const out = [];
+const seen = new Set();
+
+for (const app of apps) {
+  const pkg = app.packageName;
+  if (!pkg || seen.has(pkg)) continue;
+
+  const versions = packages[pkg];
+  if (!Array.isArray(versions) || versions.length === 0) continue;
+
+  const latest = versions.reduce(
+    (a, b) => (b.versionCode > a.versionCode ? b : a),
+    versions[0]
+  );
+
+  seen.add(pkg);
+  const cats = Array.isArray(app.categories) ? app.categories : [];
+
+  out.push({
+    id: slug(pkg),
+    category: "android",
+    topic: slug(cats[0] || "utilities"),
+    name: app.name || pkg,
+    subtitle: trim(app.summary || "", 60),
+    version: latest.versionName || "Latest",
+    size: mb(latest.size),
+    license: app.license || "Open Source",
+    domain: "",
+    githubRepo: "",
+    assetRegex: "",
+    fileName: latest.apkName || `${pkg}.apk`,
+    directUrl: `https://f-droid.org/repo/${latest.apkName || ""}`,
+    updatedAt: new Date((latest.added || Date.now() / 1000) * 1000)
+      .toISOString()
+      .slice(0, 10),
+    desc: trim(app.description || app.summary || "", MAX_DESC),
+  });
