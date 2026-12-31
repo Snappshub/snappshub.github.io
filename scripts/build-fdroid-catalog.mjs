@@ -53,7 +53,7 @@ for (const app of apps) {
   const cats = Array.isArray(app.categories) ? app.categories : [];
 
   out.push({
-    id: slug(pkg),
+    id: `fd-${slug(pkg)}`,
     category: "android",
     topic: slug(cats[0] || "utilities"),
     name: app.name || pkg,
@@ -61,7 +61,12 @@ for (const app of apps) {
     version: latest.versionName || "Latest",
     size: mb(latest.size),
     license: app.license || "Open Source",
-    domain: "",
+    domain: "f-droid.org",
+    iconUrl: app.icon
+      ? (String(app.icon).startsWith("http")
+          ? String(app.icon)
+          : `https://f-droid.org/repo/icons/${String(app.icon).replace(/^\/+/, "")}`)
+      : `https://f-droid.org/repo/icons/${pkg}.${latest.versionCode}.png`,
     githubRepo: "",
     assetRegex: "",
     fileName: latest.apkName || `${pkg}.apk`,
@@ -71,3 +76,9 @@ for (const app of apps) {
       .slice(0, 10),
     desc: trim(app.description || app.summary || "", MAX_DESC),
   });
+
+  if (out.length >= MAX_APPS) break;
+}
+
+await writeFile(OUT_FILE, JSON.stringify(out, null, 2) + "\n");
+console.log(`Wrote ${out.length} F-Droid apps to ${OUT_FILE}`);
