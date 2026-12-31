@@ -1,10 +1,13 @@
 name: Auto Update & Discover 1000+ Open-Source Apps
+
 on:
   schedule:
     - cron: '0 */2 * * *'
   workflow_dispatch:
+
 permissions:
   contents: write
+
 jobs:
   sync-catalog:
     runs-on: ubuntu-latest
@@ -86,6 +89,7 @@ jobs:
                 .sort((a, b) => b.lastTs - a.lastTs).slice(0, 1000)
                 .map(({ lastTs, ...rest }) => rest);
               fs.writeFileSync("catalog-fdroid.json", JSON.stringify(items));
+              console.log("Synced:", items.length);
             } catch (e) { console.log("F-Droid sync skipped:", e.message); }
           }
           (async () => { await updateCurated(); await syncFDroid1000(); })();
