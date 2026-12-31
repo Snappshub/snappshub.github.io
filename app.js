@@ -113,6 +113,7 @@ if (appsGrid) {
     document.getElementById("appCountBadge").textContent = filtered.length;
     if (!filtered.length) { appsGrid.innerHTML = `<div class="empty-state">No apps found. Click <strong>Reset</strong>.</div>`; return; }
 
+    const previewLimit = window.matchMedia("(max-width: 639px)").matches ? 16 : 4;
     const plats = activeCategory === "all" ? PLATFORM_META : PLATFORM_META.filter(p => p.key === activeCategory);
     appsGrid.innerHTML = plats.map(p => {
       const pApps = filtered.filter(a => a.category === p.key);
@@ -122,8 +123,8 @@ if (appsGrid) {
         if (!list.length) return "";
         const gk = `${p.key}_${t}`;
         const exp = Boolean(expandedTopics[gk]) || Boolean(q);
-        const vis = exp ? list : list.slice(0, 4);
-        const btn = (!q && list.length > 4) ? `<button class="category-more-btn" onclick="toggleTopicGroup('${gk}')">${exp ? "Show less &uarr;" : `View More (${list.length - 4} more) &darr;`}</button>` : "";
+        const vis = exp ? list : list.slice(0, previewLimit);
+        const btn = (!q && list.length > previewLimit) ? `<button class="category-more-btn" onclick="toggleTopicGroup('${gk}')">${exp ? "Show less &uarr;" : `View More (${list.length - previewLimit} more) &darr;`}</button>` : "";
         return `<div class="app-topic-section"><div class="app-topic-header"><h4>${TOPIC_NAMES[t] || t}</h4><span>${list.length} items</span></div><div class="apps-grid category-apps-grid">${vis.map(renderCard).join("")}</div>${btn}</div>`;
       }).join("");
       return `<section class="app-platform-section"><div class="app-platform-header">${p.icon}<h3>${p.title}</h3><span>${pApps.length} items</span></div>${tHTML}</section>`;
