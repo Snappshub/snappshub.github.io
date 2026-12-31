@@ -25,6 +25,8 @@ const trim = (s, n) => {
   return t.length > n ? t.slice(0, n - 1).trimEnd() + "…" : t;
 };
 
+const plainText = (s) => String(s || "").replace(/<[^>]*>/g, " ");
+
 const appText = (app, field) => {
   const text = (value) => {
     if (typeof value === "string" && value.trim()) return value;
@@ -76,14 +78,20 @@ for (const app of apps) {
   seen.add(pkg);
   const cats = Array.isArray(app.categories) ? app.categories : [];
   const added = latest.added || Date.now() / 1000;
+  const name = appText(app, "name") || pkg;
+  const summary = appText(app, "summary");
+  const description = appText(app, "description");
 
   out.push({
     id: `fd-${slug(pkg)}`,
     icon: `https://f-droid.org/repo/icons-640/${pkg}.png`,
     category: "android",
     topic: slug(cats[0] || "utilities"),
-    name: appText(app, "name") || pkg,
-    subtitle: trim(appText(app, "summary"), 60),
+    name,
+    subtitle: trim(
+      summary || plainText(description) || "No summary provided by F-Droid.",
+      60
+    ),
     version: latest.versionName || "Latest",
     size: mb(latest.size),
     license: app.license || "Open Source",
@@ -103,7 +111,7 @@ for (const app of apps) {
       .toISOString()
       .slice(0, 10),
     desc: trim(
-      appText(app, "description") || appText(app, "summary"),
+      description || summary || "No description provided by F-Droid.",
       MAX_DESC
     ),
   });
