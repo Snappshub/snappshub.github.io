@@ -25,6 +25,30 @@ const trim = (s, n) => {
   return t.length > n ? t.slice(0, n - 1).trimEnd() + "…" : t;
 };
 
+const appText = (app, field) => {
+  const text = (value) => {
+    if (typeof value === "string" && value.trim()) return value;
+    if (!value || typeof value !== "object") return "";
+    for (const locale of ["en-US", "en", ...Object.keys(value)]) {
+      if (typeof value[locale] === "string" && value[locale].trim()) {
+        return value[locale];
+      }
+    }
+    return "";
+  };
+
+  const direct = text(app[field]);
+  if (direct) return direct;
+
+  const localized = app.localized;
+  if (!localized || typeof localized !== "object") return "";
+  for (const locale of ["en-US", "en", ...Object.keys(localized)]) {
+    const translated = text(localized[locale]?.[field]);
+    if (translated) return translated;
+  }
+  return "";
+};
+
 const res = await fetch(INDEX_URL, {
   headers: { "user-agent": "snappshub-catalog-builder" },
 });
@@ -58,8 +82,8 @@ for (const app of apps) {
     icon: `https://f-droid.org/repo/icons-640/${pkg}.png`,
     category: "android",
     topic: slug(cats[0] || "utilities"),
-    name: app.name || pkg,
-    subtitle: trim(app.summary || "", 60),
+    name: appText(app, "name") || pkg,
+    subtitle: trim(appText(app, "summary"), 60),
     version: latest.versionName || "Latest",
     size: mb(latest.size),
     license: app.license || "Open Source",
@@ -78,7 +102,10 @@ for (const app of apps) {
     )
       .toISOString()
       .slice(0, 10),
-    desc: trim(app.description || app.summary || "", MAX_DESC),
+    desc: trim(
+      appText(app, "description") || appText(app, "summary"),
+      MAX_DESC
+    ),
   });
 
   if (out.length >= MAX_APPS) break;
