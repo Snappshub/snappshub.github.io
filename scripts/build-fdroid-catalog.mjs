@@ -51,6 +51,7 @@ for (const app of apps) {
 
   seen.add(pkg);
   const cats = Array.isArray(app.categories) ? app.categories : [];
+  const added = latest.added || Date.now() / 1000;
 
   out.push({
     id: `fd-${slug(pkg)}`,
@@ -72,7 +73,9 @@ for (const app of apps) {
     assetRegex: "",
     fileName: latest.apkName || `${pkg}.apk`,
     directUrl: `https://f-droid.org/repo/${latest.apkName || ""}`,
-    updatedAt: new Date((latest.added || Date.now() / 1000) * 1000)
+    updatedAt: new Date(
+      added > 1e12 ? added : added * 1000
+    )
       .toISOString()
       .slice(0, 10),
     desc: trim(app.description || app.summary || "", MAX_DESC),
