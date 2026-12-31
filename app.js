@@ -63,6 +63,7 @@ const INSTANT_ICONS = {
 };
 
 function buildAutoIconHTML(app) {
+  if (app.icon) return `<img src="${app.icon}" alt="${app.name} icon" loading="lazy" style="width:100%;height:100%;object-fit:contain;border-radius:12px;" onerror="this.style.display='none'">`;
   if (app.iconUrl) return `<img src="${app.iconUrl}" alt="${app.name}" loading="lazy" decoding="async" style="object-fit:cover;" onerror="this.onerror=null;this.src='https://www.google.com/s2/favicons?domain=${encodeURIComponent(app.domain || "f-droid.org")}&sz=128';" />`;
   if (INSTANT_ICONS[app.id]) return INSTANT_ICONS[app.id];
   const gIcon = `https://www.google.com/s2/favicons?domain=${encodeURIComponent(app.domain || "github.com")}&sz=128`;
@@ -108,6 +109,7 @@ if (appsGrid) {
     document.getElementById("clearSearchBtn").classList.toggle("visible", q.length > 0);
     let filtered = allApps.filter(a => (activeCategory === "all" || a.category === activeCategory) && (!q || a.name.toLowerCase().includes(q) || a.subtitle.toLowerCase().includes(q) || a.desc.toLowerCase().includes(q) || (TOPIC_NAMES[a.topic] || "").toLowerCase().includes(q)));
     if (currentSort === "name") filtered = [...filtered].sort((a, b) => a.name.localeCompare(b.name));
+    if (currentSort === "latest") filtered = [...filtered].sort((a, b) => (b.updatedAt || "").localeCompare(a.updatedAt || ""));
     document.getElementById("appCountBadge").textContent = filtered.length;
     if (!filtered.length) { appsGrid.innerHTML = `<div class="empty-state">No apps found. Click <strong>Reset</strong>.</div>`; return; }
 

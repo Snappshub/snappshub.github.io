@@ -54,6 +54,7 @@ for (const app of apps) {
 
   out.push({
     id: `fd-${slug(pkg)}`,
+    icon: `https://f-droid.org/repo/icons-640/${pkg}.png`,
     category: "android",
     topic: slug(cats[0] || "utilities"),
     name: app.name || pkg,
