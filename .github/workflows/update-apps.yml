@@ -1,4 +1,4 @@
-name: Auto Update Open Source Apps
+name: Auto Update & Discover 1000+ Open-Source Apps
 
 on:
   schedule:
@@ -9,7 +9,7 @@ permissions:
   contents: write
 
 jobs:
-  update-apps:
+  sync-catalog:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -19,57 +19,88 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: '20'
-
-      - name: Fetch latest GitHub releases & update apps.json
+      - name: Sync GitHub Releases + Auto-Add 1000 F-Droid Apps
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          node -e '
+          node << 'EOF'
           const fs = require("fs");
-          const apps = JSON.parse(fs.readFileSync("apps.json", "utf8"));
-
-          async function run() {
+          function mapTopic(cats = []) {
+            const c = cats.join(" ").toLowerCase();
+            if (/security|privacy|encrypt|password|firewall/.test(c)) return "security";
+            if (/multimedia|audio|video|music|graphics|photo/.test(c)) return "media";
+            if (/messaging|social|email|phone|sms|chat/.test(c)) return "social";
+            if (/transfer|sync|share|torrent|ftp|cloud/.test(c)) return "sharing";
+            if (/development|programming|terminal|code|script/.test(c)) return "developer";
+            return "utilities";
+          }
+          async function updateCurated() {
+            const apps = JSON.parse(fs.readFileSync("apps.json", "utf8"));
             let changed = false;
             for (const app of apps) {
               if (!app.githubRepo) continue;
               try {
                 const res = await fetch(`https://api.github.com/repos/${app.githubRepo}/releases/latest`, {
-                  headers: {
-                    "Authorization": `Bearer ${process.env.GITHUB_TOKEN}`,
-                    "User-Agent": "SN-Apps-Hub-Updater"
-                  }
+                  headers: { Authorization: `Bearer ${process.env.GITHUB_TOKEN}`, "User-Agent": "SN-Apps-Hub-Updater" }
                 });
                 if (!res.ok) continue;
                 const rel = await res.json();
                 const latestVer = rel.tag_name || app.version;
                 const regex = new RegExp(app.assetRegex, "i");
                 const asset = (rel.assets || []).find(a => regex.test(a.name));
-
                 if (asset) {
                   const sizeMB = (asset.size / (1024 * 1024)).toFixed(1) + " MB";
                   if (app.version !== latestVer || app.directUrl !== asset.browser_download_url) {
-                    app.version = latestVer;
-                    app.size = sizeMB;
-                    app.directUrl = asset.browser_download_url;
-                    app.fileName = asset.name;
-                    app.updatedAt = (rel.published_at || new Date().toISOString()).slice(0, 10);
+                    app.version = latestVer; app.size = sizeMB; app.directUrl = asset.browser_download_url;
+                    app.fileName = asset.name; app.updatedAt = (rel.published_at || new Date().toISOString()).slice(0, 10);
                     changed = true;
                   }
                 }
-              } catch (e) { console.log("Skip", app.id, e.message); }
+              } catch (e) { console.log("Skip:", app.id, e.message); }
             }
-            if (changed) {
-              fs.writeFileSync("apps.json", JSON.stringify(apps, null, 2) + "\n");
-              console.log("apps.json updated successfully!");
-            }
+            if (changed) fs.writeFileSync("apps.json", JSON.stringify(apps, null, 2) + "\n");
           }
-          run();
-          '
-
-      - name: Commit updated apps.json
+          async function syncFDroid1000() {
+            try {
+              const res = await fetch("https://f-droid.org/repo/index-v1.json", { headers: { "User-Agent": "SN-Apps-Hub-Updater" } });
+              if (!res.ok) throw new Error("HTTP " + res.status);
+              const data = await res.json();
+              const pkgs = data.packages || {};
+              const banned = /\b(nsfw|porn|adult|sex|hentai|casino|gambling|betting|crack|pirat)\b/i;
+              const items = (data.apps || [])
+                .filter(a => a && a.packageName && pkgs[a.packageName]?.[0]?.apkName)
+                .map(a => {
+                  const en = a.localized?.["en-US"] || {};
+                  const name = (a.name || en.name || a.packageName).trim();
+                  const summary = (a.summary || en.summary || "Open-source Android application").trim();
+                  const latest = pkgs[a.packageName][0];
+                  const icon = a.icon || en.icon || "";
+                  return {
+                    id: "fd-" + a.packageName.replace(/[^a-z0-9]/gi, "-").toLowerCase(),
+                    category: "android", topic: mapTopic(a.categories || []),
+                    name: name.slice(0, 48), subtitle: summary.slice(0, 42),
+                    version: latest.versionName ? "v" + String(latest.versionName).slice(0, 16) : "Latest",
+                    size: latest.size ? (latest.size / (1024 * 1024)).toFixed(1) + " MB" : "APK",
+                    license: (a.license || "Open Source").slice(0, 18), domain: "f-droid.org",
+                    iconUrl: icon ? `https://f-droid.org/repo/icons/${icon}` : "",
+                    fileName: latest.apkName, directUrl: `https://f-droid.org/repo/${latest.apkName}`,
+                    updatedAt: a.lastUpdated ? new Date(a.lastUpdated).toISOString().slice(0, 10) : "2026-12-01",
+                    lastTs: a.lastUpdated || 0, desc: summary.slice(0, 140)
+                  };
+                })
+                .filter(item => !banned.test(item.name + " " + item.desc))
+                .sort((a, b) => b.lastTs - a.lastTs).slice(0, 1000)
+                .map(({ lastTs, ...rest }) => rest);
+              fs.writeFileSync("catalog-fdroid.json", JSON.stringify(items));
+              console.log("Synced:", items.length);
+            } catch (e) { console.log("F-Droid sync skipped:", e.message); }
+          }
+          (async () => { await updateCurated(); await syncFDroid1000(); })();
+          EOF
+      - name: Commit updated catalogs
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add apps.json
-          git diff --cached --quiet || git commit -m "chore: auto-update open-source apps"
+          git add apps.json catalog-fdroid.json || true
+          git diff --cached --quiet || git commit -m "chore: auto-update curated & sync 1000+ open-source apps"
           git push

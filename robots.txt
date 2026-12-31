@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.snappshub.top/sitemap.xml
+Sitemap: https://snappshub.top/sitemap.xml

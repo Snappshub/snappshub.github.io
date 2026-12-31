@@ -1,0 +1,98 @@
+name: Apply uploaded site ZIP
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "uploads/site.zip"
+
+permissions:
+  contents: write
+
+jobs:
+  extract-site:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Validate and extract site files
+        run: |
+          python - <<'PY'
+          from pathlib import Path, PurePosixPath
+          from zipfile import ZipFile
+          import shutil
+          import stat
+          import sys
+
+          archive_path = Path("uploads/site.zip")
+          if not archive_path.is_file():
+              print("No uploaded ZIP found; nothing to extract.")
+              sys.exit(0)
+
+          root = Path.cwd().resolve()
+          protected = {".git", ".github", "uploads"}
+          max_files = 10000
+          max_uncompressed_size = 500 * 1024 * 1024
+
+          with ZipFile(archive_path) as archive:
+              members = []
+              total_size = 0
+
+              for info in archive.infolist():
+                  if info.is_dir():
+                      continue
+
+                  name = info.filename
+                  path = PurePosixPath(name)
+                  if (
+                      not name
+                      or "\\" in name
+                      or "\x00" in name
+                      or path.is_absolute()
+                      or any(part in ("", ".", "..") for part in name.split("/"))
+                      or ":" in path.parts[0]
+                  ):
+                      raise ValueError(f"Unsafe ZIP path: {name!r}")
+
+                  if path.parts[0] in protected:
+                      print(f"Skipping protected path: {name}")
+                      continue
+
+                  mode = info.external_attr >> 16
+                  file_type = stat.S_IFMT(mode)
+                  if file_type not in (0, stat.S_IFREG):
+                      raise ValueError(f"Unsupported file type in ZIP: {name!r}")
+
+                  destination = (root / Path(*path.parts)).resolve()
+                  if not destination.is_relative_to(root):
+                      raise ValueError(f"ZIP path escapes repository: {name!r}")
+
+                  total_size += info.file_size
+                  members.append((info, destination))
+
+              if len(members) > max_files:
+                  raise ValueError(f"ZIP contains more than {max_files} files")
+              if total_size > max_uncompressed_size:
+                  raise ValueError("ZIP expands to more than 500 MiB")
+
+              for info, destination in members:
+                  destination.parent.mkdir(parents=True, exist_ok=True)
+                  with archive.open(info) as source, destination.open("wb") as target:
+                      shutil.copyfileobj(source, target)
+
+          archive_path.unlink()
+          print(f"Extracted {len(members)} files; matching repository files were replaced.")
+          PY
+
+      - name: Commit extracted site files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No extracted changes to commit."
+            exit 0
+          fi
+          git commit -m "chore: apply uploaded site ZIP"
+          git push
