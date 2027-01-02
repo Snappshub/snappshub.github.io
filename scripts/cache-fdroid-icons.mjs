@@ -101,12 +101,14 @@ let cached = 0;
 let reused = 0;
 
 async function processApp(app) {
-  const source = typeof app.iconUrl === "string" ? app.iconUrl.trim() : "";
+  const sources = [...new Set([app.iconUrl, app.icon]
+    .filter(source => typeof source === "string" && source.trim())
+    .map(source => source.trim()))];
   const previous = previousManifest[app.id];
   const previousPath = await existingIconPath(previous);
 
   delete app.cachedIcon;
-  if (!source) {
+  if (!sources.length) {
     if (previousPath) {
       app.cachedIcon = previousPath;
       nextManifest[app.id] = previous;
@@ -115,28 +117,38 @@ async function processApp(app) {
     return;
   }
 
-  if (previous?.source === source && previousPath) {
+  if (previous?.source === sources[0] && previousPath) {
     app.cachedIcon = previousPath;
     nextManifest[app.id] = previous;
     reused++;
     return;
   }
 
-  try {
-    const { bytes, extension } = await fetchIcon(source);
-    const hash = createHash("sha256").update(app.id).digest("hex").slice(0, 24);
-    const file = `${ICON_DIR}/${hash}${extension}`;
-    await writeFile(absoluteIconPath(file), bytes);
-    app.cachedIcon = file;
-    nextManifest[app.id] = { source, path: file };
-    cached++;
-  } catch (error) {
-    failures.push(`${app.id}: ${error.message}`);
-    if (previousPath) {
+  for (const source of sources) {
+    if (previous?.source === source && previousPath) {
       app.cachedIcon = previousPath;
       nextManifest[app.id] = previous;
       reused++;
+      return;
     }
+    try {
+      const { bytes, extension } = await fetchIcon(source);
+      const hash = createHash("sha256").update(app.id).digest("hex").slice(0, 24);
+      const file = `${ICON_DIR}/${hash}${extension}`;
+      await writeFile(absoluteIconPath(file), bytes);
+      app.cachedIcon = file;
+      nextManifest[app.id] = { source, path: file };
+      cached++;
+      return;
+    } catch (error) {
+      failures.push(`${app.id} (${source}): ${error.message}`);
+    }
+  }
+
+  if (previousPath) {
+    app.cachedIcon = previousPath;
+    nextManifest[app.id] = previous;
+    reused++;
   }
 }
 
