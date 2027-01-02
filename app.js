@@ -62,14 +62,45 @@ const INSTANT_ICONS = {
   "obs-studio": `<svg viewBox="0 0 48 48"><rect width="48" height="48" fill="#18181b"/><circle cx="24" cy="24" r="13" fill="none" stroke="#fff" stroke-width="3"/><circle cx="24" cy="18" r="4" fill="#fff"/><circle cx="19" cy="27" r="4" fill="#fff"/><circle cx="29" cy="27" r="4" fill="#fff"/></svg>`
 };
 
+const ICON_HTML_ESCAPES = {
+  "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
+};
+const escapeIconHTML = value => String(value).replace(/[&<>"']/g, char => ICON_HTML_ESCAPES[char]);
+
 function buildAutoIconHTML(app) {
-  if (app.icon) return `<img src="${app.icon}" alt="${app.name} icon" loading="lazy" style="width:100%;height:100%;object-fit:contain;border-radius:12px;" onerror="this.style.display='none'">`;
-  if (app.iconUrl) return `<img src="${app.iconUrl}" alt="${app.name}" loading="lazy" decoding="async" style="object-fit:cover;" onerror="this.onerror=null;this.src='https://www.google.com/s2/favicons?domain=${encodeURIComponent(app.domain || "f-droid.org")}&sz=128';" />`;
-  if (INSTANT_ICONS[app.id]) return INSTANT_ICONS[app.id];
-  const gIcon = `https://www.google.com/s2/favicons?domain=${encodeURIComponent(app.domain || "github.com")}&sz=128`;
-  const init = (app.name || "AP").slice(0, 2).toUpperCase();
-  return `<img src="${gIcon}" alt="${app.name}" loading="lazy" decoding="async" style="object-fit:contain;padding:6px;background:#fff;" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><span style="display:none;width:100%;height:100%;align-items:center;justify-content:center;background:linear-gradient(135deg,#ff8c00,#ff2e93);color:#fff;font-weight:800;font-size:15px;">${init}</span>`;
+  const sources = [app.icon, app.iconUrl]
+    .filter(url => typeof url === "string" && url.trim())
+    .map(url => url.trim());
+  if (!sources.length && INSTANT_ICONS[app.id]) return INSTANT_ICONS[app.id];
+  if (app.domain && app.domain !== "f-droid.org") {
+    sources.push(`https://www.google.com/s2/favicons?domain=${encodeURIComponent(app.domain)}&sz=128`);
+  }
+  if (app.githubRepo) {
+    const owner = app.githubRepo.split("/")[0];
+    if (owner) sources.push(`https://github.com/${encodeURIComponent(owner)}.png?size=128`);
+  }
+  const uniqueSources = [...new Set(sources)];
+  const initials = (app.name || "AP").slice(0, 2).toUpperCase();
+  const fallback = INSTANT_ICONS[app.id] || escapeIconHTML(initials);
+  if (!uniqueSources.length) return `<span class="app-icon-fallback">${fallback}</span>`;
+
+  const firstSource = uniqueSources.shift();
+  return `<img class="app-icon-image" src="${escapeIconHTML(firstSource)}" data-icon-fallbacks="${encodeURIComponent(JSON.stringify(uniqueSources))}" alt="${escapeIconHTML(app.name)} icon" loading="lazy" decoding="async" /><span class="app-icon-fallback">${fallback}</span>`;
 }
+
+document.addEventListener("error", event => {
+  const img = event.target;
+  if (!(img instanceof HTMLImageElement) || !img.classList.contains("app-icon-image")) return;
+  const fallbacks = JSON.parse(decodeURIComponent(img.dataset.iconFallbacks || "%5B%5D"));
+  const nextSource = fallbacks.shift();
+  if (nextSource) {
+    img.dataset.iconFallbacks = encodeURIComponent(JSON.stringify(fallbacks));
+    img.src = nextSource;
+  } else {
+    img.style.display = "none";
+    img.nextElementSibling.style.display = "flex";
+  }
+}, true);
 
 function triggerDirectDownload(app) {
   if (/\.(apk|exe|msi|zip|7z|bin)$/i.test(app.directUrl)) {
