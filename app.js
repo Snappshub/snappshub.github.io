@@ -157,7 +157,7 @@ if (appsGrid) {
       const moreButton = !q && hiddenCount > 0
         ? `<button class="catalog-more-btn" onclick="togglePlatformCatalog('${p.key}')">${expanded ? "Show less &uarr;" : `View More (${hiddenCount} more) &darr;`}</button>`
         : "";
-      return `<section class="app-platform-section"><div class="app-platform-header">${p.icon}<h3>${p.title}</h3><span>${pApps.length} apps</span></div>${tHTML}${moreButton}</section>`;
+      return `<section class="app-platform-section"><div class="app-platform-header">${p.icon}<h3>${p.title}</h3></div>${tHTML}${moreButton}</section>`;
     }).join("");
   };
 
