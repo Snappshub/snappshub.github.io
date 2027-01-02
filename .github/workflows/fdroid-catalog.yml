@@ -7,6 +7,7 @@ on:
   push:
     paths:
       - "scripts/build-fdroid-catalog.mjs"
+      - "scripts/cache-fdroid-icons.mjs"
       - ".github/workflows/fdroid-catalog.yml"
 
 permissions:
@@ -25,10 +26,13 @@ jobs:
       - name: Build catalog
         run: node scripts/build-fdroid-catalog.mjs
 
+      - name: Cache official app icons
+        run: node scripts/cache-fdroid-icons.mjs
+
       - name: Commit catalog
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add catalog-fdroid.json
+          git add catalog-fdroid.json assets/app-icons
           git diff --staged --quiet || git commit -m "chore: update F-Droid catalog"
           git push

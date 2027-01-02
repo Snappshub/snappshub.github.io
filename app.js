@@ -69,7 +69,7 @@ const ICON_HTML_ESCAPES = {
 const escapeIconHTML = value => String(value).replace(/[&<>"']/g, char => ICON_HTML_ESCAPES[char]);
 
 function buildAutoIconHTML(app) {
-  const sources = [app.iconUrl, app.icon]
+  const sources = [app.cachedIcon, app.iconUrl, app.icon]
     .filter(url => typeof url === "string" && url.trim())
     .map(url => url.trim());
   if (!sources.length && INSTANT_ICONS[app.id]) return INSTANT_ICONS[app.id];
@@ -118,13 +118,24 @@ if (appsGrid) {
   async function loadApps() {
     appsGrid.innerHTML = `<div class="empty-state">Loading open-source catalog...</div>`;
     try {
-      const [cRes, fRes] = await Promise.all([fetch("apps.json?v=14"), fetch("catalog-fdroid.json?v=15").catch(() => null)]);
+      const [cRes, fRes] = await Promise.all([fetch("apps.json?v=14"), fetch("catalog-fdroid.json?v=16").catch(() => null)]);
       if (!cRes.ok) throw new Error(`HTTP ${cRes.status}`);
       const curated = await cRes.json();
       const extra = (fRes && fRes.ok) ? await fRes.json() : [];
       if (!Array.isArray(curated)) throw new Error("Invalid JSON");
       const seen = new Set(curated.map(a => a.name.toLowerCase()));
-      allApps = [...curated, ...extra.filter(a => a && a.name && !seen.has(a.name.toLowerCase()))];
+      const extraByName = new Map(extra.filter(a => a && a.name).map(a => [a.name.toLowerCase(), a]));
+      const curatedWithIcons = curated.map(app => {
+        const fdroidApp = extraByName.get(app.name.toLowerCase());
+        if (!fdroidApp) return app;
+        return {
+          ...app,
+          cachedIcon: app.cachedIcon || fdroidApp.cachedIcon,
+          iconUrl: app.iconUrl || fdroidApp.iconUrl,
+          icon: app.icon || fdroidApp.icon
+        };
+      });
+      allApps = [...curatedWithIcons, ...extra.filter(a => a && a.name && !seen.has(a.name.toLowerCase()))];
       renderApps();
       const appId = new URLSearchParams(window.location.search).get("app");
       if (appId && allApps.some(a => a.id === appId)) openAppModal(appId);
