@@ -1,6 +1,7 @@
 let allApps = [];
 let expandedPlatforms = {};
 let selectedPlatform = null;
+let renderGeneration = 0;
 let currentModalApp = null;
 let countdownTimer = null;
 
@@ -68,7 +69,7 @@ const ICON_HTML_ESCAPES = {
 const escapeIconHTML = value => String(value).replace(/[&<>"']/g, char => ICON_HTML_ESCAPES[char]);
 
 function buildAutoIconHTML(app) {
-  const sources = [app.icon, app.iconUrl]
+  const sources = [app.iconUrl, app.icon]
     .filter(url => typeof url === "string" && url.trim())
     .map(url => url.trim());
   if (!sources.length && INSTANT_ICONS[app.id]) return INSTANT_ICONS[app.id];
@@ -166,12 +167,14 @@ if (appsGrid) {
 
   window.togglePlatformCatalog = k => { expandedPlatforms[k] = !expandedPlatforms[k]; renderApps(); };
   window.renderApps = function () {
+    const generation = ++renderGeneration;
     const q = searchInput.value.toLowerCase().trim();
     document.getElementById("clearSearchBtn").classList.toggle("visible", q.length > 0);
     const filtered = allApps.filter(a => (!selectedPlatform || a.category === selectedPlatform) && (!q || a.name.toLowerCase().includes(q) || a.subtitle.toLowerCase().includes(q) || a.desc.toLowerCase().includes(q) || getTopicName(a.topic).toLowerCase().includes(q)));
     if (!filtered.length && !(selectedPlatform === "router" && !q)) { appsGrid.innerHTML = `<div class="empty-state">No apps found. Try another search.</div>`; return; }
 
     const previewLimit = window.matchMedia("(max-width: 639px)").matches ? 16 : 4;
+    const pendingCardGroups = [];
     appsGrid.innerHTML = PLATFORM_META.map(p => {
       const pApps = filtered.filter(a => a.category === p.key);
       if (!pApps.length) return p.key === "router" && !q && (!selectedPlatform || selectedPlatform === "router")
@@ -183,9 +186,16 @@ if (appsGrid) {
         apps: pApps.filter(a => a.topic === topic)
       })).filter(group => group.apps.length);
       const expanded = Boolean(expandedPlatforms[p.key]) || Boolean(q) || selectedPlatform === p.key;
-      const tHTML = topicLists.map(({ topic, apps }) => {
-        const visibleApps = expanded ? apps : apps.slice(0, previewLimit);
-        return `<div class="app-topic-section"><div class="app-topic-header"><h4>${getTopicName(topic)}</h4><span>${apps.length} items</span></div><div class="apps-grid category-apps-grid">${visibleApps.map(renderCard).join("")}</div></div>`;
+      const visibleTopicLists = topicLists.map(group => ({
+        ...group,
+        visibleApps: expanded ? group.apps : group.apps.slice(0, previewLimit)
+      }));
+      const deferCards = visibleTopicLists.reduce((count, group) => count + group.visibleApps.length, 0) > 100;
+      const tHTML = topicLists.map(({ topic, apps }, groupIndex) => {
+        const visibleApps = visibleTopicLists[groupIndex].visibleApps;
+        const gridId = deferCards ? `catalog-grid-${p.key}-${groupIndex}` : "";
+        if (deferCards) pendingCardGroups.push({ gridId, apps: visibleApps });
+        return `<div class="app-topic-section"><div class="app-topic-header"><h4>${getTopicName(topic)}</h4><span>${apps.length} items</span></div><div class="apps-grid category-apps-grid"${gridId ? ` id="${gridId}"` : ""}>${deferCards ? "" : visibleApps.map(renderCard).join("")}</div></div>`;
       }).join("");
       const hiddenCount = topicLists.reduce((count, group) => count + Math.max(0, group.apps.length - previewLimit), 0);
       const moreButton = !q && hiddenCount > 0
@@ -193,6 +203,28 @@ if (appsGrid) {
         : "";
       return `<section class="app-platform-section" id="${p.key}"><div class="app-platform-header">${p.icon}<h3>${p.title}</h3></div>${tHTML}${moreButton}</section>`;
     }).join("");
+    if (pendingCardGroups.length) {
+      let groupIndex = 0;
+      let appIndex = 0;
+      const appendBatch = () => {
+        if (generation !== renderGeneration) return;
+        let remaining = 40;
+        while (remaining > 0 && groupIndex < pendingCardGroups.length) {
+          const group = pendingCardGroups[groupIndex];
+          const endIndex = Math.min(appIndex + remaining, group.apps.length);
+          const cardHTML = group.apps.slice(appIndex, endIndex).map(renderCard).join("");
+          document.getElementById(group.gridId)?.insertAdjacentHTML("beforeend", cardHTML);
+          remaining -= endIndex - appIndex;
+          appIndex = endIndex;
+          if (appIndex >= group.apps.length) {
+            groupIndex++;
+            appIndex = 0;
+          }
+        }
+        if (groupIndex < pendingCardGroups.length) requestAnimationFrame(appendBatch);
+      };
+      requestAnimationFrame(appendBatch);
+    }
   };
 
   window.openAppModal = function (id) {
