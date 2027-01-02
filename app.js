@@ -143,7 +143,9 @@ if (appsGrid) {
     const previewLimit = window.matchMedia("(max-width: 639px)").matches ? 16 : 4;
     appsGrid.innerHTML = PLATFORM_META.map(p => {
       const pApps = filtered.filter(a => a.category === p.key);
-      if (!pApps.length) return "";
+      if (!pApps.length) return p.key === "router" && !q
+        ? `<section class="app-platform-section" id="${p.key}"><div class="app-platform-header">${p.icon}<h3>${p.title}</h3></div><div class="empty-state">No router firmware is currently listed.</div></section>`
+        : "";
       const topicLists = TOPIC_ORDER.map(topic => ({
         topic,
         apps: pApps.filter(a => a.topic === topic)
@@ -157,7 +159,7 @@ if (appsGrid) {
       const moreButton = !q && hiddenCount > 0
         ? `<button class="catalog-more-btn" onclick="togglePlatformCatalog('${p.key}')">${expanded ? "Show less &uarr;" : `View More (${hiddenCount} more) &darr;`}</button>`
         : "";
-      return `<section class="app-platform-section"><div class="app-platform-header">${p.icon}<h3>${p.title}</h3></div>${tHTML}${moreButton}</section>`;
+      return `<section class="app-platform-section" id="${p.key}"><div class="app-platform-header">${p.icon}<h3>${p.title}</h3></div>${tHTML}${moreButton}</section>`;
     }).join("");
   };
 
