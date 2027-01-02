@@ -1,5 +1,5 @@
 let allApps = [];
-let expandedTopics = {};
+let expandedPlatforms = {};
 let currentModalApp = null;
 let countdownTimer = null;
 
@@ -133,7 +133,7 @@ if (appsGrid) {
 
   const renderCard = app => `<article class="app-card"><div class="app-top"><div class="app-icon">${buildAutoIconHTML(app)}</div><div class="app-info"><h3>${app.name}</h3><div class="app-cat">${app.subtitle}</div><div class="app-meta"><span class="badge-pill">${getPlatformIcon(app.category)} ${app.version}</span><span class="topic-tag">${TOPIC_NAMES[app.topic] || "Tool"}</span><span>&bull; ${app.size}</span></div></div></div><div class="card-actions"><button class="download-btn" onclick="openAppModal('${app.id}')">${SVG_DL} Download</button><button class="share-btn" onclick="shareApp('${app.id}')" title="Copy link">${SVG_SHARE}</button></div></article>`;
 
-  window.toggleTopicGroup = k => { expandedTopics[k] = !expandedTopics[k]; renderApps(); };
+  window.togglePlatformCatalog = k => { expandedPlatforms[k] = !expandedPlatforms[k]; renderApps(); };
   window.renderApps = function () {
     const q = searchInput.value.toLowerCase().trim();
     document.getElementById("clearSearchBtn").classList.toggle("visible", q.length > 0);
@@ -144,16 +144,20 @@ if (appsGrid) {
     appsGrid.innerHTML = PLATFORM_META.map(p => {
       const pApps = filtered.filter(a => a.category === p.key);
       if (!pApps.length) return "";
-      const tHTML = TOPIC_ORDER.map(t => {
-        const list = pApps.filter(a => a.topic === t);
-        if (!list.length) return "";
-        const gk = `${p.key}_${t}`;
-        const exp = Boolean(expandedTopics[gk]) || Boolean(q);
-        const vis = exp ? list : list.slice(0, previewLimit);
-        const btn = (!q && list.length > previewLimit) ? `<button class="category-more-btn" onclick="toggleTopicGroup('${gk}')">${exp ? "Show less &uarr;" : `View More (${list.length - previewLimit} more) &darr;`}</button>` : "";
-        return `<div class="app-topic-section"><div class="app-topic-header"><h4>${TOPIC_NAMES[t] || t}</h4><span>${list.length} items</span></div><div class="apps-grid category-apps-grid">${vis.map(renderCard).join("")}</div>${btn}</div>`;
+      const topicLists = TOPIC_ORDER.map(topic => ({
+        topic,
+        apps: pApps.filter(a => a.topic === topic)
+      })).filter(group => group.apps.length);
+      const expanded = Boolean(expandedPlatforms[p.key]) || Boolean(q);
+      const tHTML = topicLists.map(({ topic, apps }) => {
+        const visibleApps = expanded ? apps : apps.slice(0, previewLimit);
+        return `<div class="app-topic-section"><div class="app-topic-header"><h4>${TOPIC_NAMES[topic] || topic}</h4><span>${apps.length} items</span></div><div class="apps-grid category-apps-grid">${visibleApps.map(renderCard).join("")}</div></div>`;
       }).join("");
-      return `<section class="app-platform-section"><div class="app-platform-header">${p.icon}<h3>${p.title}</h3><span>${pApps.length} items</span></div>${tHTML}</section>`;
+      const hiddenCount = topicLists.reduce((count, group) => count + Math.max(0, group.apps.length - previewLimit), 0);
+      const moreButton = !q && hiddenCount > 0
+        ? `<button class="catalog-more-btn" onclick="togglePlatformCatalog('${p.key}')">${expanded ? "Show less &uarr;" : `View More (${hiddenCount} more) &darr;`}</button>`
+        : "";
+      return `<section class="app-platform-section"><div class="app-platform-header">${p.icon}<h3>${p.title}</h3><span>${pApps.length} items</span></div>${tHTML}${moreButton}</section>`;
     }).join("");
   };
 
