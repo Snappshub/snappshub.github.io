@@ -31,6 +31,14 @@ jobs:
             if (/development|programming|terminal|code|script/.test(c)) return "developer";
             return "utilities";
           }
+          function appDomain(value) {
+            try {
+              const url = new URL(value);
+              return url.protocol === "http:" || url.protocol === "https:" ? url.hostname : "f-droid.org";
+            } catch {
+              return "f-droid.org";
+            }
+          }
           async function updateCurated() {
             const apps = JSON.parse(fs.readFileSync("apps.json", "utf8"));
             let changed = false;
@@ -72,13 +80,14 @@ jobs:
                   const summary = (a.summary || en.summary || "Open-source Android application").trim();
                   const latest = pkgs[a.packageName][0];
                   const icon = a.icon || en.icon || "";
+                  const domain = appDomain(a.webSite || en.webSite || "");
                   return {
                     id: "fd-" + a.packageName.replace(/[^a-z0-9]/gi, "-").toLowerCase(),
                     category: "android", topic: mapTopic(a.categories || []),
                     name: name.slice(0, 48), subtitle: summary.slice(0, 42),
                     version: latest.versionName ? "v" + String(latest.versionName).slice(0, 16) : "Latest",
                     size: latest.size ? (latest.size / (1024 * 1024)).toFixed(1) + " MB" : "APK",
-                    license: (a.license || "Open Source").slice(0, 18), domain: "f-droid.org",
+                    license: (a.license || "Open Source").slice(0, 18), domain,
                     iconUrl: icon ? `https://f-droid.org/repo/icons/${icon}` : "",
                     fileName: latest.apkName, directUrl: `https://f-droid.org/repo/${latest.apkName}`,
                     updatedAt: a.lastUpdated ? new Date(a.lastUpdated).toISOString().slice(0, 10) : "2026-12-01",

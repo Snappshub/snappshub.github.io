@@ -27,6 +27,17 @@ const trim = (s, n) => {
 
 const plainText = (s) => String(s || "").replace(/<[^>]*>/g, " ");
 
+const domainFromUrl = (value) => {
+  try {
+    const url = new URL(value);
+    return url.protocol === "http:" || url.protocol === "https:"
+      ? url.hostname
+      : "f-droid.org";
+  } catch {
+    return "f-droid.org";
+  }
+};
+
 const appText = (app, field) => {
   const text = (value) => {
     if (typeof value === "string" && value.trim()) return value;
@@ -81,6 +92,7 @@ for (const app of apps) {
   const name = appText(app, "name") || pkg;
   const summary = appText(app, "summary");
   const description = appText(app, "description");
+  const domain = domainFromUrl(appText(app, "webSite"));
 
   out.push({
     id: `fd-${slug(pkg)}`,
@@ -95,7 +107,7 @@ for (const app of apps) {
     version: latest.versionName || "Latest",
     size: mb(latest.size),
     license: app.license || "Open Source",
-    domain: "f-droid.org",
+    domain,
     iconUrl: app.icon
       ? (String(app.icon).startsWith("http")
           ? String(app.icon)
