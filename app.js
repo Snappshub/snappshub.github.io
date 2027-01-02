@@ -1,5 +1,6 @@
 let allApps = [];
 let expandedPlatforms = {};
+let selectedPlatform = null;
 let currentModalApp = null;
 let countdownTimer = null;
 
@@ -133,17 +134,46 @@ if (appsGrid) {
 
   const renderCard = app => `<article class="app-card"><div class="app-top"><div class="app-icon">${buildAutoIconHTML(app)}</div><div class="app-info"><h3>${app.name}</h3><div class="app-cat">${app.subtitle}</div><div class="app-meta"><span class="badge-pill">${getPlatformIcon(app.category)} ${app.version}</span><span class="topic-tag">${TOPIC_NAMES[app.topic] || "Tool"}</span><span>&bull; ${app.size}</span></div></div></div><div class="card-actions"><button class="download-btn" onclick="openAppModal('${app.id}')">${SVG_DL} Download</button><button class="share-btn" onclick="shareApp('${app.id}')" title="Copy link">${SVG_SHARE}</button></div></article>`;
 
+  const categoryNav = document.querySelector(".category-nav");
+  if (categoryNav) {
+    const androidIcon = categoryNav.querySelector('a[href="#android"] svg');
+    if (androidIcon) {
+      androidIcon.outerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7.5 5.5 5M17 7.5 18.5 5" fill="none" stroke="#84cc16" stroke-linecap="round" stroke-width="1.8"/><path d="M4.5 13a7.5 7.5 0 0 1 15 0zM6 14h12v4.5A2.5 2.5 0 0 1 15.5 21h-7A2.5 2.5 0 0 1 6 18.5z" fill="#84cc16"/><circle cx="9" cy="10" r=".8" fill="#1b0b38"/><circle cx="15" cy="10" r=".8" fill="#1b0b38"/><path d="M3.5 15v4M20.5 15v4M10 21v2M14 21v2" fill="none" stroke="#84cc16" stroke-linecap="round" stroke-width="1.8"/></svg>`;
+    }
+    categoryNav.querySelectorAll("a[href^='#']").forEach(link => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.dataset.platformFilter = link.hash.slice(1);
+      button.setAttribute("aria-pressed", "false");
+      button.innerHTML = link.innerHTML;
+      link.replaceWith(button);
+    });
+    categoryNav.addEventListener("click", event => {
+      const button = event.target.closest("[data-platform-filter]");
+      if (!button) return;
+      const platform = button.dataset.platformFilter;
+      selectedPlatform = selectedPlatform === platform ? null : platform;
+      categoryNav.querySelectorAll("[data-platform-filter]").forEach(item => {
+        const active = item.dataset.platformFilter === selectedPlatform;
+        item.classList.toggle("active", active);
+        item.setAttribute("aria-pressed", String(active));
+      });
+      renderApps();
+      document.getElementById(selectedPlatform || "apps")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }
+
   window.togglePlatformCatalog = k => { expandedPlatforms[k] = !expandedPlatforms[k]; renderApps(); };
   window.renderApps = function () {
     const q = searchInput.value.toLowerCase().trim();
     document.getElementById("clearSearchBtn").classList.toggle("visible", q.length > 0);
-    const filtered = allApps.filter(a => !q || a.name.toLowerCase().includes(q) || a.subtitle.toLowerCase().includes(q) || a.desc.toLowerCase().includes(q) || (TOPIC_NAMES[a.topic] || "").toLowerCase().includes(q));
-    if (!filtered.length) { appsGrid.innerHTML = `<div class="empty-state">No apps found. Try another search.</div>`; return; }
+    const filtered = allApps.filter(a => (!selectedPlatform || a.category === selectedPlatform) && (!q || a.name.toLowerCase().includes(q) || a.subtitle.toLowerCase().includes(q) || a.desc.toLowerCase().includes(q) || (TOPIC_NAMES[a.topic] || "").toLowerCase().includes(q)));
+    if (!filtered.length && !(selectedPlatform === "router" && !q)) { appsGrid.innerHTML = `<div class="empty-state">No apps found. Try another search.</div>`; return; }
 
     const previewLimit = window.matchMedia("(max-width: 639px)").matches ? 16 : 4;
     appsGrid.innerHTML = PLATFORM_META.map(p => {
       const pApps = filtered.filter(a => a.category === p.key);
-      if (!pApps.length) return p.key === "router" && !q
+      if (!pApps.length) return p.key === "router" && !q && (!selectedPlatform || selectedPlatform === "router")
         ? `<section class="app-platform-section" id="${p.key}"><div class="app-platform-header">${p.icon}<h3>${p.title}</h3></div><div class="empty-state">No router firmware is currently listed.</div></section>`
         : "";
       const topicLists = TOPIC_ORDER.map(topic => ({
