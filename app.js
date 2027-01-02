@@ -1,6 +1,4 @@
 let allApps = [];
-let activeCategory = "all";
-let currentSort = "default";
 let expandedTopics = {};
 let currentModalApp = null;
 let countdownTimer = null;
@@ -111,6 +109,8 @@ function triggerDirectDownload(app) {
 
 const appsGrid = document.getElementById("appsGrid");
 if (appsGrid) {
+  document.querySelector(".filter-row")?.remove();
+  document.querySelector(".section-header")?.remove();
   const searchInput = document.getElementById("searchInput");
   async function loadApps() {
     appsGrid.innerHTML = `<div class="empty-state">Loading open-source catalog...</div>`;
@@ -126,7 +126,6 @@ if (appsGrid) {
       const appId = new URLSearchParams(window.location.search).get("app");
       if (appId && allApps.some(a => a.id === appId)) openAppModal(appId);
     } catch (e) {
-      document.getElementById("appCountBadge").textContent = "0";
       appsGrid.innerHTML = `<div class="empty-state"><p style="margin-bottom:12px;">Unable to load catalog right now.</p><button class="btn-primary" onclick="retryLoadApps()">Retry Loading</button></div>`;
     }
   }
@@ -138,15 +137,11 @@ if (appsGrid) {
   window.renderApps = function () {
     const q = searchInput.value.toLowerCase().trim();
     document.getElementById("clearSearchBtn").classList.toggle("visible", q.length > 0);
-    let filtered = allApps.filter(a => (activeCategory === "all" || a.category === activeCategory) && (!q || a.name.toLowerCase().includes(q) || a.subtitle.toLowerCase().includes(q) || a.desc.toLowerCase().includes(q) || (TOPIC_NAMES[a.topic] || "").toLowerCase().includes(q)));
-    if (currentSort === "name") filtered = [...filtered].sort((a, b) => a.name.localeCompare(b.name));
-    if (currentSort === "latest") filtered = [...filtered].sort((a, b) => (b.updatedAt || "").localeCompare(a.updatedAt || ""));
-    document.getElementById("appCountBadge").textContent = filtered.length;
-    if (!filtered.length) { appsGrid.innerHTML = `<div class="empty-state">No apps found. Click <strong>Reset</strong>.</div>`; return; }
+    const filtered = allApps.filter(a => !q || a.name.toLowerCase().includes(q) || a.subtitle.toLowerCase().includes(q) || a.desc.toLowerCase().includes(q) || (TOPIC_NAMES[a.topic] || "").toLowerCase().includes(q));
+    if (!filtered.length) { appsGrid.innerHTML = `<div class="empty-state">No apps found. Try another search.</div>`; return; }
 
     const previewLimit = window.matchMedia("(max-width: 639px)").matches ? 16 : 4;
-    const plats = activeCategory === "all" ? PLATFORM_META : PLATFORM_META.filter(p => p.key === activeCategory);
-    appsGrid.innerHTML = plats.map(p => {
+    appsGrid.innerHTML = PLATFORM_META.map(p => {
       const pApps = filtered.filter(a => a.category === p.key);
       if (!pApps.length) return "";
       const tHTML = TOPIC_ORDER.map(t => {
@@ -183,12 +178,9 @@ if (appsGrid) {
   window.closeAppModal = () => { clearInterval(countdownTimer); document.getElementById("appModal").classList.remove("show"); if (history.replaceState && window.location.search.includes("app=")) history.replaceState(null, "", window.location.pathname); };
   window.shareApp = id => navigator.clipboard?.writeText(`${window.location.origin}${window.location.pathname}?app=${id}`).then(() => showToast("Direct app link copied!"));
 
-  document.querySelectorAll(".filter-btn").forEach(b => b.addEventListener("click", () => { document.querySelectorAll(".filter-btn").forEach(x => x.classList.remove("active")); b.classList.add("active"); activeCategory = b.dataset.cat; renderApps(); }));
-  document.getElementById("sortSelect").addEventListener("change", e => { currentSort = e.target.value; renderApps(); });
   searchInput.addEventListener("input", renderApps);
   document.getElementById("searchBtn").addEventListener("click", renderApps);
   document.getElementById("clearSearchBtn").addEventListener("click", () => { searchInput.value = ""; searchInput.focus(); renderApps(); });
-  document.getElementById("viewAllBtn").addEventListener("click", () => { searchInput.value = ""; activeCategory = "all"; currentSort = "default"; expandedTopics = {}; document.getElementById("sortSelect").value = "default"; document.querySelectorAll(".filter-btn").forEach(b => b.classList.toggle("active", b.dataset.cat === "all")); renderApps(); });
   document.getElementById("modalShareBtn").addEventListener("click", () => { if (currentModalApp) shareApp(currentModalApp.id); });
   document.getElementById("modalCloseBtn").addEventListener("click", closeAppModal);
   document.getElementById("appModal").addEventListener("click", e => { if (e.target.id === "appModal") closeAppModal(); });
