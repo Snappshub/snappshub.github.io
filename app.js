@@ -39,6 +39,7 @@ const PLATFORM_META = [
 ];
 const TOPIC_ORDER = ["social", "security", "media", "sharing", "utilities", "developer", "firmware"];
 const TOPIC_NAMES = { social: "Social & Messaging", security: "Security & Privacy", media: "Media Player", sharing: "File Sharing", utilities: "Utilities & Tools", developer: "Developer & Terminal", firmware: "Router Firmware" };
+const getTopicName = topic => TOPIC_NAMES[topic] || String(topic || "Tool").split("-").map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(" ");
 
 function getPlatformIcon(cat) {
   if (cat === "android") return `<svg width="12" height="12" fill="#84cc16" viewBox="0 0 24 24"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.43 11.43 0 0 0-8.94 0L5.65 5.67c-.19-.28-.54-.37-.83-.22-.3.16-.42.54-.26.85l1.84 3.18C4.83 10.35 3.63 11.83 3.2 13.6h17.6c-.43-1.77-1.63-3.25-3.2-4.12z"/></svg>`;
@@ -167,7 +168,7 @@ if (appsGrid) {
   window.renderApps = function () {
     const q = searchInput.value.toLowerCase().trim();
     document.getElementById("clearSearchBtn").classList.toggle("visible", q.length > 0);
-    const filtered = allApps.filter(a => (!selectedPlatform || a.category === selectedPlatform) && (!q || a.name.toLowerCase().includes(q) || a.subtitle.toLowerCase().includes(q) || a.desc.toLowerCase().includes(q) || (TOPIC_NAMES[a.topic] || "").toLowerCase().includes(q)));
+    const filtered = allApps.filter(a => (!selectedPlatform || a.category === selectedPlatform) && (!q || a.name.toLowerCase().includes(q) || a.subtitle.toLowerCase().includes(q) || a.desc.toLowerCase().includes(q) || getTopicName(a.topic).toLowerCase().includes(q)));
     if (!filtered.length && !(selectedPlatform === "router" && !q)) { appsGrid.innerHTML = `<div class="empty-state">No apps found. Try another search.</div>`; return; }
 
     const previewLimit = window.matchMedia("(max-width: 639px)").matches ? 16 : 4;
@@ -176,14 +177,15 @@ if (appsGrid) {
       if (!pApps.length) return p.key === "router" && !q && (!selectedPlatform || selectedPlatform === "router")
         ? `<section class="app-platform-section" id="${p.key}"><div class="app-platform-header">${p.icon}<h3>${p.title}</h3></div><div class="empty-state">No router firmware is currently listed.</div></section>`
         : "";
-      const topicLists = TOPIC_ORDER.map(topic => ({
+      const topicOrder = [...TOPIC_ORDER, ...new Set(pApps.map(app => app.topic).filter(topic => topic && !TOPIC_ORDER.includes(topic)))];
+      const topicLists = topicOrder.map(topic => ({
         topic,
         apps: pApps.filter(a => a.topic === topic)
       })).filter(group => group.apps.length);
-      const expanded = Boolean(expandedPlatforms[p.key]) || Boolean(q);
+      const expanded = Boolean(expandedPlatforms[p.key]) || Boolean(q) || selectedPlatform === p.key;
       const tHTML = topicLists.map(({ topic, apps }) => {
         const visibleApps = expanded ? apps : apps.slice(0, previewLimit);
-        return `<div class="app-topic-section"><div class="app-topic-header"><h4>${TOPIC_NAMES[topic] || topic}</h4><span>${apps.length} items</span></div><div class="apps-grid category-apps-grid">${visibleApps.map(renderCard).join("")}</div></div>`;
+        return `<div class="app-topic-section"><div class="app-topic-header"><h4>${getTopicName(topic)}</h4><span>${apps.length} items</span></div><div class="apps-grid category-apps-grid">${visibleApps.map(renderCard).join("")}</div></div>`;
       }).join("");
       const hiddenCount = topicLists.reduce((count, group) => count + Math.max(0, group.apps.length - previewLimit), 0);
       const moreButton = !q && hiddenCount > 0
@@ -200,7 +202,7 @@ if (appsGrid) {
     document.getElementById("modalTitle").textContent = app.name;
     document.getElementById("modalDesc").textContent = `${app.desc} (${app.fileName || app.name})`;
     const cn = { android: "Android", "android-tv": "Android TV", windows: "Windows", router: "Router Firmware" };
-    document.getElementById("modalMeta").innerHTML = `<div><span class="stat-label">${getPlatformIcon(app.category)} Platform</span><br><strong>${cn[app.category] || app.category}</strong></div><div><span class="stat-label">Category</span><br><strong>${TOPIC_NAMES[app.topic] || "Tool"}</strong></div><div><span class="stat-label">License</span><br><strong>${app.license}</strong></div>`;
+    document.getElementById("modalMeta").innerHTML = `<div><span class="stat-label">${getPlatformIcon(app.category)} Platform</span><br><strong>${cn[app.category] || app.category}</strong></div><div><span class="stat-label">Category</span><br><strong>${getTopicName(app.topic)}</strong></div><div><span class="stat-label">License</span><br><strong>${app.license}</strong></div>`;
     clearInterval(countdownTimer); let sec = 5;
     const dl = document.getElementById("directDownloadBtn"), st = document.getElementById("countdownStatus"), bar = document.getElementById("countdownBar");
     dl.disabled = true; dl.innerHTML = `${SVG_CLOCK} Please wait (${sec}s)`; st.textContent = `${sec}s`; st.className = "cd-badge";
