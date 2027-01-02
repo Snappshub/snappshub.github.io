@@ -101,7 +101,7 @@ if (appsGrid) {
   }
   window.retryLoadApps = loadApps;
 
-  const renderCard = app => `<article class="app-card"><div class="app-top"><div class="app-icon">${buildAutoIconHTML(app)}</div><div class="app-info"><h3>${app.name}</h3><div class="app-cat">${app.subtitle}</div><div class="app-meta"><span class="badge-pill">${getPlatformIcon(app.category)} ${app.version}</span><span class="topic-tag">${TOPIC_NAMES[app.topic] || "Tool"}</span><span>&bull; ${app.size}</span></div></div></div><div class="card-actions"><button class="download-btn" onclick="openAppModal('${app.id}')">${SVG_DL} Download &bull; ${app.size}</button><button class="share-btn" onclick="shareApp('${app.id}')" title="Copy link">${SVG_SHARE}</button></div></article>`;
+  const renderCard = app => `<article class="app-card"><div class="app-top"><div class="app-icon">${buildAutoIconHTML(app)}</div><div class="app-info"><h3>${app.name}</h3><div class="app-cat">${app.subtitle}</div><div class="app-meta"><span class="badge-pill">${getPlatformIcon(app.category)} ${app.version}</span><span class="topic-tag">${TOPIC_NAMES[app.topic] || "Tool"}</span><span>&bull; ${app.size}</span></div></div></div><div class="card-actions"><button class="download-btn" onclick="openAppModal('${app.id}')">${SVG_DL} Download</button><button class="share-btn" onclick="shareApp('${app.id}')" title="Copy link">${SVG_SHARE}</button></div></article>`;
 
   window.toggleTopicGroup = k => { expandedTopics[k] = !expandedTopics[k]; renderApps(); };
   window.renderApps = function () {
