@@ -60,7 +60,8 @@ async function existingIconPath(entry) {
 
 async function fetchIcon(source) {
   const url = new URL(source);
-  if (url.protocol !== "https:" || url.hostname !== "f-droid.org" || !url.pathname.startsWith("/repo/icons/")) {
+  const officialIconPath = url.pathname.startsWith("/repo/icons/") || url.pathname.startsWith("/repo/icons-640/");
+  if (url.protocol !== "https:" || url.hostname !== "f-droid.org" || !officialIconPath) {
     throw new Error("icon URL is not an official F-Droid icon URL");
   }
 
