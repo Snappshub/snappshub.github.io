@@ -120,6 +120,9 @@ def aapt_launcher_images(apk_path):
     for line in output.splitlines():
         match = re.match(r"application-icon(?:-(\d+))?:\s*'([^']+)'", line)
         if not match:
+            match = re.search(r"\bapplication:.*?\bicon='([^']+)'", line)
+            if match:
+                candidates.append((0, match.group(1)))
             continue
         density = int(match.group(1) or 0)
         path = match.group(2)
@@ -136,16 +139,27 @@ def find_launcher_icon(apk_path):
             if icon:
                 return icon
 
-        image_paths = [
-            name for name in archive.namelist()
-            if name.startswith("res/")
-            and Path(name).suffix.lower() in IMAGE_EXTENSIONS
-            and re.search(r"(?:ic_launcher|launcher|app_icon|^icon)\w*\.(?:png|webp|jpe?g)$", name, re.I)
-        ]
+        image_paths = []
+        for name in archive.namelist():
+            if not name.startswith("res/") or Path(name).suffix.lower() not in IMAGE_EXTENSIONS:
+                continue
+            basename = Path(name).name.lower()
+            if re.search(r"(?:^|[_-])(foreground|background|monochrome)(?:[_-]|\.)", basename):
+                continue
+            is_mipmap = bool(re.match(r"res/mipmap(?:-[^/]+)?/", name, re.I))
+            is_icon_name = bool(
+                re.search(r"(?:^|[_-])(ic_launcher|launcher|app_icon|icon)(?:[_-]|\.)", basename)
+            )
+            if is_mipmap or is_icon_name:
+                image_paths.append(name)
         image_paths.sort(
             key=lambda name: (
-                "mipmap" not in name.lower(),
-                not bool(re.search(r"ic_launcher|launcher", name, re.I)),
+                not bool(re.match(r"res/mipmap(?:-[^/]+)?/", name, re.I)),
+                not bool(re.search(
+                    r"(?:^|[_-])(ic_launcher|launcher|app_icon|icon)(?:[_-]|\.)",
+                    Path(name).name,
+                    re.I,
+                )),
                 -int(re.search(r"(\d+)dpi", name).group(1)) if re.search(r"(\d+)dpi", name) else 0,
                 name,
             )

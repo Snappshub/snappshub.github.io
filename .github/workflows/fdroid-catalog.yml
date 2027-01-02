@@ -11,6 +11,10 @@ on:
       - "scripts/cache-apk-icons.py"
       - ".github/workflows/fdroid-catalog.yml"
 
+concurrency:
+  group: catalog-sync
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
