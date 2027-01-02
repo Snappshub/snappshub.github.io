@@ -8,6 +8,7 @@ on:
     paths:
       - "scripts/build-fdroid-catalog.mjs"
       - "scripts/cache-fdroid-icons.mjs"
+      - "scripts/cache-apk-icons.py"
       - ".github/workflows/fdroid-catalog.yml"
 
 permissions:
@@ -28,6 +29,14 @@ jobs:
 
       - name: Cache official app icons
         run: node scripts/cache-fdroid-icons.mjs
+
+      - name: Install APK inspection tool
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes aapt
+
+      - name: Extract missing icons from official APKs
+        run: python3 scripts/cache-apk-icons.py
 
       - name: Commit catalog
         run: |

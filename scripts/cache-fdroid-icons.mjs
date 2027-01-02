@@ -106,9 +106,16 @@ async function processApp(app) {
     .filter(source => typeof source === "string" && source.trim())
     .map(source => source.trim()))];
   const previous = previousManifest[app.id];
-  const previousPath = await existingIconPath(previous);
+  let previousPath = await existingIconPath(previous);
 
   delete app.cachedIcon;
+  if (previous?.kind === "apk" && previous.source !== app.directUrl) previousPath = null;
+  if (previous?.kind === "apk" && previous.source === app.directUrl && previousPath) {
+    app.cachedIcon = previousPath;
+    nextManifest[app.id] = previous;
+    reused++;
+    return;
+  }
   if (!sources.length) {
     if (previousPath) {
       app.cachedIcon = previousPath;

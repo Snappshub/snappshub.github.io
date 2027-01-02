@@ -118,7 +118,7 @@ if (appsGrid) {
   async function loadApps() {
     appsGrid.innerHTML = `<div class="empty-state">Loading open-source catalog...</div>`;
     try {
-      const [cRes, fRes] = await Promise.all([fetch("apps.json?v=14"), fetch("catalog-fdroid.json?v=16").catch(() => null)]);
+      const [cRes, fRes] = await Promise.all([fetch("apps.json?v=14"), fetch("catalog-fdroid.json?v=17").catch(() => null)]);
       if (!cRes.ok) throw new Error(`HTTP ${cRes.status}`);
       const curated = await cRes.json();
       const extra = (fRes && fRes.ok) ? await fRes.json() : [];
