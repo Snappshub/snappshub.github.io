@@ -50,6 +50,36 @@ npm run dev
 
 Homepage-এর app cards প্রথমে `apps.json`-এর platform (`Android`, `Android TV`, `Windows`) এবং platform-এর ভেতরে topic (Social, Media Player, Security, Utilities, File Sharing, Developer) অনুযায়ী সাজানো হয়। Search, platform filters, sorting এবং download modal আগের মতোই কাজ করে। বড় topic group প্রথমে চারটি card দেখায়; group-এর নিজস্ব button দিয়ে বাকি apps খোলা যায়।
 
+## Google AI Studio Admin Panel — পরবর্তী ধাপ ও পরামর্শ
+
+Google AI Studio দিয়ে তৈরি panel-টি এখনো এই repository-র GitHub বা domain provider-এর সঙ্গে connected নয়। Production-এ নেওয়ার আগে UI-কে নিচের নিরাপদ backend ও access controls-এর সঙ্গে যুক্ত করতে হবে।
+
+### প্রথম সংস্করণের দরকারি অংশ
+
+- **Overview:** site status, catalog size, icon coverage, সাম্প্রতিক workflow এবং review-এর অপেক্ষায় থাকা পরিবর্তন।
+- **App catalog:** app যোগ/সম্পাদনা/লুকানো, search ও category filter, এবং publish-এর আগে preview।
+- **GitHub workflows:** catalog workflow-এর status ও log দেখা; প্রয়োজন হলে workflow trigger করা। Delete বা publish-এর মতো action-এ confirmation রাখা।
+- **Domains:** verification/DNS status দেখা এবং প্রয়োজনীয় DNS record নির্দেশনা দেওয়া। Domain transfer বা registrar account নিয়ন্ত্রণ panel-এ না রাখাই নিরাপদ।
+- **Activity log:** কে, কখন, কোন app, workflow বা setting পরিবর্তন করেছে—তার searchable audit trail।
+
+### Access ও secret নিরাপত্তা
+
+- **Personal GitHub token বা full account permission ব্যবহার করবেন না।** একটি GitHub App তৈরি করে শুধু এই repository-তে install করুন; প্রয়োজন অনুযায়ী `Contents` read/write এবং `Actions` read বা workflow dispatch permission দিন।
+- GitHub App private key, installation token, domain-provider token বা অন্য secret কখনো HTML/JavaScript bundle, browser storage, Git repository বা Google AI Studio prompt-এ রাখবেন না। এগুলো server-side environment secret হিসেবে রাখুন।
+- GitHub Pages-এর static frontend নিজে secret নিরাপদে রাখতে পারে না। GitHub বা DNS-এর privileged API call করতে হলে authenticated serverless/backend endpoint ব্যবহার করুন; frontend শুধু সেই endpoint-এ request পাঠাবে।
+- Panel login সীমিত user allowlist-এ রাখুন; Owner, Editor ও Viewer role আলাদা করুন। GitHub/DNS পরিবর্তনের আগে authorization server-side-এ যাচাই করুন।
+- Domain automation লাগলে provider OAuth বা সীমিত DNS-only token ব্যবহার করুন; registrar password বা account-wide credential নয়।
+- Destructive action, DNS change এবং live catalog publish-এ confirmation (প্রয়োজনে দ্বিতীয় approval) চাইুন; request validation, CSRF protection ও rate limit যোগ করুন।
+
+### Deploy-এর আগে যাচাই
+
+1. Google AI Studio থেকে পাওয়া source repository-তে এনে code review করুন; client bundle-এ secret বা সরাসরি privileged API call আছে কি না পরীক্ষা করুন।
+2. প্রথমে demo/test data দিয়ে login, role restrictions, workflow status, error handling এবং mobile layout যাচাই করুন।
+3. GitHub App ও backend-এ শুধু প্রয়োজনীয় permission দিন; audit log-এ secrets বা access tokens লিখবেন না।
+4. Admin panel ও production credentials আলাদা রাখুন, এবং token revoke/rotate করার নিয়ম লিখে রাখুন।
+
+**বর্তমান অবস্থা:** এই repository-তে admin panel-এর কোনো live integration নেই; এটি implementation ও security planning-এর checklist।
+
 ## আগের audit-এ পাওয়া, এখনো ঠিক না করা বিষয়
 
 - 320px মোবাইল viewport-এ app grid horizontal overflow তৈরি করে।
